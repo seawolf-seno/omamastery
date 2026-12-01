@@ -72,6 +72,23 @@ address and Blackbaud app go in `/etc/omamastery/connect.toml` (see
 `docs/connect.toml.example`). A link like
 `omamastery://setup?canvas=yourschool.instructure.com` fills in the address.
 
+## Finish strong
+
+Before finals, press "Finish strong" (or run `omamastery finish-strong CLASS`)
+for a card per student: up to three objectives below Proficient, the level
+they're at and the one to aim for (lowest first, then the earliest taught,
+the same rule as their page), and when they can show it. Students at
+Proficient everywhere get two objectives to stretch toward Extending. Words,
+not scores; worked out by code, not AI.
+
+- **Print cards**: four to a page, to cut and hand out. The file is written
+  only for you, in your runtime folder, and is gone when you log out.
+- **Send in Canvas**: each student gets their own card as a private Canvas
+  message from you (never a group message), after you confirm. A sample class
+  is never sent. The terminal command prints counts, never names.
+
+Run it again after a reassessment day: the cards follow the latest levels.
+
 ## Cleaning up
 
 Right-click a class in the list (or use its ⋯) to archive or delete it:
@@ -94,6 +111,7 @@ Right-click a class in the list (or use its ⋯) to archive or delete it:
 | `omamastery init [--sample]` | Sets up `~/Classes`, optionally with sample classes |
 | `omamastery setup` | Brings in your classes from Canvas (and Blackbaud); `--dry-run`, `--blackbaud`, `--forget` |
 | `omamastery draft` | Opens your agent to draft objectives for your real classes |
+| `omamastery finish-strong CLASS` | Finish Strong cards: counts only; `--when TEXT`, `--note TEXT`, `--print` (opens the cards), `--send` (Canvas, asks first; `--yes` skips) |
 | `omamastery archive CLASS…` / `--all` | Moves classes to `archive/<school year>/`, every file kept |
 | `omamastery delete CLASS` | Moves a class's folder to the Trash |
 | `omamastery restore PATH` | Brings an archived class back |

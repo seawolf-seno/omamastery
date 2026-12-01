@@ -9,6 +9,8 @@
 #include "backend.h"
 #include "classbook.h"
 #include "documents.h"
+#include "finishstrong.h"
+#include "connect/http.h"
 #include "connect/connect.h"
 #include "connect/importer.h"
 #include "samples.h"
@@ -523,6 +525,126 @@ private slots:
         const QString text = QString::fromUtf8(file.readAll());
         QVERIFY(text.startsWith("# My own guide"));
         QCOMPARE(text.count("## Real classes"), 1);
+    }
+
+    // A made-up class for Finish Strong: Mara has work below Proficient, Teo is
+    // Proficient everywhere, Ines is at Extending, Sol has no levels yet.
+    static ClassInfo finishStrongClass(QTemporaryDir &dir) {
+        QDir().mkpath(dir.filePath("demo"));
+        write(dir.filePath("demo/class.toml"), "name = \"Physics\"\nsample = false\ncanvas_course = \"55\"\n");
+        write(dir.filePath("demo/roster.toml"),
+              "[[student]]\nname = \"Mara Quill\"\ncanvas_id = \"1\"\n\n[[student]]\nname = \"Teo\"\ncanvas_id = 2\n\n"
+              "[[student]]\nname = \"Ines\"\ncanvas_id = \"3\"\n\n[[student]]\nname = \"Sol\"\n");
+        write(dir.filePath("demo/plan.toml"),
+              "[[objective]]\nid = \"a\"\ntitle = \"Graph motion\"\ngroup = \"Kinematics\"\nweek = \"2026-09-07\"\n"
+              "[[objective]]\nid = \"b\"\ntitle = \"Use C++ & vectors\"\ngroup = \"Kinematics\"\nweek = \"2026-09-14\"\n"
+              "[[objective]]\nid = \"c\"\ntitle = \"Free-body diagrams\"\ngroup = \"Forces\"\nweek = \"2026-09-21\"\n"
+              "[[objective]]\nid = \"d\"\ntitle = \"Later\"\ngroup = \"Forces\"\nweek = \"2026-12-07\"\n");
+        write(dir.filePath("demo/mastery.csv"), "date,student,objective,level,evidence\n"
+              "2026-09-10,Mara Quill,a,Beginning,\n2026-09-20,Mara Quill,b,Developing,\n2026-09-25,Mara Quill,c,Beginning,\n"
+              "2026-09-10,Teo,a,Proficient,\n2026-09-20,Teo,b,Proficient,\n2026-09-25,Teo,c,Extending,\n"
+              "2026-09-10,Ines,a,Extending,\n2026-09-20,Ines,b,Extending,\n"
+              "2026-12-08,Mara Quill,d,Not yet,\n");
+        return Classbook::loadClass(dir.filePath("demo"));
+    }
+
+    void finishStrongCardsFollowTheStudentPageRule() {
+        QTemporaryDir dir;
+        const ClassInfo info = finishStrongClass(dir);
+        const auto cards = FinishStrong::cards(info, QDate(2026, 11, 30));
+        QCOMPARE(cards.size(), 4);
+        // Mara: lowest first, then the earliest taught; "d" isn't taught yet.
+        QCOMPARE(cards[0].kind, FinishStrong::Card::Focus);
+        QCOMPARE(cards[0].canvasId, QString("1"));
+        QCOMPARE(cards[0].steps.size(), 3);
+        QCOMPARE(cards[0].steps[0].id, QString("a"));
+        QCOMPARE(cards[0].steps[1].id, QString("c"));
+        QCOMPARE(cards[0].steps[2].id, QString("b"));
+        QCOMPARE(cards[0].steps[2].target, QString("Proficient"));
+        // Teo: nothing below Proficient, so a stretch; a number id works too.
+        QCOMPARE(cards[1].kind, FinishStrong::Card::Stretch);
+        QCOMPARE(cards[1].canvasId, QString("2"));
+        QCOMPARE(cards[1].steps.size(), 2);
+        QCOMPARE(cards[1].steps[0].target, QString("Extending"));
+        QCOMPARE(cards[2].kind, FinishStrong::Card::Extending);
+        QCOMPARE(cards[3].kind, FinishStrong::Card::NoLevels);
+        const auto counts = FinishStrong::count(cards);
+        QCOMPARE(counts.cards(), 3);
+        QCOMPARE(counts.withCanvas, 3);
+        QCOMPARE(counts.noLevels, 1);
+    }
+
+    void finishStrongMessagesUseWordsNotScores() {
+        QTemporaryDir dir;
+        const ClassInfo info = finishStrongClass(dir);
+        const auto cards = FinishStrong::cards(info, QDate(2026, 11, 30));
+        const FinishStrong::Options options{"Thursday, Dec 10, in class", "Come at lunch if you want help."};
+        const QString mara = FinishStrong::message(info, cards[0], options);
+        QVERIFY(mara.startsWith("Hi Mara,"));
+        QVERIFY(mara.contains("• Graph motion: you're at Beginning. Aim for Developing."));
+        QVERIFY(mara.contains("When you can show it: Thursday, Dec 10, in class"));
+        QVERIFY(mara.contains("Come at lunch if you want help."));
+        QVERIFY(!mara.contains(QRegularExpression("\\d+ ?(/|of|%|points)")));
+        const QString teo = FinishStrong::message(info, cards[1], {});
+        QVERIFY(teo.contains("stretch toward Extending"));
+        QVERIFY(!teo.contains("When you can show it"));
+        QVERIFY(FinishStrong::message(info, cards[2], options).contains("is at Extending"));
+        QVERIFY(FinishStrong::message(info, cards[3], options).isEmpty());
+        QCOMPARE(FinishStrong::subject(info), QString("Finish strong in Physics"));
+    }
+
+    void finishStrongPrintableIsPrivateAndEscaped() {
+        QTemporaryDir dir;
+        QTemporaryDir runtime;
+        QFile::setPermissions(runtime.path(), QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+        qputenv("XDG_RUNTIME_DIR", runtime.path().toUtf8());
+        const ClassInfo info = finishStrongClass(dir);
+        const auto cards = FinishStrong::cards(info, QDate(2026, 11, 30));
+        QString error;
+        const QString path = FinishStrong::writePrintable(info, cards, {"Dec 10 <b>", ""}, &error);
+        QVERIFY2(!path.isEmpty(), qPrintable(error));
+        QVERIFY(path.startsWith(runtime.path()));
+        QCOMPARE(QFile::permissions(path) & (QFileDevice::ReadGroup | QFileDevice::ReadOther), QFileDevice::Permissions());
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::ReadOnly));
+        const QString html = QString::fromUtf8(file.readAll());
+        QCOMPARE(html.count("class=\"card\""), 3); // no card for a student with no levels
+        QVERIFY(html.contains("Dec 10 &lt;b&gt;"));
+        QVERIFY(html.contains("Use C++ &amp; vectors"));
+    }
+
+    void finishStrongPageMatchesTheCards() {
+        QTemporaryDir dir;
+        QString report, error;
+        QVERIFY(Samples::init(dir.path(), false, &report, &error));
+        const ClassInfo info = finishStrongClass(dir);
+        Backend backend(dir.path());
+        backend.setClock(QDateTime(QDate(2026, 11, 30), QTime(8, 30)));
+        backend.reload();
+        backend.selectClassId("demo");
+        const QVariantList focus = backend.studentReport("Mara Quill").value("focus").toList();
+        const auto cards = FinishStrong::cards(info, QDate(2026, 11, 30));
+        QCOMPARE(focus.size(), cards[0].steps.size());
+        for (int i = 0; i < focus.size(); ++i)
+            QCOMPARE(focus[i].toMap().value("id").toString(), cards[0].steps[i].id);
+        const QVariantMap preview = backend.finishStrongPreview("", "");
+        QCOMPARE(preview.value("cards").toInt(), 3);
+        QVERIFY(preview.value("example").toString().startsWith("Hi Mara,"));
+    }
+
+    void finishStrongNeverSendsASampleClass() {
+        QTemporaryDir dir;
+        ClassInfo info = finishStrongClass(dir);
+        info.sample = true;
+        const auto cards = FinishStrong::cards(info, QDate(2026, 11, 30));
+        const auto result = FinishStrong::send("http://127.0.0.1:9", "token", info, cards, {});
+        QCOMPARE(result.sent, 0);
+        QVERIFY(result.error.contains("sample"));
+    }
+
+    void formFieldsKeepPlusAndAmpersand() {
+        const QByteArray body = Http::encodeFields({{"recipients[]", "1"}, {"body", "C++ & you\nok"}});
+        QCOMPARE(body, QByteArray("recipients%5B%5D=1&body=C%2B%2B%20%26%20you%0Aok"));
     }
 
     void themeFallsBack() {

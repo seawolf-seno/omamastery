@@ -5,10 +5,13 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QProcess>
+#include <QThread>
 #include <QStandardPaths>
 #include <QUrl>
 
 #include "documents.h"
+#include "finishstrong.h"
+#include "connect/connect.h"
 #include "samples.h"
 
 Backend::Backend(const QString &root, QObject *parent) : QObject(parent), m_book(root) {
@@ -271,9 +274,7 @@ QVariantMap Backend::studentReport(const QString &student) const {
         groups.append(QVariantMap{{"name", g}, {"level", Classbook::rollUp(groupLevels.value(g))},
                                   {"objectives", groupRows.value(g)}});
 
-    // Next steps: the lowest levels first, then the earliest taught, so a
-    // student shores up old ground before new.
-    QVector<Taught> below;
+    // Next steps: the same rule as Finish Strong cards (finishstrong.h).
     QVariantList unassessed;
     int assessed = 0;
     int atProficient = 0;
@@ -286,25 +287,17 @@ QVariantMap Backend::studentReport(const QString &student) const {
         ++assessed;
         if (i >= proficient)
             ++atProficient;
-        else
-            below.append(t);
     }
-    std::stable_sort(below.begin(), below.end(),
-                     [&](const Taught &a, const Taught &b) { return names.indexOf(a.level) < names.indexOf(b.level); });
-    QVariantList focus;
-    for (const auto &t : below) {
-        if (focus.size() == 3)
-            break;
-        focus.append(QVariantMap{{"id", t.objective->id}, {"title", t.objective->title}, {"group", t.objective->group},
-                                 {"level", t.level}, {"target", names.value(names.indexOf(t.level) + 1)}});
-    }
-    // Everything at Proficient or above: stretch toward Extending.
-    QVariantList stretch;
-    if (below.isEmpty())
-        for (const auto &t : taught)
-            if (t.level == "Proficient" && stretch.size() < 2)
-                stretch.append(QVariantMap{{"id", t.objective->id}, {"title", t.objective->title},
-                                           {"group", t.objective->group}, {"level", t.level}, {"target", "Extending"}});
+    const FinishStrong::NextSteps next = FinishStrong::nextSteps(info, m_mastery, m_today, student);
+    auto stepList = [](const QVector<FinishStrong::Step> &steps) {
+        QVariantList list;
+        for (const auto &s : steps)
+            list.append(QVariantMap{{"id", s.id}, {"title", s.title}, {"group", s.group},
+                                    {"level", s.level}, {"target", s.target}});
+        return list;
+    };
+    const QVariantList focus = stepList(next.focus);
+    const QVariantList stretch = stepList(next.stretch);
 
     report.insert("name", student);
     report.insert("groups", groups);
@@ -492,4 +485,92 @@ bool Backend::deleteClass(const QString &id) {
 void Backend::say(const QString &text) {
     m_status = text;
     emit statusChanged();
+}
+
+// ---- Finish Strong ----
+
+namespace {
+QString canvasToken() {
+    const QString fromEnv = qEnvironmentVariable("OMAMASTERY_CANVAS_TOKEN");
+    return fromEnv.isEmpty() ? Connect::Secrets::load("canvas") : fromEnv;
+}
+} // namespace
+
+QVariantMap Backend::finishStrongPreview(const QString &when, const QString &note) const {
+    QVariantMap preview;
+    if (m_current < 0)
+        return preview;
+    const auto &info = m_classes[m_current];
+    const auto cards = FinishStrong::cards(info, m_today);
+    const auto counts = FinishStrong::count(cards);
+    const FinishStrong::Options options{when, note};
+    QString example;
+    for (const auto &card : cards)
+        if (card.kind != FinishStrong::Card::NoLevels) {
+            example = FinishStrong::message(info, card, options);
+            break;
+        }
+    preview.insert("cards", counts.cards());
+    preview.insert("focus", counts.focus);
+    preview.insert("stretch", counts.stretch);
+    preview.insert("extending", counts.extending);
+    preview.insert("noLevels", counts.noLevels);
+    preview.insert("withCanvas", counts.withCanvas);
+    preview.insert("sample", info.sample);
+    preview.insert("canvas", !Connect::Settings::load().canvasUrl.isEmpty());
+    preview.insert("subject", FinishStrong::subject(info));
+    preview.insert("example", example);
+    return preview;
+}
+
+bool Backend::printFinishStrong(const QString &when, const QString &note) {
+    if (m_current < 0)
+        return false;
+    const auto &info = m_classes[m_current];
+    const auto cards = FinishStrong::cards(info, m_today);
+    QString error;
+    const QString path = FinishStrong::writePrintable(info, cards, {when, note}, &error);
+    if (path.isEmpty()) {
+        say(tr("Couldn't make the cards: %1").arg(error));
+        return false;
+    }
+    QDesktopServices::openUrl(QUrl::fromLocalFile(path));
+    say(tr("Opened %n card(s) to print. The file goes away when you log out.", nullptr,
+           FinishStrong::count(cards).cards()));
+    return true;
+}
+
+void Backend::sendFinishStrong(const QString &when, const QString &note) {
+    if (m_current < 0 || m_sending)
+        return;
+    const ClassInfo info = m_classes[m_current];
+    const auto cards = FinishStrong::cards(info, m_today);
+    const QString url = Connect::Settings::load().canvasUrl;
+    const FinishStrong::Options options{when, note};
+    m_sending = true;
+    emit sendingChanged();
+    say(tr("Sending in Canvas…"));
+
+    auto result = std::make_shared<FinishStrong::SendResult>();
+    QThread *worker = QThread::create([this, info, cards, url, options, result] {
+        *result = FinishStrong::send(url, canvasToken(), info, cards, options, [this](int done, int total) {
+            QMetaObject::invokeMethod(this, [this, done, total] {
+                say(tr("Sending in Canvas… %1 of %2").arg(done).arg(total));
+            }, Qt::QueuedConnection);
+        });
+    });
+    connect(worker, &QThread::finished, this, [this, worker, result] {
+        worker->deleteLater();
+        m_sending = false;
+        emit sendingChanged();
+        QString text = tr("Sent %n message(s) in Canvas", nullptr, result->sent);
+        if (result->skipped)
+            text += tr("; %n skipped (no levels yet, or no Canvas id)", nullptr, result->skipped);
+        if (result->failed)
+            text += tr("; %n failed: %1", nullptr, result->failed).arg(result->error);
+        else if (result->sent == 0 && !result->error.isEmpty())
+            text = result->error;
+        say(text + ".");
+    });
+    worker->start();
 }

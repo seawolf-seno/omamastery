@@ -1,12 +1,16 @@
 #include "cli.h"
 
 #include <QDateTime>
+#include <algorithm>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QProcess>
 #include <QTextStream>
 
 #include "classbook.h"
+#include "connect/connect.h"
+#include "finishstrong.h"
 #include "samples.h"
 #include "school.h"
 #include "manageclasses.h"
@@ -40,8 +44,93 @@ QJsonObject classJson(const ClassInfo &info, const NowInfo &now, int index) {
 int usage() {
     err() << "Usage: omamastery [open [CLASS] | classes [--json] | now [--json] | init [--sample]\n"
              "                   | setup [--canvas URL] [--blackbaud] [--yes] [--dry-run] [--forget] | draft\n"
-             "                   | archive CLASS... | archive --all | delete CLASS [--yes] | restore PATH]\n";
+             "                   | archive CLASS... | archive --all | delete CLASS [--yes] | restore PATH\n"
+             "                   | finish-strong CLASS [--when TEXT] [--note TEXT] [--print] [--send [--yes]]]\n";
     return 1;
+}
+
+QString option(const QStringList &arguments, const QString &name) {
+    const int i = arguments.indexOf(name);
+    return i >= 0 ? arguments.value(i + 1) : QString();
+}
+
+// Finish Strong cards for one class. Prints counts, never a student's name:
+// --print opens the cards in the browser, --send sends each student their own
+// in Canvas after asking (or with --yes).
+int finishStrong(const QStringList &arguments, const Classbook &book) {
+    const QString id = arguments.value(2);
+    if (id.isEmpty() || id.startsWith("--")) {
+        err() << "Usage: omamastery finish-strong CLASS [--when TEXT] [--note TEXT] [--print] [--send [--yes]]\n"
+                 "CLASS is the folder name, as `omamastery classes` lists it.\n";
+        return 1;
+    }
+    const auto classes = book.loadClasses();
+    const auto it = std::find_if(classes.begin(), classes.end(), [&](const ClassInfo &c) { return c.id == id; });
+    if (it == classes.end()) {
+        err() << "No class " << id << " in " << book.root() << "\n";
+        return 1;
+    }
+    const ClassInfo &info = *it;
+    QDate today = QDate::fromString(qEnvironmentVariable("OMAMASTERY_TODAY"), Qt::ISODate);
+    if (!today.isValid())
+        today = QDate::currentDate();
+    const FinishStrong::Options options{option(arguments, "--when"), option(arguments, "--note")};
+    const auto cards = FinishStrong::cards(info, today);
+    const auto c = FinishStrong::count(cards);
+
+    out() << info.name << (info.sample ? " (sample)" : "") << ": " << c.cards() << " cards\n"
+          << "  " << c.focus << " with objectives to work on first\n"
+          << "  " << c.stretch << " to stretch toward Extending\n"
+          << "  " << c.extending << " at Extending on everything assessed\n";
+    if (c.noLevels)
+        out() << "  " << c.noLevels << " with no levels yet (no card)\n";
+    if (options.when.isEmpty())
+        out() << "Tip: --when \"Thursday, Dec 10, in class\" tells students when they can show it.\n";
+    out().flush();
+
+    if (arguments.contains("--print")) {
+        QString error;
+        const QString path = FinishStrong::writePrintable(info, cards, options, &error);
+        if (path.isEmpty()) {
+            err() << error << "\n";
+            return 1;
+        }
+        out() << "Cards to print: " << path << " (removed when you log out)\n";
+        if (qEnvironmentVariable("OMAMASTERY_NO_OPEN").isEmpty())
+            QProcess::startDetached("xdg-open", {path});
+    }
+
+    if (arguments.contains("--send")) {
+        if (info.sample) {
+            err() << "This is a sample class with made-up students; nothing was sent.\n";
+            return 1;
+        }
+        out() << c.withCanvas << " can be sent in Canvas (each student gets only their own)";
+        if (c.cards() > c.withCanvas)
+            out() << "; " << c.cards() - c.withCanvas << " have no Canvas id";
+        out() << ".\n";
+        out().flush();
+        if (c.withCanvas == 0)
+            return 1;
+        if (!arguments.contains("--yes")) {
+            out() << "Send them now? Type yes: ";
+            out().flush();
+            QTextStream in(stdin);
+            if (in.readLine().trimmed().toLower() != "yes") {
+                out() << "Nothing sent.\n";
+                return 1;
+            }
+        }
+        QString token = qEnvironmentVariable("OMAMASTERY_CANVAS_TOKEN");
+        if (token.isEmpty())
+            token = Connect::Secrets::load("canvas");
+        const auto result = FinishStrong::send(Connect::Settings::load().canvasUrl, token, info, cards, options);
+        out() << "Sent " << result.sent << ", skipped " << result.skipped << ", failed " << result.failed << "\n";
+        if (!result.error.isEmpty())
+            err() << result.error << "\n";
+        return result.failed || (result.sent == 0 && !result.error.isEmpty()) ? 1 : 0;
+    }
+    return 0;
 }
 
 } // namespace
@@ -49,7 +138,7 @@ int usage() {
 bool Cli::handles(const QStringList &arguments) {
     if (arguments.size() < 2)
         return false;
-    static const QStringList commands{"classes", "now", "init", "setup", "draft", "archive", "delete", "restore", "help", "--help", "-h"};
+    static const QStringList commands{"classes", "now", "init", "setup", "draft", "archive", "delete", "restore", "finish-strong", "help", "--help", "-h"};
     return commands.contains(arguments[1]);
 }
 
@@ -68,6 +157,8 @@ int Cli::run(const QStringList &arguments) {
         return ManageClasses::remove(arguments);
     if (command == "restore")
         return ManageClasses::restore(arguments);
+    if (command == "finish-strong")
+        return finishStrong(arguments, book);
     if (command == "init") {
         QString report;
         QString error;

@@ -4,5 +4,15 @@
   "%n objectives, from the long-range plan in this class's folder.": {
     "one": "%n objective, from the long-range plan in this class's folder.",
     "other": "%n objectives, from the long-range plan in this class's folder."
-  }
+  },
+  "Opened %n card(s) to print. The file goes away when you log out.": {
+    "one": "Opened %n card to print. The file goes away when you log out.",
+    "other": "Opened %n cards to print. The file goes away when you log out."
+  },
+  "Sent %n message(s) in Canvas": { "one": "Sent %n message in Canvas", "other": "Sent %n messages in Canvas" },
+  "; %n skipped (no levels yet, or no Canvas id)": {
+    "one": "; %n skipped (no levels yet, or no Canvas id)",
+    "other": "; %n skipped (no levels yet, or no Canvas id)"
+  },
+  "; %n failed: %1": { "one": "; %n failed: %1", "other": "; %n failed: %1" }
 }

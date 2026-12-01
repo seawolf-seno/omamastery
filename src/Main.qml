@@ -187,6 +187,14 @@ ApplicationWindow {
                         onClicked: backend.openFolder()
                     }
                     Button {
+                        text: qsTr("Finish strong")
+                        flat: true
+                        enabled: backend.students.length > 0
+                        onClicked: finishStrongDialog.open()
+                        ToolTip.visible: hovered
+                        ToolTip.text: qsTr("A card for each student: where their effort counts most before finals")
+                    }
+                    Button {
                         text: qsTr("Plan next steps")
                         highlighted: true
                         Material.foreground: theme.accentForeground
@@ -249,6 +257,130 @@ ApplicationWindow {
             onAccepted: {
                 if (win.classAction.kind === "archive") backend.archiveClass(win.classAction.id)
                 else if (win.classAction.kind === "delete") backend.deleteClass(win.classAction.id)
+            }
+        }
+
+        // ---- Finish Strong: a card per student before finals ----
+        Dialog {
+            id: finishStrongDialog
+            anchors.centerIn: parent
+            width: Math.min(parent.width - 48, 560)
+            height: Math.min(parent.height - 48, implicitHeight)
+            modal: true
+            title: qsTr("Finish strong in %1").arg(backend.current.name || "")
+            property var preview: ({})
+            function refresh() { preview = backend.finishStrongPreview(whenField.text, noteField.text) }
+            onAboutToShow: refresh()
+
+            ColumnLayout {
+                anchors.fill: parent
+                spacing: 10
+                Label {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    textFormat: Text.PlainText
+                    color: win.dim
+                    text: qsTr("Each student gets their own card: up to three objectives below Proficient, the level they're at and the one to aim for. Students at Proficient everywhere get a stretch toward Extending.")
+                }
+                TextField {
+                    id: whenField
+                    Layout.fillWidth: true
+                    placeholderText: qsTr("When can they show it? (Thursday, Dec 10, in class)")
+                    onTextChanged: finishStrongDialog.refresh()
+                }
+                TextField {
+                    id: noteField
+                    Layout.fillWidth: true
+                    placeholderText: qsTr("A line of your own (optional)")
+                    onTextChanged: finishStrongDialog.refresh()
+                }
+                Label {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    textFormat: Text.PlainText
+                    readonly property var p: finishStrongDialog.preview
+                    text: qsTr("%1 cards: %2 to work on first, %3 to stretch, %4 at Extending.").arg(p.cards || 0).arg(p.focus || 0).arg(p.stretch || 0).arg(p.extending || 0)
+                          + ((p.noLevels || 0) > 0 ? " " + qsTr("%1 with no levels yet get no card.").arg(p.noLevels) : "")
+                }
+                Label {
+                    text: qsTr("One of the cards:")
+                    color: win.dim
+                    visible: (finishStrongDialog.preview.example || "") !== ""
+                }
+                ScrollView {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 200
+                    visible: (finishStrongDialog.preview.example || "") !== ""
+                    TextArea {
+                        readOnly: true
+                        wrapMode: Text.WordWrap
+                        textFormat: Text.PlainText
+                        text: (finishStrongDialog.preview.subject || "") + "\n\n" + (finishStrongDialog.preview.example || "")
+                    }
+                }
+                Label {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    textFormat: Text.PlainText
+                    color: win.dim
+                    readonly property var p: finishStrongDialog.preview
+                    text: p.sample ? qsTr("A sample class: you can print its cards, but nothing is sent.")
+                          : !p.canvas ? qsTr("Connect to Canvas (setup) to send cards as messages.")
+                          : qsTr("Send in Canvas: each of %1 students gets only their own card, as a private message from you.").arg(p.withCanvas || 0)
+                }
+            }
+            footer: DialogButtonBox {
+                Button {
+                    text: qsTr("Close")
+                    flat: true
+                    DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
+                }
+                Button {
+                    text: qsTr("Print cards")
+                    flat: true
+                    enabled: (finishStrongDialog.preview.cards || 0) > 0
+                    onClicked: backend.printFinishStrong(whenField.text, noteField.text)
+                }
+                Button {
+                    text: backend.sending ? qsTr("Sending…") : qsTr("Send in Canvas…")
+                    highlighted: true
+                    Material.foreground: theme.accentForeground
+                    readonly property var p: finishStrongDialog.preview
+                    enabled: !backend.sending && !p.sample && p.canvas && (p.withCanvas || 0) > 0
+                    onClicked: sendConfirm.open()
+                }
+            }
+        }
+
+        Dialog {
+            id: sendConfirm
+            anchors.centerIn: parent
+            width: Math.min(parent.width - 48, 420)
+            modal: true
+            title: qsTr("Send %1 messages?").arg(finishStrongDialog.preview.withCanvas || 0)
+            Label {
+                width: parent.width
+                wrapMode: Text.WordWrap
+                textFormat: Text.PlainText
+                color: win.dim
+                text: qsTr("Each student in %1 gets their own card in Canvas Inbox. Sent messages can't be taken back.").arg(backend.current.name || "")
+            }
+            footer: DialogButtonBox {
+                Button {
+                    text: qsTr("Cancel")
+                    flat: true
+                    DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
+                }
+                Button {
+                    text: qsTr("Send")
+                    highlighted: true
+                    Material.foreground: theme.accentForeground
+                    DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
+                }
+            }
+            onAccepted: {
+                backend.sendFinishStrong(whenField.text, noteField.text)
+                finishStrongDialog.close()
             }
         }
 

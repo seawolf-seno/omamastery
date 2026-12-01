@@ -34,6 +34,7 @@ class Backend : public QObject {
     Q_PROPERTY(QString notes READ notes NOTIFY changed)
     Q_PROPERTY(QString thisWeek READ thisWeek NOTIFY changed)
     Q_PROPERTY(QString schoolYear READ schoolYear NOTIFY changed)
+    Q_PROPERTY(bool sending READ sending NOTIFY sendingChanged)
 
 public:
     explicit Backend(const QString &root = {}, QObject *parent = nullptr);
@@ -76,6 +77,15 @@ public:
     Q_INVOKABLE bool archiveClass(const QString &id);
     Q_INVOKABLE bool deleteClass(const QString &id);
 
+    // Finish Strong cards for the class on screen (finishstrong.h). The
+    // preview has counts, whether Canvas is connected, and one card's text.
+    Q_INVOKABLE QVariantMap finishStrongPreview(const QString &when, const QString &note) const;
+    // Opens the printable cards in the browser; true when they were written.
+    Q_INVOKABLE bool printFinishStrong(const QString &when, const QString &note);
+    // Sends each student their own card in Canvas, in the background.
+    Q_INVOKABLE void sendFinishStrong(const QString &when, const QString &note);
+    bool sending() const { return m_sending; }
+
     // For tests: pretend it is this moment instead of now.
     void setClock(const QDateTime &when);
 
@@ -84,6 +94,7 @@ public:
 signals:
     void changed();
     void statusChanged();
+    void sendingChanged();
 
 private:
     void rearmWatcher();
@@ -107,4 +118,5 @@ private:
     QFileSystemWatcher m_watcher;
     QTimer m_debounce;
     QTimer m_minute;
+    bool m_sending = false;
 };

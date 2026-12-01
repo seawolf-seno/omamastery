@@ -9,6 +9,7 @@ WORK="$(mktemp -d)"
 PORT=$((20000 + RANDOM % 20000))
 trap 'kill $SERVER 2>/dev/null || true; rm -rf "$WORK"' EXIT
 
+export FAKE_SCHOOL_OUTBOX="$WORK/outbox.jsonl"
 python3 -I "$ROOT/tests/fake_school.py" "$PORT" &
 SERVER=$!
 for _ in $(seq 50); do (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null && break; sleep 0.1; done
@@ -129,5 +130,37 @@ has "$WORK/bad" "didn't accept that token"
 mkdir -p "$WORK/repo/.git"
 if OMAMASTERY_HOME="$WORK/repo/Classes" "$BIN" setup --yes >"$WORK/git" 2>&1; then fail "wrote into a git repo"; fi
 has "$WORK/git" "inside a git repository"
+
+# Finish Strong: counts only on the terminal; each student their own message.
+export XDG_RUNTIME_DIR="$WORK/run" OMAMASTERY_NO_OPEN=1 OMAMASTERY_TODAY=2026-11-30
+mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"
+fs="$("$BIN" finish-strong robotics --when "Dec 10 in class" --print)"
+echo "$fs"
+for name in Sam Sammy Lio Rory; do
+  [[ $fs != *"$name"* ]] || fail "finish-strong printed a student name ($name)"
+done
+cards="$XDG_RUNTIME_DIR/omamastery/finish-strong-robotics.html"
+[[ -f $cards && $(stat -c %a "$cards") == 600 ]] || fail "printable cards missing or not private"
+has "$cards" "Finish strong in Robotics"
+if echo no | "$BIN" finish-strong robotics --send >/dev/null; then fail "sent without a yes"; fi
+[[ ! -s $FAKE_SCHOOL_OUTBOX ]] || fail "a message went out without a yes"
+sent="$("$BIN" finish-strong robotics --when "Dec 10 in class" --send --yes)"
+[[ $sent == *"failed 0"* ]] || fail "finish-strong send: $sent"
+n=$(wc -l < "$FAKE_SCHOOL_OUTBOX")
+[[ $n -ge 1 ]] || fail "no messages sent"
+[[ $sent == *"Sent $n,"* ]] || fail "sent count: $sent vs $n"
+python3 -I - "$FAKE_SCHOOL_OUTBOX" <<'PY' || fail "finish-strong messages are wrong"
+import json, sys
+msgs = [json.loads(l) for l in open(sys.argv[1])]
+recipients = [m["recipients[]"] for m in msgs]
+assert all(len(r) == 1 for r in recipients), recipients          # one student per message
+assert len({r[0] for r in recipients}) == len(msgs), recipients   # nobody twice
+for m in msgs:
+    assert m["group_conversation"] == ["false"]
+    assert m["context_code"] == ["course_102"]
+    assert m["subject"] == ["Finish strong in Robotics"]
+    assert m["body"][0].startswith("Hi "), m["body"]
+    assert "Dec 10 in class" in m["body"][0] or "Extending" in m["body"][0]
+PY
 
 echo "setup e2e: all checks passed"

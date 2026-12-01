@@ -10,6 +10,7 @@ HEADERS += \
     src/cli.h \
     src/manageclasses.h \
     src/documents.h \
+    src/finishstrong.h \
     src/connect/connect.h \
     src/connect/http.h \
     src/connect/importer.h \
@@ -27,6 +28,7 @@ SOURCES += \
     src/cli.cpp \
     src/manageclasses.cpp \
     src/documents.cpp \
+    src/finishstrong.cpp \
     src/connect/connect.cpp \
     src/connect/http.cpp \
     src/connect/importer.cpp \

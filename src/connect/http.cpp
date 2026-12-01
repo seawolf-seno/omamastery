@@ -84,6 +84,17 @@ Http::Reply Http::postForm(const QUrl &url, const QUrlQuery &form, const Headers
     return send(url, "POST", form.toString(QUrl::FullyEncoded).toUtf8(), headers);
 }
 
+QByteArray Http::encodeFields(const Fields &fields) {
+    QByteArrayList pairs;
+    for (const auto &field : fields)
+        pairs << QUrl::toPercentEncoding(field.first) + '=' + QUrl::toPercentEncoding(field.second);
+    return pairs.join('&');
+}
+
+Http::Reply Http::postFields(const QUrl &url, const Fields &fields) const {
+    return send(url, "POST", encodeFields(fields), {{"Content-Type", "application/x-www-form-urlencoded"}});
+}
+
 QJsonArray Http::getAll(const QUrl &url, QString *error, int maxPages) const {
     QJsonArray all;
     QUrl page = url;

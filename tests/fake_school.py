@@ -112,6 +112,22 @@ class Handler(BaseHTTPRequestHandler):
             link = f"http://{self.headers['Host']}{urlparse(self.path).path}?{parts}"
         self.send(200, chunk, link)
 
+    def do_POST(self):
+        # Canvas Inbox: each message is recorded to $FAKE_SCHOOL_OUTBOX, one JSON line.
+        url = urlparse(self.path)
+        if url.path != "/api/v1/conversations":
+            return self.send(404, {"message": "no such fake route"})
+        if self.headers.get("Authorization", "") != f"Bearer {CANVAS_TOKEN}":
+            return self.send(401, {"errors": [{"message": "Invalid access token."}]})
+        length = int(self.headers.get("Content-Length", "0"))
+        form = parse_qs(self.rfile.read(length).decode("utf-8"), keep_blank_values=True)
+        if not form.get("recipients[]") or not form.get("body"):
+            return self.send(400, {"errors": [{"message": "recipients and body are required"}]})
+        import os
+        with open(os.environ["FAKE_SCHOOL_OUTBOX"], "a", encoding="utf-8") as f:
+            f.write(json.dumps(form) + "\n")
+        return self.send(201, [{"id": 1}])
+
     def do_GET(self):
         url = urlparse(self.path)
         q = parse_qs(url.query)

@@ -30,6 +30,11 @@ public:
 
     Reply get(const QUrl &url) const;
     Reply postForm(const QUrl &url, const QUrlQuery &form, const Headers &extra = {}) const;
+    // The same, with every key and value percent-encoded, "+" included, so
+    // free text (a message body with "C++" or "&") arrives exactly as written.
+    using Fields = QList<QPair<QString, QString>>;
+    Reply postFields(const QUrl &url, const Fields &fields) const;
+    static QByteArray encodeFields(const Fields &fields);
 
     // Follows Link: rel="next" and joins every page. Lists that come wrapped
     // as {"value": [...]} (Blackbaud) are unwrapped.
