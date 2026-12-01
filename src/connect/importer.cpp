@@ -562,6 +562,80 @@ QVector<MeetingBlock> applyMeetings(const QJsonArray &meetings, const Schedule &
     return bells;
 }
 
+QVector<DatedMeeting> datedMeetings(const QJsonArray &meetings) {
+    QVector<DatedMeeting> out;
+    for (const auto &value : meetings) {
+        const QJsonObject m = value.toObject();
+        DatedMeeting d;
+        d.section = text(m, {"section_id", "id"});
+        d.date = localDate(text(m, {"meeting_date", "date"}));
+        QString letter;
+        guessDayBlock(text(m, {"block_name", "block"}), &letter, &d.block);
+        if (d.block == 0) {
+            static const QRegularExpression digit(R"(\d)");
+            const auto found = digit.match(text(m, {"block_name", "block"}));
+            if (found.hasMatch())
+                d.block = found.captured(0).toInt();
+        }
+        d.start = clockTime(text(m, {"start_time"}));
+        d.end = clockTime(text(m, {"end_time"}));
+        d.room = text(m, {"room_name", "room"});
+        if (!d.section.isEmpty() && d.date.isValid() && d.start.isValid() && d.end.isValid() && d.start < d.end)
+            out.append(d);
+    }
+    std::sort(out.begin(), out.end(), [](const DatedMeeting &a, const DatedMeeting &b) {
+        return a.date != b.date ? a.date < b.date : a.start < b.start;
+    });
+    return out;
+}
+
+bool writeMeetings(const QString &root, const QVector<DatedMeeting> &meetings, const QDate &from, const QDate &to,
+                   QString *report) {
+    // Section → class folder, from every class set up here.
+    QHash<QString, QString> classOf;
+    const auto entries = QDir(root).entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot);
+    for (const auto &entry : entries) {
+        const QString path = entry.filePath() + "/class.toml";
+        if (!QFileInfo::exists(path))
+            continue;
+        try {
+            const toml::table t = toml::parse_file(path.toStdString());
+            const QString section = QString::fromStdString(t["blackbaud_section"].value_or(std::string())).trimmed();
+            if (!section.isEmpty())
+                classOf.insert(section, entry.fileName());
+        } catch (const toml::parse_error &) {
+        }
+    }
+    QString rows;
+    int count = 0;
+    for (const auto &m : meetings) {
+        const QString id = classOf.value(m.section);
+        if (id.isEmpty())
+            continue;
+        rows += QStringLiteral("\n[[meeting]]\ndate = \"%1\"\nclass = %2\nblock = %3\nstart = \"%4\"\nend = \"%5\"\nroom = %6\n")
+                    .arg(m.date.toString(Qt::ISODate), tomlString(id))
+                    .arg(m.block)
+                    .arg(m.start.toString("HH:mm"), m.end.toString("HH:mm"), tomlString(m.room));
+        ++count;
+    }
+    if (count == 0)
+        return false;
+    const QString text =
+        QStringLiteral("# Class meetings from Blackbaud, %1 to %2, saved by `omamastery setup` on %3.\n"
+                       "# OmaMastery and OmaClass use these for the class happening now, so rotating,\n"
+                       "# reverse and shortened days are right. Days not listed use the bell times in\n"
+                       "# schedule.toml. Run setup again to refresh. No student names here.\n")
+            .arg(from.toString(Qt::ISODate), to.toString(Qt::ISODate), QDate::currentDate().toString(Qt::ISODate)) +
+        rows;
+    QString error;
+    if (!writeFile(root + "/meetings.toml", text, &error))
+        return false;
+    *report = QStringLiteral("%1 class meetings saved from Blackbaud (%2 to %3)")
+                  .arg(count)
+                  .arg(from.toString("MMM d"), to.toString("MMM d"));
+    return true;
+}
+
 // ---------------------------------------------------------------- starting levels
 
 QVector<Score> scoresFromCanvas(const QJsonArray &submissions) {

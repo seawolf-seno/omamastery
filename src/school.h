@@ -21,6 +21,18 @@ struct OffRange {
     QString label;
 };
 
+// One class meeting on one date, from Blackbaud (meetings.toml). Real
+// schedules rotate and change (reverse days, shortened days), so a dated
+// meeting beats the bell table whenever there is one.
+struct Meeting {
+    QDate date;
+    QString classId; // the class's folder name under ~/Classes
+    int block = 0;
+    QTime start;
+    QTime end;
+    QString room;
+};
+
 // What kind of day a date is at school.
 struct DayInfo {
     enum Kind { School, Weekend, Off, OutOfYear };
@@ -43,6 +55,10 @@ public:
     int nextBlockAfter(const QTime &time) const;
     const Block *block(int number) const;
     const QVector<Block> &blocks() const { return m_blocks; }
+    // Meetings on this date from meetings.toml (next to schedule.toml), by
+    // start time; empty when Blackbaud gave none for that day.
+    QVector<Meeting> meetingsOn(const QDate &date) const;
+    int meetingCount() const { return int(m_meetings.size()); }
 
     QDate firstDay() const { return m_firstDay; }
     QDate lastDay() const { return m_lastDay; }
@@ -55,4 +71,5 @@ private:
     QMap<QDate, QString> m_fridays;
     QVector<OffRange> m_off;
     QVector<Block> m_blocks;
+    QVector<Meeting> m_meetings;
 };

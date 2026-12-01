@@ -548,6 +548,89 @@ private slots:
         return Classbook::loadClass(dir.filePath("demo"));
     }
 
+    void nowFollowsDatedMeetingsOnRotatingDays() {
+        QTemporaryDir dir;
+        QString report, error;
+        QVERIFY(Samples::init(dir.path(), true, &report, &error));
+        // Wednesday Nov 4 runs in reverse: Advanced CS first, AP CSP after lunch.
+        write(dir.filePath("meetings.toml"),
+              "[[meeting]]\ndate = \"2026-11-04\"\nclass = \"advanced-cs\"\nblock = 2\nstart = \"08:00\"\nend = \"09:15\"\nroom = \"CH1\"\n\n"
+              "[[meeting]]\ndate = \"2026-11-04\"\nclass = \"ap-csp\"\nblock = 1\nstart = \"12:20\"\nend = \"13:35\"\nroom = \"101\"\n\n"
+              "[[meeting]]\ndate = \"2026-11-04\"\nclass = \"gone\"\nblock = 3\nstart = \"10:00\"\nend = \"11:00\"\nroom = \"\"\n\n"
+              "[[meeting]]\ndate = \"not a date\"\nclass = \"ap-csp\"\nblock = 1\nstart = \"08:00\"\nend = \"09:00\"\n");
+        Classbook book(dir.path());
+        Schedule schedule;
+        QVERIFY(schedule.load(book.schedulePath()));
+        QCOMPARE(schedule.meetingCount(), 3);
+        const auto classes = book.loadClasses();
+
+        NowInfo now = Classbook::now(classes, schedule, QDateTime(QDate(2026, 11, 4), QTime(8, 30)));
+        QCOMPARE(now.status, NowInfo::Now);
+        QCOMPARE(classes[now.index].id, QString("advanced-cs"));
+        QCOMPARE(now.text, QString("A day · Block 2 · now until 9:15"));
+
+        // A class folder that's gone is skipped; the next real class is AP CSP.
+        now = Classbook::now(classes, schedule, QDateTime(QDate(2026, 11, 4), QTime(9, 30)));
+        QCOMPARE(now.status, NowInfo::Next);
+        QCOMPARE(classes[now.index].id, QString("ap-csp"));
+        QCOMPARE(now.text, QString("A day · Block 1 · next at 12:20"));
+
+        now = Classbook::now(classes, schedule, QDateTime(QDate(2026, 11, 4), QTime(14, 0)));
+        QCOMPARE(now.status, NowInfo::None);
+        QCOMPARE(now.text, QString("A day · done for today"));
+
+        // A day with no dated meetings still uses the bell table.
+        now = Classbook::now(classes, schedule, QDateTime(QDate(2026, 11, 2), QTime(8, 30)));
+        QCOMPARE(classes[now.index].id, QString("ap-csp"));
+        // A day off is still a day off.
+        now = Classbook::now(classes, schedule, QDateTime(QDate(2026, 11, 11), QTime(8, 30)));
+        QCOMPARE(now.index, -1);
+    }
+
+    void brokenMeetingsFileFallsBackToBells() {
+        QTemporaryDir dir;
+        QString report, error;
+        QVERIFY(Samples::init(dir.path(), true, &report, &error));
+        write(dir.filePath("meetings.toml"), "[[meeting]\nbroken");
+        Classbook book(dir.path());
+        Schedule schedule;
+        QVERIFY(schedule.load(book.schedulePath()));
+        QCOMPARE(schedule.meetingCount(), 0);
+        const NowInfo now = Classbook::now(book.loadClasses(), schedule, QDateTime(QDate(2026, 11, 2), QTime(8, 30)));
+        QCOMPARE(now.status, NowInfo::Now);
+    }
+
+    void datedMeetingsComeFromBlackbaud() {
+        const QJsonArray meetings{
+            QJsonObject{{"section_id", 7}, {"block_name", "Block 8"}, {"room_name", "CH1"},
+                        {"meeting_date", "2026-12-03T00:00:00"}, {"start_time", "1900-01-01T08:00:00-08:00"},
+                        {"end_time", "1900-01-01T09:15:00-08:00"}},
+            QJsonObject{{"section_id", 7}, {"block_name", "Block 8"}, {"meeting_date", "2026-12-01T00:00:00"},
+                        {"start_time", "1900-01-01T12:45:00-08:00"}, {"end_time", "1900-01-01T14:00:00-08:00"}},
+            QJsonObject{{"section_id", 7}, {"block_name", "Block 8"}, {"meeting_date", "2026-12-02T00:00:00"}}};
+        const auto dated = Importer::datedMeetings(meetings);
+        QCOMPARE(dated.size(), 2); // the one with no times is left out
+        QCOMPARE(dated[0].date, QDate(2026, 12, 1));
+        QCOMPARE(dated[0].start, QTime(12, 45));
+        QCOMPARE(dated[1].block, 8);
+        QCOMPARE(dated[1].room, QString("CH1"));
+
+        QTemporaryDir dir;
+        QDir().mkpath(dir.filePath("adv"));
+        write(dir.filePath("adv/class.toml"), "name = \"Advanced\"\nblackbaud_section = \"7\"\n");
+        QString report;
+        QVERIFY(Importer::writeMeetings(dir.path(), dated, QDate(2026, 11, 30), QDate(2027, 2, 21), &report));
+        QVERIFY(report.startsWith("2 class meetings"));
+        Schedule schedule;
+        write(dir.filePath("schedule.toml"), Samples::scheduleToml().toUtf8());
+        QVERIFY(schedule.load(dir.filePath("schedule.toml")));
+        QCOMPARE(schedule.meetingsOn(QDate(2026, 12, 3)).size(), 1);
+        QCOMPARE(schedule.meetingsOn(QDate(2026, 12, 3)).first().classId, QString("adv"));
+        // No class here for a section: nothing to write.
+        QVERIFY(!Importer::writeMeetings(dir.path(), {{QDate(2026, 12, 1), "99", 1, QTime(8, 0), QTime(9, 0), ""}},
+                                         QDate(2026, 11, 30), QDate(2026, 12, 27), &report));
+    }
+
     void finishStrongCardsFollowTheStudentPageRule() {
         QTemporaryDir dir;
         const ClassInfo info = finishStrongClass(dir);

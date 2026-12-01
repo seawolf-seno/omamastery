@@ -54,6 +54,9 @@ QString refresh(const Settings &settings, QString *error);
 struct PullResult {
     QVector<Importer::ClassDraft> classes;
     QVector<Importer::MeetingBlock> bells;
+    QVector<Importer::DatedMeeting> meetings; // every meeting, by date
+    QDate meetingsFrom;
+    QDate meetingsTo;
     QStringList warnings; // field names and counts only, never values
     QString error;
 };

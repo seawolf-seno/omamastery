@@ -77,6 +77,15 @@ struct ClassDraft {
     QString continues;          // the earlier Canvas course whose folder this one takes over
 };
 
+struct DatedMeeting { // one class meeting on one date, read from Blackbaud
+    QDate date;
+    QString section; // Blackbaud section id
+    int block = 0;
+    QTime start;
+    QTime end;
+    QString room;
+};
+
 struct MeetingBlock { // one block's bell times, read from Blackbaud meetings
     int number = 0;
     QTime start;
@@ -136,6 +145,8 @@ QVector<ClassDraft> matchSections(QVector<ClassDraft> *canvas, const QVector<Cla
 // room and bell times for every draft with a Blackbaud section.
 QVector<MeetingBlock> applyMeetings(const QJsonArray &meetings, const Schedule &schedule, QVector<ClassDraft> *drafts);
 QTime clockTime(const QString &value);
+// Every meeting as it is on its date, for meetings.toml.
+QVector<DatedMeeting> datedMeetings(const QJsonArray &meetings);
 
 // ---- Files ----
 QString slug(const QString &text);
@@ -167,6 +178,12 @@ bool writeClass(const QString &root, const ClassDraft &draft, QString *report, Q
 // Replaces schedule.toml's placeholder bell times with the ones from Blackbaud.
 // Leaves bell times the teacher already set alone.
 bool writeBellTimes(const QString &schedulePath, const QVector<MeetingBlock> &blocks, QString *report);
+
+// Writes root/meetings.toml: each dated meeting of a class set up under root
+// (matched by blackbaud_section in its class.toml), from..to. No names: dates,
+// blocks, times and rooms. Replaces the file; returns false when nothing matched.
+bool writeMeetings(const QString &root, const QVector<DatedMeeting> &meetings, const QDate &from, const QDate &to,
+                   QString *report);
 
 // The folder (or a parent) is a git work tree: refuse, so real names can't be committed.
 QString gitRepoAbove(const QString &path);

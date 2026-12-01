@@ -99,6 +99,27 @@ has "$C/schedule.toml" '{ number = 3, start = "11:40", end = "13:05" }'
 has "$C/schedule.toml" 'Blocks 1, 3 from Blackbaud'
 [[ $(grep -c 'Bell schedule' "$C/schedule.toml") == 1 ]] || fail "bell note repeated"
 
+# Dated meetings: every meeting of a class set up here, as it is on its date.
+m="$C/meetings.toml"
+[[ -f $m ]] || fail "no meetings.toml"
+has "$m" 'class = "ap-computer-science-principles-block-1a"'
+has "$m" 'class = "robotics"'
+lacks "$m" 'Advisory'
+lacks "$m" 'Rory'
+reverse="$(date -d "$(date +%Y-%m-%d) -$(( $(date +%u) - 1 )) days +2 days" +%Y-%m-%d)"
+python3 -I - "$m" "$reverse" <<'PY' || fail "meetings.toml rows are wrong"
+import sys, tomllib
+rows = tomllib.load(open(sys.argv[1], "rb"))["meeting"]
+csp = [r for r in rows if r["class"].startswith("ap-computer")]
+assert any(r["date"] == sys.argv[2] and r["start"] == "12:20" for r in csp), "no reverse-day meeting"
+assert sum(r["start"] == "08:00" for r in csp) > 1
+dates = {r["date"] for r in rows}
+assert max(dates) > min(dates), dates
+# Twelve weeks: Mondays and Wednesdays for CSP, Tuesdays and Thursdays for Robotics.
+assert len(csp) == 24, len(csp)
+assert all(set(r) == {"date", "class", "block", "start", "end", "room"} for r in rows)
+PY
+
 # OmaClass reads students (from roster.toml) and rooms.
 json="$("$BIN" classes --json)"
 [[ $json == *'"room":"Lab 204"'* && $json == *'"Mara"'* ]] || fail "classes --json: $json"

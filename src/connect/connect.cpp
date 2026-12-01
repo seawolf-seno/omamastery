@@ -441,18 +441,43 @@ PullResult list(const Settings &s, const QString &canvasToken, const QString &bl
                 for (const auto &d : r.classes)
                     if (!d.blackbaudSection.isEmpty())
                         ids << d.blackbaudSection;
-                const QDate from = QDate::currentDate().addDays(1 - QDate::currentDate().dayOfWeek());
-                const QJsonArray meetings = sky.getAll(
-                    skyUrl(s, "/schedules/meetings",
-                           {{"start_date", from.toString(Qt::ISODate)}, {"end_date", from.addDays(27).toString(Qt::ISODate)},
-                            {"section_ids", ids.join(',')}}),
-                    &error);
+                // Twelve weeks from this Monday, four at a time: each meeting as
+                // it really is on its date (rotations, reverse and short days).
+                const QDate today = QDate::currentDate();
+                const QDate from = today.addDays(1 - today.dayOfWeek());
+                QJsonArray meetings;
+                QDate to = from.addDays(-1);
+                for (int chunk = 0; chunk < 3; ++chunk) {
+                    const QDate start = from.addDays(28 * chunk);
+                    const QDate end = start.addDays(27);
+                    QString chunkError;
+                    const QJsonArray part = sky.getAll(
+                        skyUrl(s, "/schedules/meetings",
+                               {{"start_date", start.toString(Qt::ISODate)}, {"end_date", end.toString(Qt::ISODate)},
+                                {"section_ids", ids.join(',')}}),
+                        &chunkError);
+                    if (!chunkError.isEmpty()) {
+                        if (chunk == 0)
+                            error = chunkError;
+                        else
+                            r.warnings << QStringLiteral("Blackbaud meetings after %1 skipped: %2")
+                                              .arg(start.addDays(-1).toString("MMM d"), chunkError);
+                        break;
+                    }
+                    for (const auto &m : part)
+                        meetings.append(m);
+                    to = end;
+                }
                 if (!error.isEmpty())
                     r.warnings << QStringLiteral("Blackbaud meeting times skipped: %1").arg(error);
                 else if (meetings.isEmpty())
-                    r.warnings << QStringLiteral("Blackbaud has no class meetings in the next four weeks, so day, block and room weren't set.");
-                else
+                    r.warnings << QStringLiteral("Blackbaud has no class meetings in the next twelve weeks, so day, block and room weren't set.");
+                else {
                     r.bells = Importer::applyMeetings(meetings, schedule, &r.classes);
+                    r.meetings = Importer::datedMeetings(meetings);
+                    r.meetingsFrom = from;
+                    r.meetingsTo = to;
+                }
             }
         }
     }
@@ -586,6 +611,9 @@ WriteResult write(const QString &root, const PullResult &pulled) {
         w.lines << report;
     }
     if (Importer::writeBellTimes(root + "/schedule.toml", pulled.bells, &report))
+        w.lines << report;
+    if (!pulled.meetings.isEmpty() &&
+        Importer::writeMeetings(root, pulled.meetings, pulled.meetingsFrom, pulled.meetingsTo, &report))
         w.lines << report;
     return w;
 }

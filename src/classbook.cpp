@@ -356,6 +356,40 @@ NowInfo Classbook::now(const QVector<ClassInfo> &classes, const Schedule &schedu
         info.text = day.label.isEmpty() ? QStringLiteral("No classes today") : day.label;
         return info;
     }
+    // Blackbaud's meetings for today, when setup saved them: the real times,
+    // whatever the rotation (reverse days, shortened days, assemblies).
+    const QVector<Meeting> meetings = schedule.meetingsOn(when.date());
+    if (!meetings.isEmpty()) {
+        const QString prefix = day.type.isEmpty() ? QString() : QStringLiteral("%1 day · ").arg(day.type);
+        auto indexOf = [&](const QString &id) {
+            for (int i = 0; i < classes.size(); ++i)
+                if (classes[i].id == id)
+                    return i;
+            return -1;
+        };
+        const QTime time = when.time();
+        for (const auto &m : meetings) {
+            const int index = indexOf(m.classId);
+            if (index >= 0 && time >= m.start && time < m.end) {
+                info.status = NowInfo::Now;
+                info.index = index;
+                info.text = prefix + QStringLiteral("Block %1 · now until %2").arg(m.block).arg(m.end.toString("h:mm"));
+                return info;
+            }
+        }
+        for (const auto &m : meetings) {
+            const int index = indexOf(m.classId);
+            if (index >= 0 && m.start > time) {
+                info.status = NowInfo::Next;
+                info.index = index;
+                info.text = prefix + QStringLiteral("Block %1 · next at %2").arg(m.block).arg(m.start.toString("h:mm"));
+                return info;
+            }
+        }
+        info.text = prefix + QStringLiteral("done for today");
+        return info;
+    }
+
     if (day.type.isEmpty()) {
         info.text = QStringLiteral("Not sure if today is an A or B day");
         return info;

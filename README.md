@@ -14,6 +14,7 @@ Everything lives in `~/Classes` as files you can read, and so can any AI agent:
 | File | What it holds |
 |---|---|
 | `schedule.toml` | A/B days, the Friday rotation, days off, bell times |
+| `meetings.toml` | Each class meeting by date, from Blackbaud: the real times on rotating, reverse and shortened days. Used for the class happening now; days without meetings use the bell times |
 | `<class>/class.toml` | Name, A/B day, block, OmaClass room |
 | `<class>/roster.toml` | A real class's students: private, stays on this computer |
 | `<class>/ideas.toml` | The course's core ideas and the shared joints they connect to |

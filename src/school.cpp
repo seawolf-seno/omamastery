@@ -1,5 +1,8 @@
 #include "school.h"
 
+#include <QFileInfo>
+
+#include <algorithm>
 #include <toml++/toml.hpp>
 
 namespace {
@@ -93,7 +96,41 @@ bool Schedule::load(const QString &path, QString *error) {
         }
     }
     std::sort(m_blocks.begin(), m_blocks.end(), [](const Block &a, const Block &b) { return a.start < b.start; });
+
+    // Dated meetings, when setup saved them. A broken file is skipped: the
+    // bell table still works.
+    m_meetings.clear();
+    const QString meetingsPath = QFileInfo(path).absolutePath() + "/meetings.toml";
+    if (QFileInfo::exists(meetingsPath)) {
+        try {
+            const toml::table meetingsFile = toml::parse_file(meetingsPath.toStdString());
+            if (const auto *rows = meetingsFile["meeting"].as_array()) {
+                for (const auto &item : *rows) {
+                    const auto *row = item.as_table();
+                    if (!row)
+                        continue;
+                    Meeting m{parseDate(str((*row)["date"])), str((*row)["class"]).trimmed(),
+                              int((*row)["block"].value_or(int64_t(0))), parseTime(str((*row)["start"])),
+                              parseTime(str((*row)["end"])), str((*row)["room"]).trimmed()};
+                    if (m.date.isValid() && !m.classId.isEmpty() && m.start.isValid() && m.end.isValid() && m.start < m.end)
+                        m_meetings.append(m);
+                }
+            }
+        } catch (const toml::parse_error &) {
+        }
+    }
+    std::sort(m_meetings.begin(), m_meetings.end(), [](const Meeting &a, const Meeting &b) {
+        return a.date != b.date ? a.date < b.date : a.start < b.start;
+    });
     return true;
+}
+
+QVector<Meeting> Schedule::meetingsOn(const QDate &date) const {
+    QVector<Meeting> out;
+    for (const auto &m : m_meetings)
+        if (m.date == date)
+            out.append(m);
+    return out;
 }
 
 DayInfo Schedule::day(const QDate &date) const {

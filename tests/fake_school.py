@@ -84,6 +84,8 @@ SKY_STUDENTS = {"5003": [{"id": 801, "first_name": "Rory", "last_name": "Fenn"}]
 MEETS = {5001: ([0, 2], "Block 1", "08:00", "09:25", "Lab 204"),
          5002: ([1, 3], "Block 3", "11:40", "13:05", "Room 110"),
          5003: ([0, 1, 2, 3], "Advisory", "10:00", "10:30", "Room 9")}
+# This week's Wednesday runs in reverse, as rotating schedules do.
+REVERSE_DAY = date.today() - timedelta(days=date.today().weekday()) + timedelta(days=2)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -181,6 +183,8 @@ class Handler(BaseHTTPRequestHandler):
                 while d <= end:
                     for sid, (days, block, t0, t1, room) in MEETS.items():
                         if sid in wanted and d.weekday() in days:
+                            if sid == 5001 and d == REVERSE_DAY:  # a reverse day: CSP meets after lunch
+                                t0, t1 = "12:20", "13:35"
                             rows.append({"section_id": sid, "block_name": block, "room_name": room,
                                          "meeting_date": d.isoformat() + "T00:00:00",
                                          "start_time": f"1900-01-01T{t0}:00-05:00", "end_time": f"1900-01-01T{t1}:00-05:00"})
