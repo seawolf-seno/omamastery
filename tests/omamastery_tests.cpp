@@ -10,6 +10,7 @@
 #include "classbook.h"
 #include "documents.h"
 #include "finishstrong.h"
+#include "studentnotes.h"
 #include "connect/http.h"
 #include "connect/connect.h"
 #include "connect/importer.h"
@@ -525,6 +526,12 @@ private slots:
         const QString text = QString::fromUtf8(file.readAll());
         QVERIFY(text.startsWith("# My own guide"));
         QCOMPARE(text.count("## Real classes"), 1);
+        QCOMPARE(text.count("student-notes/"), 1);
+        // A guide from before student notes gets the one line, once.
+        write(path, "# Old guide\nNever open `roster.toml`.\n");
+        Samples::addRealClassRules(path);
+        Samples::addRealClassRules(path);
+        QCOMPARE(readText(path).count("student-notes/"), 1);
     }
 
     // A made-up class for Finish Strong: Mara has work below Proficient, Teo is
@@ -629,6 +636,102 @@ private slots:
         // No class here for a section: nothing to write.
         QVERIFY(!Importer::writeMeetings(dir.path(), {{QDate(2026, 12, 1), "99", 1, QTime(8, 0), QTime(9, 0), ""}},
                                          QDate(2026, 11, 30), QDate(2026, 12, 27), &report));
+    }
+
+    static QString readText(const QString &path) {
+        QFile file(path);
+        return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()) : QString();
+    }
+
+    void studentNoteNamesMatchOmaLocker() {
+        // OmaLocker's note_name, so both apps open the same file.
+        QCOMPARE(StudentNotes::noteName("Mara Quill"), QString("Mara Quill"));
+        QCOMPARE(StudentNotes::noteName("Sam: the Second"), QString("Sam - the Second"));
+        QCOMPARE(StudentNotes::noteName("A/B #1 [x]?"), QString("A-B -1 -x--"));
+        QCOMPARE(StudentNotes::noteName("  ..Dot.  "), QString("Dot"));
+        QCOMPARE(StudentNotes::noteName("..."), QString("Untitled"));
+    }
+
+    void studentNotesGoInTheTeachersLocker() {
+        QTemporaryDir dir;
+        const QString locker = dir.filePath("Locker");
+        QDir().mkpath(locker + "/People");
+        write(locker + "/Me.md", "---\ntype: person\nrole: teacher\n---\n# Me\n");
+        qputenv("OMALOCKER_LOCKER", locker.toUtf8());
+        QString error;
+        const QString path = StudentNotes::add(dir.filePath("Classes"), "Mara Quill", "Physics", QDate(2026, 12, 1),
+                                               "Explained  free-body\ndiagrams to her group", &error);
+        QCOMPARE(path, locker + "/People/Mara Quill.md");
+        QCOMPARE(QFile::permissions(path) & (QFileDevice::ReadGroup | QFileDevice::ReadOther), QFileDevice::Permissions());
+        QString text = readText(path);
+        QVERIFY(text.startsWith("---\ntype: person\nrole: student\nshare:\n  - private\n---\n# Mara Quill\n"));
+        // OmaLocker's block sits above the notes, so its import keeps them below.
+        QVERIFY(text.indexOf("<!-- /omalocker:omamastery -->") < text.indexOf("## My notes"));
+        QVERIFY(text.endsWith("## My notes\n- 2026-12-01 · Physics: Explained free-body diagrams to her group\n"));
+
+        StudentNotes::add(dir.filePath("Classes"), "Mara Quill", "AP Physics: Mechanics", QDate(2026, 12, 3), "Retook it: Proficient", &error);
+        text = readText(path);
+        QVERIFY(text.endsWith("- 2026-12-01 · Physics: Explained free-body diagrams to her group\n"
+                              "- 2026-12-03 · AP Physics- Mechanics: Retook it: Proficient\n"));
+        const auto notes = StudentNotes::read(path);
+        QCOMPARE(notes.size(), 2);
+        QCOMPARE(notes[0].date, QDate(2026, 12, 3)); // newest first
+        QCOMPARE(notes[0].className, QString("AP Physics- Mechanics"));
+        QCOMPARE(notes[0].text, QString("Retook it: Proficient"));
+        qunsetenv("OMALOCKER_LOCKER");
+    }
+
+    void studentNotesKeepTheTeachersWordsAndOmaLockersBlock() {
+        QTemporaryDir dir;
+        const QString locker = dir.filePath("Locker");
+        QDir().mkpath(locker + "/People");
+        write(locker + "/Me.md", "role: teacher\n");
+        qputenv("OMALOCKER_LOCKER", locker.toUtf8());
+        // As OmaLocker writes it when a note existed before its block: block after My notes.
+        write(locker + "/People/Teo.md",
+              "---\ntype: person\n---\n# Teo\n\n## My notes\nLoves labs.\n- 2026-11-30 · Physics: First note\n\n\n"
+              "<!-- omalocker:omamastery -->\n### [[Physics]]\n<!-- /omalocker:omamastery -->\n\n## Family\nCall Tuesdays.\n");
+        QString error;
+        QVERIFY(!StudentNotes::add(dir.filePath("Classes"), "Teo", "Physics", QDate(2026, 12, 1), "Second note", &error).isEmpty());
+        const QString text = readText(locker + "/People/Teo.md");
+        QVERIFY(text.contains("Loves labs.\n- 2026-11-30 · Physics: First note\n- 2026-12-01 · Physics: Second note\n\n<!-- omalocker:omamastery -->"));
+        QVERIFY(text.endsWith("## Family\nCall Tuesdays.\n"));
+        // A note can't open an OmaLocker block or start a heading of its own.
+        StudentNotes::add(dir.filePath("Classes"), "Teo", "Physics", QDate(2026, 12, 2), "<!-- omalocker:x -->\n## Hi", &error);
+        QVERIFY(readText(locker + "/People/Teo.md").contains("- 2026-12-02 · Physics: <! -- omalocker:x --> ## Hi\n"));
+        QVERIFY(StudentNotes::add(dir.filePath("Classes"), "Teo", "Physics", QDate(2026, 12, 2), "   \n", &error).isEmpty());
+        qunsetenv("OMALOCKER_LOCKER");
+    }
+
+    void studentNotesWithoutALockerStayInClasses() {
+        QTemporaryDir dir;
+        qputenv("OMALOCKER_LOCKER", dir.filePath("no-locker").toUtf8());
+        QString error;
+        const QString path = StudentNotes::add(dir.filePath("Classes"), "Ines", "Robotics", QDate(2026, 12, 1), "Wired the sensor", &error);
+        QCOMPARE(path, dir.filePath("Classes/student-notes/Ines.md"));
+        QCOMPARE(QFile::permissions(dir.filePath("Classes/student-notes")) & (QFileDevice::ReadOther | QFileDevice::ReadGroup), QFileDevice::Permissions());
+        const QString text = readText(path);
+        QVERIFY(!text.contains("omalocker"));
+        QVERIFY(text.endsWith("## My notes\n- 2026-12-01 · Robotics: Wired the sensor\n"));
+        // A student's page lists them through the backend, newest first.
+        QString report;
+        QVERIFY(Samples::init(dir.filePath("Classes"), false, &report, &error));
+        QDir().mkpath(dir.filePath("Classes/demo"));
+        write(dir.filePath("Classes/demo/class.toml"), "name = \"Robotics\"\n");
+        write(dir.filePath("Classes/demo/roster.toml"), "[[student]]\nname = \"Ines\"\n");
+        Backend backend(dir.filePath("Classes"));
+        backend.setClock(QDateTime(QDate(2026, 12, 2), QTime(9, 0)));
+        backend.reload();
+        backend.selectClassId("demo");
+        QCOMPARE(backend.addStudentNote("Ines", "Helped Teo debug"), QString());
+        const QVariantList notes = backend.studentNotes("Ines");
+        QCOMPARE(notes.size(), 2);
+        QCOMPARE(notes[0].toMap().value("text").toString(), QString("Helped Teo debug"));
+        QCOMPARE(notes[0].toMap().value("date").toString(), QString("2026-12-02"));
+        QVERIFY(!backend.studentNotesPlace("Ines").value("locker").toBool());
+        // The agent guide fences the folder off.
+        QVERIFY(readText(dir.filePath("Classes/AGENTS.md")).isEmpty() || Samples::realClassRules().contains("student-notes/"));
+        qunsetenv("OMALOCKER_LOCKER");
     }
 
     void finishStrongCardsFollowTheStudentPageRule() {

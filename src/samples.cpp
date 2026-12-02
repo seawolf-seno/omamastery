@@ -343,8 +343,9 @@ edit `class.toml`, `plan.toml` and `ideas.toml`, and read `long-range-plan.*`,
 `syllabus*`, `canvas-plan.md` and `schedule.toml`.
 
 Never open `roster.toml`, `mastery.csv` or `notes.md` in a real class: they
-hold real students' names and the teacher's notes about them. Never write a
-student's name anywhere.
+hold real students' names and the teacher's notes about them. Never open
+anything in `student-notes/`: the teacher's notes about each student. Never
+write a student's name anywhere.
 )";
 }
 
@@ -353,9 +354,15 @@ void Samples::addRealClassRules(const QString &agentsPath) {
     if (!file.open(QIODevice::ReadWrite))
         return;
     const QByteArray text = file.readAll();
-    // Added once, below whatever the teacher already has.
-    if (text.contains("roster.toml"))
+    // Added once, below whatever the teacher already has; a guide from
+    // before student notes gets that one line.
+    if (text.contains("roster.toml")) {
+        if (!text.contains("student-notes/")) {
+            file.seek(file.size());
+            file.write("\nNever open anything in `student-notes/`: the teacher's notes about each student.\n");
+        }
         return;
+    }
     file.seek(file.size());
     file.write(realClassRules().toUtf8());
 }

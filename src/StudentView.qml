@@ -16,6 +16,20 @@ FocusScope {
 
     Keys.onEscapePressed: page.back()
 
+    // Notes: read again after each save.
+    property int notesSerial: 0
+    property string noteError: ""
+    property bool showAllNotes: false
+    onStudentChanged: { noteError = ""; showAllNotes = false }
+    function saveNote() {
+        const error = backend.addStudentNote(page.student, noteField.text)
+        page.noteError = error
+        if (error === "") {
+            noteField.text = ""
+            page.notesSerial++
+        }
+    }
+
     component LevelPill: Rectangle {
         id: pill
         property string level: ""
@@ -133,6 +147,110 @@ FocusScope {
                 text: (page.report.taught || 0) === 0 ? qsTr("Nothing taught yet.")
                     : qsTr("%1 of %2 objectives taught so far have a level · %3 at Proficient or above")
                         .arg(page.report.assessed).arg(page.report.taught).arg(page.report.proficient)
+            }
+
+            // ---- Notes: a dated line each, in the student's Markdown note ----
+            Rectangle {
+                Layout.fillWidth: true
+                implicitHeight: notesColumn.implicitHeight + 28
+                radius: theme.radius
+                color: win.surface
+                border.color: win.line
+                ColumnLayout {
+                    id: notesColumn
+                    x: 14; y: 14
+                    width: parent.width - 28
+                    spacing: 10
+                    readonly property var place: { page.notesSerial; return page.student ? backend.studentNotesPlace(page.student) : ({}) }
+                    readonly property var notes: { page.notesSerial; return page.student ? backend.studentNotes(page.student) : [] }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Label {
+                            text: qsTr("Notes")
+                            color: win.ink
+                            font.pixelSize: 15
+                            font.weight: Font.DemiBold
+                        }
+                        Item { Layout.fillWidth: true }
+                        Button {
+                            text: qsTr("Open in Obsidian")
+                            flat: true
+                            visible: !!notesColumn.place.locker
+                            onClicked: Qt.openUrlExternally("obsidian://open?path=" + encodeURIComponent(notesColumn.place.path))
+                        }
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 8
+                        TextField {
+                            id: noteField
+                            objectName: "noteField"
+                            Layout.fillWidth: true
+                            placeholderText: qsTr("A quick note on their learning. Enter saves; dictate with Voxtype")
+                            onAccepted: page.saveNote()
+                        }
+                        Button {
+                            text: qsTr("Add")
+                            enabled: noteField.text.trim() !== ""
+                            onClicked: page.saveNote()
+                        }
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        visible: page.noteError !== ""
+                        wrapMode: Text.WordWrap
+                        textFormat: Text.PlainText
+                        text: page.noteError
+                        color: theme.accent
+                    }
+                    Repeater {
+                        model: page.showAllNotes ? notesColumn.notes : notesColumn.notes.slice(0, 5)
+                        delegate: RowLayout {
+                            required property var modelData
+                            Layout.fillWidth: true
+                            spacing: 12
+                            Label {
+                                Layout.preferredWidth: 52
+                                Layout.alignment: Qt.AlignTop
+                                text: modelData.dateLabel
+                                color: win.dim
+                                font.pixelSize: 12
+                                textFormat: Text.PlainText
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                wrapMode: Text.WordWrap
+                                textFormat: Text.PlainText
+                                text: modelData.text
+                                color: win.ink
+                            }
+                            Label {
+                                Layout.alignment: Qt.AlignTop
+                                text: modelData.className
+                                color: win.dim
+                                font.pixelSize: 11
+                                textFormat: Text.PlainText
+                            }
+                        }
+                    }
+                    Button {
+                        visible: !page.showAllNotes && notesColumn.notes.length > 5
+                        flat: true
+                        text: qsTr("Show all %1 notes").arg(notesColumn.notes.length)
+                        onClicked: page.showAllNotes = true
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                        textFormat: Text.PlainText
+                        color: win.dim
+                        font.pixelSize: 11
+                        text: notesColumn.notes.length === 0
+                              ? qsTr("Each note gets today's date and this class. Saved in %1, readable only by you.").arg(notesColumn.place.shown || "")
+                              : qsTr("Saved in %1, readable only by you.").arg(notesColumn.place.shown || "")
+                    }
+                }
             }
 
             // ---- Next steps ----

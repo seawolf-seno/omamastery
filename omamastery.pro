@@ -18,6 +18,7 @@ HEADERS += \
     src/setupflow.h \
     src/samples.h \
     src/school.h \
+    src/studentnotes.h \
     src/theme.h \
     src/translator.h
 
@@ -36,6 +37,7 @@ SOURCES += \
     src/setupflow.cpp \
     src/samples.cpp \
     src/school.cpp \
+    src/studentnotes.cpp \
     src/theme.cpp \
     src/translator.cpp
 

@@ -86,6 +86,14 @@ public:
     Q_INVOKABLE void sendFinishStrong(const QString &when, const QString &note);
     bool sending() const { return m_sending; }
 
+    // Quick dated notes about a student (studentnotes.h), from the class on
+    // screen. Returns "" when saved, or why not.
+    Q_INVOKABLE QString addStudentNote(const QString &student, const QString &text);
+    // Newest first: {date, dateLabel, className, text}.
+    Q_INVOKABLE QVariantList studentNotes(const QString &student) const;
+    // Where they're kept: {path, folder, locker (bool)}.
+    Q_INVOKABLE QVariantMap studentNotesPlace(const QString &student) const;
+
     // For tests: pretend it is this moment instead of now.
     void setClock(const QDateTime &when);
 
@@ -95,6 +103,7 @@ signals:
     void changed();
     void statusChanged();
     void sendingChanged();
+    void notesChanged();
 
 private:
     void rearmWatcher();

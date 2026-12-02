@@ -4,6 +4,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QLocale>
 #include <QProcess>
 #include <QThread>
 #include <QStandardPaths>
@@ -11,6 +12,7 @@
 
 #include "documents.h"
 #include "finishstrong.h"
+#include "studentnotes.h"
 #include "connect/connect.h"
 #include "samples.h"
 
@@ -573,4 +575,38 @@ void Backend::sendFinishStrong(const QString &when, const QString &note) {
         say(text + ".");
     });
     worker->start();
+}
+
+// ---- Student notes ----
+
+QString Backend::addStudentNote(const QString &student, const QString &text) {
+    if (m_current < 0)
+        return tr("Pick a class first.");
+    QString error;
+    const QString path = StudentNotes::add(m_book.root(), student, m_classes[m_current].name, m_today, text, &error);
+    if (path.isEmpty())
+        return error;
+    say(tr("Note saved for %1.").arg(student));
+    emit notesChanged();
+    return {};
+}
+
+QVariantList Backend::studentNotes(const QString &student) const {
+    QVariantList list;
+    for (const auto &note : StudentNotes::read(StudentNotes::pathFor(m_book.root(), student)))
+        list.append(QVariantMap{{"date", note.date.toString(Qt::ISODate)},
+                                {"dateLabel", QLocale().toString(note.date, "MMM d")},
+                                {"className", note.className},
+                                {"text", note.text}});
+    return list;
+}
+
+QVariantMap Backend::studentNotesPlace(const QString &student) const {
+    const QString path = StudentNotes::pathFor(m_book.root(), student);
+    const bool locker = !StudentNotes::teacherLocker().isEmpty();
+    QString shown = path;
+    const QString home = QDir::homePath();
+    if (shown.startsWith(home + "/"))
+        shown = "~" + shown.mid(home.size());
+    return {{"path", path}, {"shown", shown}, {"locker", locker}};
 }

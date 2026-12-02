@@ -73,6 +73,21 @@ address and Blackbaud app go in `/etc/omamastery/connect.toml` (see
 `docs/connect.toml.example`). A link like
 `omamastery://setup?canvas=yourschool.instructure.com` fills in the address.
 
+## Student notes
+
+On a student's page, type a quick note on their learning and press Enter (or
+dictate it with Voxtype). Each note is one line with today's date and the
+class: `- 2026-12-01 · Physics: Explained free-body diagrams to her group`.
+The page lists them newest first.
+
+With a teacher's [OmaLocker](https://github.com/seawolf-seno/omalocker)
+(`~/Locker`, `Me.md` with `role: teacher`), notes go under `## My notes` in
+the student's private note, `~/Locker/People/<name>.md`, which `omalocker
+import students` fills with their levels and never rewrites below its block.
+"Open in Obsidian" opens it. Without a Locker they go in
+`~/Classes/student-notes/<name>.md`. Either way the file is readable only by
+you, and `AGENTS.md` tells agents never to open it.
+
 ## Finish strong
 
 Before finals, press "Finish strong" (or run `omamastery finish-strong CLASS`)
