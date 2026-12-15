@@ -83,27 +83,10 @@ void Backend::loadCurrentFiles() {
     m_mastery.clear();
     m_levelNotes.clear();
     m_notes.clear();
-    m_posts.clear();
-    m_struggleSummary.clear();
-    m_lastSummary = {};
+    loadStruggles();
     if (m_current < 0)
         return;
     const QString dir = m_classes[m_current].dir;
-    m_posts = Struggles::read(dir);
-    m_lastSummary = Struggles::lastSummary(dir);
-    QFile summary(Struggles::summaryPath(dir));
-    if (summary.open(QIODevice::ReadOnly)) {
-        m_struggleSummary = QString::fromUtf8(summary.readAll().left(200 * 1024));
-        // The marker line is for OmaMastery and the title repeats the class
-        // name; the rest is shown as Markdown, with nothing in it that could
-        // load or run: no images, no HTML.
-        if (m_struggleSummary.startsWith(QStringLiteral("<!--")))
-            m_struggleSummary = m_struggleSummary.mid(m_struggleSummary.indexOf('\n') + 1);
-        if (m_struggleSummary.startsWith(QStringLiteral("# ")))
-            m_struggleSummary = m_struggleSummary.mid(m_struggleSummary.indexOf('\n') + 1).trimmed();
-        m_struggleSummary.replace('&', QStringLiteral("&amp;")).replace('<', QStringLiteral("&lt;"))
-            .replace(QStringLiteral("!["), QStringLiteral("["));
-    }
     m_mastery = Classbook::loadMastery(dir + "/mastery.csv");
     m_levelNotes = Classbook::loadMasteryNotes(dir + "/mastery.csv");
     QFile notes(dir + "/notes.md");
@@ -630,16 +613,35 @@ QVariantMap Backend::studentNotesPlace(const QString &student) const {
     return {{"path", path}, {"shown", shown}, {"locker", locker}};
 }
 
-QVariantMap Backend::struggles() const {
-    QVariantMap map;
-    if (m_current < 0)
-        return map;
-    const auto &info = m_classes[m_current];
+void Backend::loadStruggles() {
+    // A mastery click rewrites mastery.csv and reloads the class; the wall
+    // is worked out again only when something it shows could have changed.
+    const ClassInfo *info = m_current >= 0 ? &m_classes[m_current] : nullptr;
     const QDate today = clock().date();
-    const auto d = Struggles::digest(info, m_posts, today, m_lastSummary);
+    QString stamp;
+    if (info) {
+        const QFileInfo posts(Struggles::path(info->dir)), summary(Struggles::summaryPath(info->dir));
+        stamp = QStringList{info->dir, today.toString(Qt::ISODate),
+                            QString::number(posts.lastModified().toMSecsSinceEpoch()), QString::number(posts.size()),
+                            QString::number(summary.lastModified().toMSecsSinceEpoch()), QString::number(summary.size()),
+                            Struggles::aiAllowed(*info) ? "ai" : "code", QString::number(info->objectives.size())}
+                    .join('|');
+    }
+    if (stamp == m_strugglesStamp)
+        return;
+    m_strugglesStamp = stamp;
+    m_struggles.clear();
+    if (!info) {
+        emit strugglesChanged();
+        return;
+    }
+
+    const QVector<Struggles::Post> all = Struggles::read(info->dir);
+    const QDateTime last = Struggles::lastSummary(info->dir);
+    const auto d = Struggles::digest(*info, all, today, last);
     QVariantList posts;
     const QLocale locale;
-    for (const auto &post : m_posts) {
+    for (const auto &post : all) {
         const QDate date = post.when.date();
         const QString day = date == today ? tr("Today")
                             : date == today.addDays(-1) ? tr("Yesterday")
@@ -648,35 +650,77 @@ QVariantMap Backend::struggles() const {
                                  {"time", locale.toString(post.when.time(), QLocale::ShortFormat)},
                                  {"text", post.text},
                                  {"forTeacher", Struggles::needsTeacher(post.text)},
-                                 {"fresh", !m_lastSummary.isValid() || post.when > m_lastSummary}});
+                                 {"fresh", !last.isValid() || post.when > last}});
     }
-    map.insert("posts", posts);
-    map.insert("week", d.total);
-    map.insert("fresh", d.fresh);
-    map.insert("forTeacher", int(d.forTeacher.size()));
-    map.insert("summary", m_struggleSummary);
-    map.insert("summaryWhen", m_lastSummary.isValid() ? locale.toString(m_lastSummary, QStringLiteral("ddd MMM d, h:mm ap")) : QString());
-    map.insert("ai", Struggles::aiAllowed(info));
-    map.insert("sample", info.sample);
-    return map;
+
+    QString summary;
+    QFile file(Struggles::summaryPath(info->dir));
+    if (file.open(QIODevice::ReadOnly)) {
+        summary = QString::fromUtf8(file.readAll().left(200 * 1024));
+        // The marker line is for OmaMastery and the title repeats the class
+        // name; the rest is shown as Markdown, with nothing in it that could
+        // load or run: no images, no HTML.
+        if (summary.startsWith(QStringLiteral("<!--")))
+            summary = summary.mid(summary.indexOf('\n') + 1);
+        if (summary.startsWith(QStringLiteral("# ")))
+            summary = summary.mid(summary.indexOf('\n') + 1).trimmed();
+        summary.replace('&', QStringLiteral("&amp;")).replace('<', QStringLiteral("&lt;"))
+            .replace(QStringLiteral("!["), QStringLiteral("["));
+    }
+
+    m_struggles = QVariantMap{
+        {"posts", posts},
+        {"week", d.total},
+        {"fresh", d.fresh},
+        {"forTeacher", int(d.forTeacher.size())},
+        {"summary", summary},
+        {"summaryWhen", last.isValid() ? locale.toString(last, QStringLiteral("ddd MMM d, h:mm ap")) : QString()},
+        {"ai", Struggles::aiAllowed(*info)},
+        {"sample", info->sample}};
+    emit strugglesChanged();
 }
 
 bool Backend::morningOn() const {
-    if (m_morning < 0)
-        m_morning = Struggles::morningEnabled() ? 1 : 0;
+    // Asked of systemd once, in the background, so a slow systemctl never
+    // holds up the window; the switch shows off until the answer comes.
+    if (m_morning < 0 && !m_morningBusy) {
+        m_morningBusy = true;
+        auto *self = const_cast<Backend *>(this);
+        QThread *worker = QThread::create([self] {
+            const bool on = Struggles::morningEnabled();
+            QMetaObject::invokeMethod(self, [self, on] {
+                self->m_morning = on ? 1 : 0;
+                self->m_morningBusy = false;
+                emit self->morningChanged();
+            }, Qt::QueuedConnection);
+        });
+        connect(worker, &QThread::finished, worker, &QObject::deleteLater);
+        worker->start();
+    }
     return m_morning == 1;
 }
 
 void Backend::setMorningOn(bool on) {
-    QString error;
-    if (!Struggles::setMorning(on, &error)) {
-        say(error);
-    } else {
-        m_morning = on ? 1 : 0;
-        say(on ? tr("Struggle wall summaries are on: 6:30 each weekday morning, for every class with posts.")
-               : tr("Struggle wall summaries are off."));
-    }
-    emit morningChanged();
+    if (m_morningBusy)
+        return;
+    m_morningBusy = true;
+    QThread *worker = QThread::create([this, on] {
+        QString error;
+        const bool ok = Struggles::setMorning(on, &error);
+        QMetaObject::invokeMethod(this, [this, on, ok, error] {
+            m_morningBusy = false;
+            if (!ok) {
+                say(error);
+            } else {
+                m_morning = on ? 1 : 0;
+                say(on ? tr("Struggle wall summaries are on: 6:30 each weekday morning, for every class with posts.")
+                       : tr("Struggle wall summaries are off."));
+            }
+            emit morningChanged();
+        }, Qt::QueuedConnection);
+    });
+    connect(worker, &QThread::finished, worker, &QObject::deleteLater);
+    worker->start();
 }
 
 void Backend::summarizeStruggles() {

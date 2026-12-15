@@ -34,7 +34,11 @@ ColumnLayout {
         Switch {
             text: qsTr("Every morning")
             checked: backend.morningOn
-            onToggled: backend.setMorningOn(checked)
+            // Shows what systemd says, not just the click, so a failure flips it back.
+            onToggled: {
+                backend.setMorningOn(checked)
+                checked = Qt.binding(() => backend.morningOn)
+            }
             ToolTip.visible: hovered
             ToolTip.text: qsTr("At 6:30 on school days, a summary for every class with posts")
         }

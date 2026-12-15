@@ -39,8 +39,9 @@ class Backend : public QObject {
     Q_PROPERTY(QString schoolYear READ schoolYear NOTIFY changed)
     Q_PROPERTY(bool sending READ sending NOTIFY sendingChanged)
     // The class's struggle wall (struggles.h): posts newest first, the
-    // morning summary, and counts.
-    Q_PROPERTY(QVariantMap struggles READ struggles NOTIFY changed)
+    // morning summary, and counts. Worked out only when the wall's files,
+    // the class or the day change, not on every mastery click.
+    Q_PROPERTY(QVariantMap struggles READ struggles NOTIFY strugglesChanged)
     Q_PROPERTY(bool summarizing READ summarizing NOTIFY summarizingChanged)
     Q_PROPERTY(bool morningOn READ morningOn NOTIFY morningChanged)
 
@@ -102,7 +103,7 @@ public:
     // Where they're kept: {path, folder, locker (bool)}.
     Q_INVOKABLE QVariantMap studentNotesPlace(const QString &student) const;
 
-    QVariantMap struggles() const;
+    QVariantMap struggles() const { return m_struggles; }
     bool summarizing() const { return m_summarizer != nullptr; }
     bool morningOn() const;
     // Writes the class's summary now, in the background (the agent can take a minute).
@@ -120,11 +121,13 @@ signals:
     void sendingChanged();
     void notesChanged();
     void summarizingChanged();
+    void strugglesChanged();
     void morningChanged();
 
 private:
     void rearmWatcher();
     void loadCurrentFiles();
+    void loadStruggles();
     void say(const QString &text);
     QDateTime clock() const;
 
@@ -145,9 +148,10 @@ private:
     QTimer m_debounce;
     QTimer m_minute;
     bool m_sending = false;
-    QVector<Struggles::Post> m_posts;
-    QString m_struggleSummary;
-    QDateTime m_lastSummary;
+    QVariantMap m_struggles;
+    QString m_strugglesStamp; // what m_struggles was worked out from
     QProcess *m_summarizer = nullptr;
-    mutable int m_morning = -1; // unknown until first asked
+    // systemctl runs off the window's thread: -1 unknown, then 0 or 1.
+    mutable int m_morning = -1;
+    mutable bool m_morningBusy = false;
 };

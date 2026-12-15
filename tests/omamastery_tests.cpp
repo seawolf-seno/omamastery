@@ -875,6 +875,16 @@ private slots:
         QVERIFY(wall.value("ai").toBool());
         QCOMPARE(wall.value("posts").toList()[0].toMap().value("day").toString(), QString("Today"));
 
+        // A mastery click doesn't work the wall out again; a new post does.
+        QSignalSpy spy(&backend, &Backend::strugglesChanged);
+        backend.setLevel("Ava", "csp-search", "Proficient");
+        backend.reload();
+        QCOMPARE(spy.count(), 0);
+        QVERIFY(Struggles::add(dir.filePath("Classes/ap-csp"), QDateTime(QDate(2026, 12, 14), QTime(8, 50)), "what is a packet", &error));
+        backend.reload();
+        QCOMPARE(spy.count(), 1);
+        QCOMPARE(backend.struggles().value("posts").toList().size(), 10);
+
         // Agents are kept out of a real class's wall, in new guides and old ones.
         QVERIFY(Samples::realClassRules().contains("struggles.md"));
         const QString old = dir.filePath("old-AGENTS.md");
