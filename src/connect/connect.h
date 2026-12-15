@@ -24,6 +24,7 @@ struct Settings {
     QString blackbaudClientSecret;    // only for a confidential SKY app; PKCE needs none
     int blackbaudPort = 8765;         // http://localhost:<port>/callback, a redirect URI on the SKY app
     QString blackbaudUserId;          // fallback when /users/me isn't allowed
+    QString summaryAgent;             // the struggle wall's morning agent command (struggles.h)
 
     bool blackbaudReady() const { return !blackbaudSubscriptionKey.isEmpty() && !blackbaudClientId.isEmpty(); }
     QUrl canvasTokenPage() const;

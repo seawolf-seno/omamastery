@@ -34,6 +34,7 @@ struct ClassInfo {
     QString day;  // "A" or "B"
     int block = 0;
     QString room; // the Veyon room OmaClass uses for this class
+    QString pim;  // the class's id in pim, when it differs from the folder name
     bool sample = false;
     QStringList students;
     QVector<Objective> objectives;

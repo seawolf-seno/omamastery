@@ -47,6 +47,7 @@ void readSettings(const QString &path, Settings *s) {
         str("blackbaud_client_id", &s->blackbaudClientId);
         str("blackbaud_client_secret", &s->blackbaudClientSecret);
         str("blackbaud_user_id", &s->blackbaudUserId);
+        str("summary_agent", &s->summaryAgent);
         if (auto port = t["blackbaud_port"].value<int64_t>())
             s->blackbaudPort = int(*port);
     } catch (const toml::parse_error &) {

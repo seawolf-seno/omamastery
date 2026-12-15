@@ -31,7 +31,7 @@ int main(int argc, char *argv[]) {
 
     QGuiApplication app(argc, argv);
     app.setApplicationName("omamastery");
-    app.setApplicationVersion("0.3.0");
+    app.setApplicationVersion("0.3.1");
 
     // Matches the window to omamastery.desktop, so the compositor (Wayland
     // app_id) and the launcher pick up the installed icon.
@@ -73,7 +73,7 @@ int main(int argc, char *argv[]) {
 
     // Developer aid: OMAMASTERY_GRAB=out.png renders the window (offscreen is
     // fine) to an image and quits, so layout can be checked without a desktop.
-    // OMAMASTERY_TAB picks the tab (0 Today, 1 Mastery, 2 Plan).
+    // OMAMASTERY_TAB picks the tab (0 Today, 1 Mastery, 2 Plan, 3 Struggles).
     const QString grab = qEnvironmentVariable("OMAMASTERY_GRAB");
     if (!grab.isEmpty()) {
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());

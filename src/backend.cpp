@@ -1,5 +1,6 @@
 #include "backend.h"
 
+#include <QCoreApplication>
 #include <QDesktopServices>
 #include <QDir>
 #include <QFile>
@@ -82,9 +83,27 @@ void Backend::loadCurrentFiles() {
     m_mastery.clear();
     m_levelNotes.clear();
     m_notes.clear();
+    m_posts.clear();
+    m_struggleSummary.clear();
+    m_lastSummary = {};
     if (m_current < 0)
         return;
     const QString dir = m_classes[m_current].dir;
+    m_posts = Struggles::read(dir);
+    m_lastSummary = Struggles::lastSummary(dir);
+    QFile summary(Struggles::summaryPath(dir));
+    if (summary.open(QIODevice::ReadOnly)) {
+        m_struggleSummary = QString::fromUtf8(summary.readAll().left(200 * 1024));
+        // The marker line is for OmaMastery and the title repeats the class
+        // name; the rest is shown as Markdown, with nothing in it that could
+        // load or run: no images, no HTML.
+        if (m_struggleSummary.startsWith(QStringLiteral("<!--")))
+            m_struggleSummary = m_struggleSummary.mid(m_struggleSummary.indexOf('\n') + 1);
+        if (m_struggleSummary.startsWith(QStringLiteral("# ")))
+            m_struggleSummary = m_struggleSummary.mid(m_struggleSummary.indexOf('\n') + 1).trimmed();
+        m_struggleSummary.replace('&', QStringLiteral("&amp;")).replace('<', QStringLiteral("&lt;"))
+            .replace(QStringLiteral("!["), QStringLiteral("["));
+    }
     m_mastery = Classbook::loadMastery(dir + "/mastery.csv");
     m_levelNotes = Classbook::loadMasteryNotes(dir + "/mastery.csv");
     QFile notes(dir + "/notes.md");
@@ -103,7 +122,7 @@ void Backend::rearmWatcher() {
         watch << m_book.root() << m_book.schedulePath();
     for (const auto &info : m_classes) {
         watch << info.dir;
-        for (const char *name : {"class.toml", "plan.toml", "ideas.toml", "mastery.csv", "notes.md"}) {
+        for (const char *name : {"class.toml", "plan.toml", "ideas.toml", "mastery.csv", "notes.md", "struggles.md", "struggles-summary.md"}) {
             const QString path = info.dir + "/" + name;
             if (QFileInfo::exists(path))
                 watch << path;
@@ -411,8 +430,8 @@ QString Backend::agentPrompt(const QString &kind, const ClassInfo &info) {
             "for the units that plan.toml doesn't cover yet, each one a thing a student can do, tied to a core "
             "idea. Show them to me before adding them to plan.toml.");
     return intro + QStringLiteral(
-        "Then read plan.toml, mastery.csv and notes.md. Look at this week's and last week's objectives and "
-        "where students are. Suggest two or three small, concrete next steps for this week: what to reteach, "
+        "Then read plan.toml, mastery.csv, notes.md and struggles-summary.md if it's there (what students "
+        "said they're stuck on this week). Look at this week's and last week's objectives and where students are. Suggest two or three small, concrete next steps for this week: what to reteach, "
         "which groups to pull together, what practice or extension to give, and connections to other "
         "subjects through the core ideas' joints. Add them to the top of notes.md under today's date, "
         "then tell me in a few lines what you added.");
@@ -609,4 +628,80 @@ QVariantMap Backend::studentNotesPlace(const QString &student) const {
     if (shown.startsWith(home + "/"))
         shown = "~" + shown.mid(home.size());
     return {{"path", path}, {"shown", shown}, {"locker", locker}};
+}
+
+QVariantMap Backend::struggles() const {
+    QVariantMap map;
+    if (m_current < 0)
+        return map;
+    const auto &info = m_classes[m_current];
+    const QDate today = clock().date();
+    const auto d = Struggles::digest(info, m_posts, today, m_lastSummary);
+    QVariantList posts;
+    const QLocale locale;
+    for (const auto &post : m_posts) {
+        const QDate date = post.when.date();
+        const QString day = date == today ? tr("Today")
+                            : date == today.addDays(-1) ? tr("Yesterday")
+                            : locale.toString(date, QStringLiteral("ddd MMM d"));
+        posts.append(QVariantMap{{"day", day},
+                                 {"time", locale.toString(post.when.time(), QLocale::ShortFormat)},
+                                 {"text", post.text},
+                                 {"forTeacher", Struggles::needsTeacher(post.text)},
+                                 {"fresh", !m_lastSummary.isValid() || post.when > m_lastSummary}});
+    }
+    map.insert("posts", posts);
+    map.insert("week", d.total);
+    map.insert("fresh", d.fresh);
+    map.insert("forTeacher", int(d.forTeacher.size()));
+    map.insert("summary", m_struggleSummary);
+    map.insert("summaryWhen", m_lastSummary.isValid() ? locale.toString(m_lastSummary, QStringLiteral("ddd MMM d, h:mm ap")) : QString());
+    map.insert("ai", Struggles::aiAllowed(info));
+    map.insert("sample", info.sample);
+    return map;
+}
+
+bool Backend::morningOn() const {
+    if (m_morning < 0)
+        m_morning = Struggles::morningEnabled() ? 1 : 0;
+    return m_morning == 1;
+}
+
+void Backend::setMorningOn(bool on) {
+    QString error;
+    if (!Struggles::setMorning(on, &error)) {
+        say(error);
+    } else {
+        m_morning = on ? 1 : 0;
+        say(on ? tr("Struggle wall summaries are on: 6:30 each weekday morning, for every class with posts.")
+               : tr("Struggle wall summaries are off."));
+    }
+    emit morningChanged();
+}
+
+void Backend::summarizeStruggles() {
+    if (m_current < 0 || m_summarizer)
+        return;
+    const auto &info = m_classes[m_current];
+    // The same command the morning timer runs, so the app never waits on the agent.
+    m_summarizer = new QProcess(this);
+    auto env = QProcessEnvironment::systemEnvironment();
+    env.insert("OMAMASTERY_HOME", m_book.root());
+    m_summarizer->setProcessEnvironment(env);
+    const QString name = info.name;
+    connect(m_summarizer, &QProcess::finished, this, [this, name](int code, QProcess::ExitStatus status) {
+        const bool ok = status == QProcess::NormalExit && code == 0;
+        const QString output = QString::fromUtf8(m_summarizer->readAllStandardOutput());
+        m_summarizer->deleteLater();
+        m_summarizer = nullptr;
+        emit summarizingChanged();
+        say(!ok ? tr("Couldn't write the summary for %1.").arg(name)
+            : output.contains("summary by your agent") ? tr("Your agent summarized %1's struggle wall.").arg(name)
+                                                       : tr("Summarized %1's struggle wall (worked out by code).").arg(name));
+        reload();
+    });
+    m_summarizer->start(QCoreApplication::applicationFilePath(), {"struggles", info.id, "--summarize"});
+    emit summarizingChanged();
+    say(Struggles::aiAllowed(info) ? tr("Your agent is reading %1's posts…").arg(name)
+                                   : tr("Summarizing %1's posts…").arg(name));
 }

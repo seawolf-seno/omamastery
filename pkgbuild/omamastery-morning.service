@@ -1,0 +1,6 @@
+[Unit]
+Description=OmaMastery: summarize each class's struggle wall
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/omamastery morning

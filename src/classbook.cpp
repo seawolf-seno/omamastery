@@ -164,6 +164,7 @@ ClassInfo Classbook::loadClass(const QString &dir) {
         info.day = str(root["day"]).trimmed().toUpper();
         info.block = int(root["block"].value_or(int64_t(0)));
         info.room = str(root["room"]);
+        info.pim = str(root["pim"]).trimmed();
         info.sample = root["sample"].value_or(false);
         if (const auto *students = root["students"].as_array()) {
             for (const auto &student : *students) {

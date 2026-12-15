@@ -1,6 +1,9 @@
 #include "samples.h"
+#include "struggles.h"
 
 #include <QDate>
+#include <QDateTime>
+#include <algorithm>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -152,6 +155,63 @@ QString sampleLevel(const QString &student, const QString &objective) {
     if (roll < 38) return "Developing";
     if (roll < 86) return "Proficient";
     return "Extending";
+}
+
+} // namespace
+
+namespace {
+
+// Made-up struggle wall posts, as days before today and a time. One in
+// AP CSP is the kind the teacher should read themselves.
+struct SamplePost {
+    int daysAgo;
+    const char *time;
+    const char *text;
+};
+
+QVector<SamplePost> samplePosts(const QString &classId) {
+    if (classId == "ap-csp")
+        return {{5, "09:12", "Tracing nested loops on the quiz took forever, I lose track of the inner loop"},
+                {5, "21:40", "nested loops: I can't predict the output when the inner loop uses the outer variable"},
+                {4, "08:55", "I read the library documentation but I still don't know which function to call"},
+                {4, "19:03", "what's the difference between a parameter and a return value? the documentation uses both"},
+                {3, "10:20", "How does a request know which way to go across the internet? does it have a map?"},
+                {2, "09:47", "why does a request go through so many routers to get across the internet"},
+                {2, "13:15", "I get bullied at lunch and it's hard to focus in class after"},
+                {1, "08:31", "DNS vs IP address, I keep mixing them up"},
+                {0, "07:58", "the internet request diagram from Monday, what happens when a packet gets lost?"}};
+    if (classId == "foundations")
+        return {{4, "10:02", "when do I use elif instead of another if"},
+                {3, "11:30", "my if and else both run?? I think it's the indent"},
+                {3, "20:14", "what is the difference between = and == in an if"},
+                {2, "09:41", "how do I print each item in a list on its own line"},
+                {1, "10:05", "list index out of range error, I don't get why"},
+                {0, "08:12", "git says nothing to commit but I changed my file"}};
+    if (classId == "advanced-cs")
+        return {{4, "13:20", "how does the agent decide which tool to call"},
+                {3, "14:02", "my tool returns JSON but the agent ignores it"},
+                {2, "13:44", "agent loop: when does it stop observing and finish?"},
+                {1, "15:10", "think act observe, is observe just reading the tool result?"},
+                {0, "08:40", "protected route still gives a 401 after login, auth is confusing"}};
+    return {};
+}
+
+void addSamplePosts(const QString &dir, const QString &classId, QStringList *created) {
+    const QString path = Struggles::path(dir);
+    if (QFileInfo::exists(path))
+        return;
+    QDateTime now = QDateTime::fromString(qEnvironmentVariable("OMAMASTERY_NOW"), Qt::ISODate);
+    if (!now.isValid())
+        now = QDateTime::currentDateTime();
+    QVector<SamplePost> posts = samplePosts(classId);
+    // Oldest first, as they'd arrive.
+    std::stable_sort(posts.begin(), posts.end(), [](const SamplePost &a, const SamplePost &b) { return a.daysAgo > b.daysAgo; });
+    QString error;
+    for (const auto &post : posts)
+        Struggles::add(dir, QDateTime(now.date().addDays(-post.daysAgo), QTime::fromString(post.time, "HH:mm")),
+                       post.text, &error);
+    if (QFileInfo::exists(path))
+        created->append(path);
 }
 
 } // namespace
@@ -315,6 +375,10 @@ as you save, so the teacher sees your changes immediately.
   (`.md`, or `-document.md`) for you to read.
 - `<class>/syllabus.md`, `<class>/canvas-plan.md`: the course's Canvas syllabus
   and modules, read at setup. No student data.
+- `<class>/struggles.md`: the struggle wall, anonymous posts from students
+  about what they're stuck on, one dated line each. No names, by design:
+  never try to work out who wrote a post.
+- `<class>/struggles-summary.md`: the morning summary of those posts.
 - `<class>/roster.toml`: a real class's students. Private; see below.
 
 ## Rules
@@ -346,6 +410,10 @@ Never open `roster.toml`, `mastery.csv` or `notes.md` in a real class: they
 hold real students' names and the teacher's notes about them. Never open
 anything in `student-notes/`: the teacher's notes about each student. Never
 write a student's name anywhere.
+
+Never open `struggles.md` or `struggles-summary.md` in a real class: they are
+real students' own words. OmaMastery sends them to an agent itself, and only
+once the school's AI policy allows it.
 )";
 }
 
@@ -360,6 +428,11 @@ void Samples::addRealClassRules(const QString &agentsPath) {
         if (!text.contains("student-notes/")) {
             file.seek(file.size());
             file.write("\nNever open anything in `student-notes/`: the teacher's notes about each student.\n");
+        }
+        if (!text.contains("struggles.md")) {
+            file.seek(file.size());
+            file.write("\nNever open `struggles.md` or `struggles-summary.md` in a real class: they are real students' "
+                       "own words, from the anonymous struggle wall.\n");
         }
         return;
     }
@@ -433,6 +506,13 @@ bool Samples::init(const QString &root, bool withSampleClasses, QString *report,
                 "  filtering. Reteach with a small data set on Wednesday before searching.\n")
                                       .arg(sample.name);
             if (!writeNew(dir + "/notes.md", notes, &created, error)) return false;
+        }
+        // Made-up struggle wall posts, also for sample classes set up before
+        // the wall existed.
+        for (const auto &sample : sampleClasses()) {
+            const QString dir = root + "/" + sample.id;
+            if (Classbook::loadClass(dir).sample)
+                addSamplePosts(dir, sample.id, &created);
         }
     }
 

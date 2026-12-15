@@ -12,3 +12,13 @@ canvas_url = "https://pacificachristian.instructure.com"
 # blackbaud_subscription_key = ""
 # blackbaud_client_id = ""
 # blackbaud_port = 8765
+
+# The struggle wall (README "Struggle wall"). Real students' posts go to an AI
+# agent only once the school's AI policy allows it, and only this school-wide
+# file can say so; a teacher's own connect.toml can't turn it on.
+# struggles_ai_real_classes = true
+
+# The agent that writes the morning summary, in a teacher's own
+# ~/.config/omamastery/connect.toml. It gets the prompt on stdin and answers on
+# stdout. Quote with double quotes only. Default: Claude Code with no tools:
+# summary_agent = "claude -p --tools \"\" --strict-mcp-config --no-session-persistence"

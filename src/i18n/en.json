@@ -14,5 +14,7 @@
     "one": "; %n skipped (no levels yet, or no Canvas id)",
     "other": "; %n skipped (no levels yet, or no Canvas id)"
   },
-  "; %n failed: %1": { "one": "; %n failed: %1", "other": "; %n failed: %1" }
+  "; %n failed: %1": { "one": "; %n failed: %1", "other": "; %n failed: %1" },
+  "%n post(s) in the last 7 days": { "one": "%n post in the last 7 days", "other": "%n posts in the last 7 days" },
+  "%n to read yourself": { "one": "%n to read yourself", "other": "%n to read yourself" }
 }

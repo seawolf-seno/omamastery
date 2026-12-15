@@ -5,6 +5,7 @@ ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 mkdir -p "$ROOT/build"
 cd "$ROOT/build"
 
+"$ROOT/bin/headers-stamp" "$ROOT/build"
 qmake6 "$ROOT/omamastery.pro"
 make -j"$(nproc)"
 

@@ -8,6 +8,9 @@
 
 #include "classbook.h"
 #include "school.h"
+#include "struggles.h"
+
+class QProcess;
 
 // The app's state for QML: the class list, the class on screen, its plan and
 // mastery levels. Everything comes from the files in ~/Classes and is read
@@ -35,6 +38,11 @@ class Backend : public QObject {
     Q_PROPERTY(QString thisWeek READ thisWeek NOTIFY changed)
     Q_PROPERTY(QString schoolYear READ schoolYear NOTIFY changed)
     Q_PROPERTY(bool sending READ sending NOTIFY sendingChanged)
+    // The class's struggle wall (struggles.h): posts newest first, the
+    // morning summary, and counts.
+    Q_PROPERTY(QVariantMap struggles READ struggles NOTIFY changed)
+    Q_PROPERTY(bool summarizing READ summarizing NOTIFY summarizingChanged)
+    Q_PROPERTY(bool morningOn READ morningOn NOTIFY morningChanged)
 
 public:
     explicit Backend(const QString &root = {}, QObject *parent = nullptr);
@@ -94,6 +102,13 @@ public:
     // Where they're kept: {path, folder, locker (bool)}.
     Q_INVOKABLE QVariantMap studentNotesPlace(const QString &student) const;
 
+    QVariantMap struggles() const;
+    bool summarizing() const { return m_summarizer != nullptr; }
+    bool morningOn() const;
+    // Writes the class's summary now, in the background (the agent can take a minute).
+    Q_INVOKABLE void summarizeStruggles();
+    Q_INVOKABLE void setMorningOn(bool on);
+
     // For tests: pretend it is this moment instead of now.
     void setClock(const QDateTime &when);
 
@@ -104,6 +119,8 @@ signals:
     void statusChanged();
     void sendingChanged();
     void notesChanged();
+    void summarizingChanged();
+    void morningChanged();
 
 private:
     void rearmWatcher();
@@ -128,4 +145,9 @@ private:
     QTimer m_debounce;
     QTimer m_minute;
     bool m_sending = false;
+    QVector<Struggles::Post> m_posts;
+    QString m_struggleSummary;
+    QDateTime m_lastSummary;
+    QProcess *m_summarizer = nullptr;
+    mutable int m_morning = -1; // unknown until first asked
 };

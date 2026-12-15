@@ -1,0 +1,15 @@
+#!/bin/sh
+# Usage: bin/headers-stamp BUILD_DIR
+# tomlplusplus is header-only, and qmake doesn't watch system headers. When a
+# system upgrade changes it, a build that only recompiles some files mixes two
+# versions of its parser and aborts on every TOML file. So: when the headers
+# change, remove the old object files before building.
+set -eu
+dir="$1"
+headers=/usr/include/toml++
+[ -d "$headers" ] || exit 0
+stamp="$(find "$headers" -type f -exec cksum {} + | sort | cksum)"
+if [ "$(cat "$dir/.toml-headers" 2>/dev/null)" != "$stamp" ]; then
+  find "$dir" -maxdepth 1 -name '*.o' -delete
+  printf '%s\n' "$stamp" > "$dir/.toml-headers"
+fi

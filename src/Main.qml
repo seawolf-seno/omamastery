@@ -57,6 +57,7 @@ ApplicationWindow {
     Shortcut { sequence: "1"; context: Qt.ApplicationShortcut; enabled: !win.setupVisible; onActivated: win.tab = 0 }
     Shortcut { sequence: "2"; context: Qt.ApplicationShortcut; enabled: !win.setupVisible; onActivated: win.tab = 1 }
     Shortcut { sequence: "3"; context: Qt.ApplicationShortcut; enabled: !win.setupVisible; onActivated: win.tab = 2 }
+    Shortcut { sequence: "4"; context: Qt.ApplicationShortcut; enabled: !win.setupVisible; onActivated: win.tab = 3 }
     Shortcut { sequences: ["J", "Down"]; context: Qt.ApplicationShortcut; enabled: !win.setupVisible; onActivated: backend.selectClass(backend.currentIndex + 1) }
     Shortcut { sequences: ["K", "Up"]; context: Qt.ApplicationShortcut; enabled: !win.setupVisible; onActivated: backend.selectClass(backend.currentIndex - 1) }
     Shortcut { sequence: "N"; context: Qt.ApplicationShortcut; enabled: !win.setupVisible; onActivated: backend.goToNow() }
@@ -178,6 +179,10 @@ ApplicationWindow {
                         TabButton { text: qsTr("Today"); width: implicitWidth + 16 }
                         TabButton { text: qsTr("Mastery"); width: implicitWidth + 16 }
                         TabButton { text: qsTr("Plan"); width: implicitWidth + 16 }
+                        TabButton {
+                            text: (backend.struggles.forTeacher || 0) > 0 ? qsTr("Struggles •") : qsTr("Struggles")
+                            width: implicitWidth + 16
+                        }
                     }
                     Item { Layout.fillWidth: true }
                     Button {
@@ -211,6 +216,7 @@ ApplicationWindow {
                     TodayView {}
                     MasteryView {}
                     PlanView {}
+                    StrugglesView {}
                 }
 
                 Label {
@@ -414,7 +420,7 @@ ApplicationWindow {
                     Label { text: qsTr("Keyboard"); font.pixelSize: 20; font.weight: Font.DemiBold; color: win.ink }
                     Repeater {
                         model: [
-                            ["1  2  3", qsTr("Today, Mastery, Plan")],
+                            ["1 2 3 4", qsTr("Today, Mastery, Plan, Struggles")],
                             ["J / K", qsTr("Next or previous class")],
                             ["N", qsTr("The class happening now")],
                             ["Space", qsTr("Plan next steps with your agent")],

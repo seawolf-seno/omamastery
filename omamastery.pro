@@ -19,6 +19,7 @@ HEADERS += \
     src/samples.h \
     src/school.h \
     src/studentnotes.h \
+    src/struggles.h \
     src/theme.h \
     src/translator.h
 
@@ -38,7 +39,9 @@ SOURCES += \
     src/samples.cpp \
     src/school.cpp \
     src/studentnotes.cpp \
+    src/struggles.cpp \
     src/theme.cpp \
     src/translator.cpp
 
 RESOURCES += src/resources.qrc
+

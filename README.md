@@ -21,6 +21,8 @@ Everything lives in `~/Classes` as files you can read, and so can any AI agent:
 | `<class>/plan.toml` | Learning objectives, each tied to a core idea and a week |
 | `<class>/mastery.csv` | Append-only log of levels: Not yet → Extending |
 | `<class>/notes.md` | The planning hub: next steps, newest first |
+| `<class>/struggles.md` | The struggle wall: anonymous posts from students, one dated line each |
+| `<class>/struggles-summary.md` | This morning's summary of those posts |
 | `AGENTS.md` | How the files work and the rules an agent follows |
 
 The app reloads the moment a file changes, so when your agent edits the plan
@@ -105,6 +107,40 @@ not scores; worked out by code, not AI.
 
 Run it again after a reassessment day: the cards follow the latest levels.
 
+## Struggle wall
+
+Each class has a Struggles tab: a place for students to say what they're
+stuck on, quickly and anonymously, and a summary of it each morning so you
+can adjust the day's teaching.
+
+- **Anonymous to everyone.** A post is a dated line in `struggles.md` with no
+  name. You can't see who wrote it, and neither can classmates.
+- **Each morning** (turn on "Every morning", or `omamastery morning
+  --enable`), a timer at 6:30 on weekdays writes `struggles-summary.md` for
+  every class with posts. It skips days off in `schedule.toml`. "Summarize
+  now" writes one any time.
+- **Who reads them.** For sample classes, your AI agent reads the week's
+  posts and writes the trends and two or three teaching moves. A real class's
+  posts go to an agent only once the school's AI policy allows it
+  (`struggles_ai_real_classes = true` in the school-wide
+  `/etc/omamastery/connect.toml`). Until then its summary is worked out by
+  code on your computer: each post is grouped under the objective it shares
+  the most words with, plus the words that show up in several posts.
+- **Read these yourself.** A post that may be about safety or wellbeing
+  (bullying, self-harm, feeling unsafe) is outlined in the tab and listed at
+  the top of the summary. It never goes to AI. Because posts are anonymous,
+  follow your school's procedure and tell the counselor if one worries you.
+- **Where posts come from.** Students will post from pim, the school
+  messenger. pim's side isn't built yet: `docs/struggle-wall-pim.md` is what
+  pim and pim-server need. Anything can add a post with `omamastery struggles
+  CLASS --add -` (the text on stdin). The sample classes come with made-up
+  posts.
+
+The agent defaults to Claude Code with no tools (`claude -p`); set
+`summary_agent` in your connect.toml for another (see
+`docs/connect.toml.example`). If the agent fails, the summary is worked out
+by code instead, and says why.
+
 ## Cleaning up
 
 Right-click a class in the list (or use its ⋯) to archive or delete it:
@@ -128,6 +164,8 @@ Right-click a class in the list (or use its ⋯) to archive or delete it:
 | `omamastery setup` | Brings in your classes from Canvas (and Blackbaud); `--dry-run`, `--blackbaud`, `--forget` |
 | `omamastery draft` | Opens your agent to draft objectives for your real classes |
 | `omamastery finish-strong CLASS` | Finish Strong cards: counts only; `--when TEXT`, `--note TEXT`, `--print` (opens the cards), `--send` (Canvas, asks first; `--yes` skips) |
+| `omamastery struggles CLASS` | Struggle wall counts (never the posts); `--add TEXT` or `--add -` (stdin) with `--at TIME`; `--summarize` |
+| `omamastery morning` | Summarizes every class's struggle wall (the 6:30 timer runs it); `--enable`, `--disable`, `--status`, `--force` on a day off |
 | `omamastery archive CLASS…` / `--all` | Moves classes to `archive/<school year>/`, every file kept |
 | `omamastery delete CLASS` | Moves a class's folder to the Trash |
 | `omamastery restore PATH` | Brings an archived class back |
@@ -150,7 +188,7 @@ sees it.
 
 | Key | Does |
 |---|---|
-| `1` `2` `3` | Today, Mastery, Plan |
+| `1` `2` `3` `4` | Today, Mastery, Plan, Struggles |
 | `J` / `K` | Next or previous class |
 | `N` | The class happening now |
 | `Space` | Plan next steps with your agent |

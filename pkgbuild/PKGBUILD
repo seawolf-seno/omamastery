@@ -1,5 +1,5 @@
 pkgname=omamastery
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Mastery gradebook and planning hub for teachers, shaped with their AI agent'
 arch=('x86_64' 'aarch64')
@@ -7,7 +7,8 @@ license=('MIT')
 depends=('qt6-base' 'qt6-declarative' 'qt6-wayland')
 optdepends=('libreoffice-fresh: Markdown copies of Word plans and syllabi for your agent'
             'libsecret: keep the Canvas and Blackbaud connection in your keyring'
-            'xdg-utils: open the Blackbaud sign-in in your browser')
+            'xdg-utils: open the Blackbaud sign-in in your browser'
+            'claude-code: the AI-written morning summary of the struggle wall')
 makedepends=('gcc' 'make' 'tomlplusplus')
 source=()
 sha256sums=()
@@ -23,4 +24,7 @@ package() {
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 "$startdir/omamastery.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/omamastery.svg"
   install -Dm644 "$startdir/omamastery.desktop" "$pkgdir/usr/share/applications/omamastery.desktop"
+  # The struggle wall's morning summary; a teacher turns it on in the app.
+  install -Dm644 "$startdir/omamastery-morning.service" "$pkgdir/usr/lib/systemd/user/omamastery-morning.service"
+  install -Dm644 "$startdir/omamastery-morning.timer" "$pkgdir/usr/lib/systemd/user/omamastery-morning.timer"
 }

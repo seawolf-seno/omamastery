@@ -6,6 +6,7 @@
         <file alias="MasteryView.qml">MasteryView.qml</file>
         <file alias="StudentView.qml">StudentView.qml</file>
         <file alias="PlanView.qml">PlanView.qml</file>
+        <file alias="StrugglesView.qml">StrugglesView.qml</file>
         <file alias="SetupView.qml">SetupView.qml</file>
         <file alias="i18n/en.json">i18n/en.json</file>
     </qresource>

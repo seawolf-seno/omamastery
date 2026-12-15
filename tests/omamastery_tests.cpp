@@ -11,6 +11,7 @@
 #include "documents.h"
 #include "finishstrong.h"
 #include "studentnotes.h"
+#include "struggles.h"
 #include "connect/http.h"
 #include "connect/connect.h"
 #include "connect/importer.h"
@@ -732,6 +733,155 @@ private slots:
         // The agent guide fences the folder off.
         QVERIFY(readText(dir.filePath("Classes/AGENTS.md")).isEmpty() || Samples::realClassRules().contains("student-notes/"));
         qunsetenv("OMALOCKER_LOCKER");
+    }
+
+    // ---- Struggle wall ----
+
+    // A real class with two objectives and a few posts, in a fresh folder.
+    static ClassInfo struggleClass(QTemporaryDir &dir, bool sample) {
+        const QString classDir = dir.filePath("Classes/physics");
+        QDir().mkpath(classDir);
+        write(classDir + "/class.toml", sample ? "name = \"Physics\"\nsample = true\n" : "name = \"Physics\"\n");
+        write(classDir + "/plan.toml",
+              "[[objective]]\nid = \"ph-forces\"\ntitle = \"Draw a free-body diagram of the forces on an object\"\nidea = \"Systems\"\nweek = \"2026-11-30\"\n\n"
+              "[[objective]]\nid = \"ph-ramps\"\ntitle = \"Find the normal force on a ramp\"\nidea = \"Systems\"\nweek = \"2026-12-07\"\n\n"
+              "[[objective]]\nid = \"ph-energy\"\ntitle = \"Use conservation of energy\"\nidea = \"Systems\"\nweek = \"2027-01-11\"\n");
+        QString error;
+        auto post = [&](const QDateTime &when, const QString &text) { QVERIFY(Struggles::add(classDir, when, text, &error)); };
+        post(QDateTime(QDate(2026, 12, 1), QTime(9, 0)), "Old post from two weeks ago about energy");
+        post(QDateTime(QDate(2026, 12, 9), QTime(10, 5)), "why isn't the normal force on a ramp just mg");
+        post(QDateTime(QDate(2026, 12, 10), QTime(11, 0)), "ramp problems: which way does the normal force point");
+        post(QDateTime(QDate(2026, 12, 10), QTime(12, 0)), "I don't know which forces go on a free-body diagram");
+        post(QDateTime(QDate(2026, 12, 11), QTime(8, 0)), "some kids keep bullying me in the hallway");
+        post(QDateTime(QDate(2026, 12, 11), QTime(9, 0)), "what even is a vector");
+        return Classbook::loadClass(classDir);
+    }
+
+    // A stand-in agent: saves what it was sent, answers with fixed Markdown.
+    static QString fakeAgent(QTemporaryDir &dir, const QString &saveTo) {
+        const QString script = dir.filePath("agent.sh");
+        write(script, QStringLiteral("#!/bin/sh\ncat > \"%1\"\nprintf '## Trends\\n- Ramps\\n'\n").arg(saveTo).toUtf8());
+        QFile::setPermissions(script, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+        return script;
+    }
+
+    void strugglePostsAreOneSafeAnonymousLineEach() {
+        QTemporaryDir dir;
+        QDir().mkpath(dir.filePath("c"));
+        QString error;
+        QVERIFY(Struggles::add(dir.filePath("c"), QDateTime(QDate(2026, 12, 14), QTime(9, 41)),
+                               "line one\nline two <!-- x -->\x07", &error));
+        QVERIFY(Struggles::add(dir.filePath("c"), QDateTime(QDate(2026, 12, 14), QTime(10, 2)), QString(600, 'a'), &error));
+        QVERIFY(!Struggles::add(dir.filePath("c"), QDateTime::currentDateTime(), "  \n ", &error));
+        QVERIFY(!Struggles::add(dir.filePath("missing"), QDateTime::currentDateTime(), "hi", &error));
+        const QString text = readText(Struggles::path(dir.filePath("c")));
+        QVERIFY(text.contains("- 2026-12-14 09:41 · line one line two <! -- x -->\n"));
+        QCOMPARE(QFile::permissions(Struggles::path(dir.filePath("c"))) & (QFileDevice::ReadOther | QFileDevice::ReadGroup),
+                 QFileDevice::Permissions());
+        const auto posts = Struggles::read(dir.filePath("c"));
+        QCOMPARE(posts.size(), 2);
+        QCOMPARE(posts[0].text.size(), 500); // newest first, cut to 500
+        QCOMPARE(posts[1].text, QString("line one line two <! -- x -->"));
+    }
+
+    void struggleDigestGroupsPostsByObjective() {
+        QTemporaryDir dir;
+        const ClassInfo info = struggleClass(dir, false);
+        const QDate today(2026, 12, 14);
+        const auto d = Struggles::digest(info, Struggles::read(info.dir), today, QDateTime(QDate(2026, 12, 10), QTime(11, 30)));
+        QCOMPARE(d.total, 5); // the December 1 post is older than a week
+        QCOMPARE(d.fresh, 3);
+        QCOMPARE(d.forTeacher.size(), 1);
+        QVERIFY(d.forTeacher[0].text.contains("bullying"));
+        QCOMPARE(d.themes.size(), 3);
+        QCOMPARE(d.themes[0].objectiveId, QString("ph-ramps"));
+        QCOMPARE(d.themes[0].posts.size(), 2);
+        QCOMPARE(d.themes[1].objectiveId, QString("ph-forces"));
+        QCOMPARE(d.themes[2].objectiveId, QString()); // "what even is a vector"
+        QVERIFY(d.words.contains("normal (2)"));
+        QVERIFY(Struggles::needsTeacher("I want to hurt myself"));
+        QVERIFY(!Struggles::needsTeacher("the cutting plane in the diagram"));
+    }
+
+    void struggleSummaryForARealClassNeverCallsTheAgent() {
+        QTemporaryDir dir;
+        const ClassInfo info = struggleClass(dir, false);
+        const QString called = dir.filePath("agent-called");
+        qputenv("OMAMASTERY_SUMMARY_AGENT", fakeAgent(dir, called).toUtf8());
+        qputenv("OMAMASTERY_SCHOOL_CONFIG", dir.filePath("no-policy.toml").toUtf8());
+        QVERIFY(!Struggles::aiAllowed(info));
+        auto result = Struggles::summarize(info, QDateTime(QDate(2026, 12, 14), QTime(6, 30)));
+        QVERIFY(result.ok);
+        QVERIFY(!result.ai);
+        QVERIFY(!QFile::exists(called));
+        const QString summary = readText(result.path);
+        QVERIFY(summary.contains("No AI read these posts"));
+        QVERIFY(summary.contains("## Read these yourself first"));
+        QVERIFY(summary.contains("- Find the normal force on a ramp: 2 posts (2 new)"));
+        QCOMPARE(Struggles::lastSummary(info.dir), QDateTime(QDate(2026, 12, 14), QTime(6, 30)));
+        QCOMPARE(QFile::permissions(result.path) & (QFileDevice::ReadOther | QFileDevice::ReadGroup), QFileDevice::Permissions());
+
+        // Only the school's own policy file turns AI on for real classes.
+        write(dir.filePath("policy.toml"), "struggles_ai_real_classes = true\n");
+        qputenv("OMAMASTERY_SCHOOL_CONFIG", dir.filePath("policy.toml").toUtf8());
+        QVERIFY(Struggles::aiAllowed(info));
+        result = Struggles::summarize(info, QDateTime(QDate(2026, 12, 14), QTime(7, 0)));
+        QVERIFY(result.ai);
+        QVERIFY(QFile::exists(called));
+        qunsetenv("OMAMASTERY_SUMMARY_AGENT");
+        qunsetenv("OMAMASTERY_SCHOOL_CONFIG");
+    }
+
+    void struggleAgentNeverSeesPostsForTheTeacher() {
+        QTemporaryDir dir;
+        const ClassInfo info = struggleClass(dir, true);
+        const QString prompt = dir.filePath("prompt.txt");
+        qputenv("OMAMASTERY_SUMMARY_AGENT", fakeAgent(dir, prompt).toUtf8());
+        const auto result = Struggles::summarize(info, QDateTime(QDate(2026, 12, 14), QTime(6, 30)));
+        QVERIFY(result.ok);
+        QVERIFY(result.ai);
+        const QString sent = readText(prompt);
+        QVERIFY(sent.contains("normal force on a ramp just mg"));
+        QVERIFY(!sent.contains("bullying"));
+        QVERIFY(!sent.contains("two weeks ago"));
+        const QString summary = readText(result.path);
+        QVERIFY(summary.contains("Written by your AI agent from 4 anonymous posts"));
+        QVERIFY(summary.contains("some kids keep bullying me"));
+        QVERIFY(summary.endsWith("## Trends\n- Ramps\n"));
+
+        // An agent that fails leaves a summary worked out by code.
+        qputenv("OMAMASTERY_SUMMARY_AGENT", "false");
+        const auto fallback = Struggles::summarize(info, QDateTime(QDate(2026, 12, 14), QTime(7, 0)));
+        QVERIFY(fallback.ok);
+        QVERIFY(!fallback.ai);
+        QVERIFY(!fallback.error.isEmpty());
+        QVERIFY(readText(fallback.path).contains("## By objective"));
+        qunsetenv("OMAMASTERY_SUMMARY_AGENT");
+    }
+
+    void struggleWallShowsInTheAppAndTheAgentGuide() {
+        QTemporaryDir dir;
+        QString report, error;
+        qputenv("OMAMASTERY_NOW", "2026-12-14T06:30:00");
+        QVERIFY(Samples::init(dir.filePath("Classes"), true, &report, &error));
+        qunsetenv("OMAMASTERY_NOW");
+        QVERIFY(report.contains("ap-csp/struggles.md"));
+        Backend backend(dir.filePath("Classes"));
+        backend.setClock(QDateTime(QDate(2026, 12, 14), QTime(9, 0)));
+        backend.selectClassId("ap-csp");
+        const QVariantMap wall = backend.struggles();
+        QCOMPARE(wall.value("posts").toList().size(), 9);
+        QCOMPARE(wall.value("forTeacher").toInt(), 1);
+        QVERIFY(wall.value("ai").toBool());
+        QCOMPARE(wall.value("posts").toList()[0].toMap().value("day").toString(), QString("Today"));
+
+        // Agents are kept out of a real class's wall, in new guides and old ones.
+        QVERIFY(Samples::realClassRules().contains("struggles.md"));
+        const QString old = dir.filePath("old-AGENTS.md");
+        write(old, "Never open `roster.toml`.\nNever open anything in `student-notes/`.\n");
+        Samples::addRealClassRules(old);
+        Samples::addRealClassRules(old);
+        QCOMPARE(readText(old).count("struggles.md"), 1);
     }
 
     void finishStrongCardsFollowTheStudentPageRule() {

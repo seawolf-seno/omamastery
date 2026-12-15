@@ -1,0 +1,10 @@
+[Unit]
+Description=OmaMastery: struggle wall summaries before school
+
+[Timer]
+# Weekdays; `omamastery morning` skips days off in schedule.toml.
+OnCalendar=Mon..Fri 06:30
+Persistent=true
+
+[Install]
+WantedBy=timers.target
