@@ -1,0 +1,232 @@
+# DRAFT for Seno's review. Spring 2027. Not live. No student data.
+# Technology Foundations: fundamentals map (13 objectives).
+#
+# OmaMastery reads id, title and group from each [[objective]] (idea and week are
+# left out on purpose: the core ideas and the spring calendar are open questions).
+# The other keys (code, sort, i_can, in_person_check, [objective.levels]) are
+# ignored by the app today and map to Salty's objective table. See ../NOTES.md.
+#
+# Every check below is in person and AI-off. Levels describe where learning is
+# right now, never a student's worth. Not yet is a normal place to start.
+
+[[objective]]
+id = "tf-01"
+code = "TF-01"
+sort = 1
+group = "Command line"
+title = "Move around the file system in the terminal"
+i_can = "I can find my way around folders in the terminal and explain where I am."
+in_person_check = """At the desk, AI off: the teacher names a target file in a fresh folder tree \
+(a PacTerminus quest variant). The student gets there with pwd, ls and cd, then says aloud \
+the difference between an absolute and a relative path using their own route as the example."""
+
+[objective.levels]
+not_yet = "I get lost in the folders and need someone to tell me the commands."
+developing = "I can reach the file, but I guess at paths and can't yet explain absolute vs relative."
+proficient = "I reach any target on my own and explain absolute and relative paths with an example."
+extending = "I use shortcuts (~, .., tab completion, wildcards) and can help a classmate who is lost."
+
+[[objective]]
+id = "tf-02"
+code = "TF-02"
+sort = 2
+group = "Command line"
+title = "Create, copy, move and remove files safely"
+i_can = "I can make, copy, rename and delete files and folders in the terminal without losing work, and look up a command I don't know."
+in_person_check = """At the desk, AI off: the student reorganizes a messy practice folder to match a \
+sketch on paper, using mkdir, cp, mv and rm. Before any rm they say what will be deleted. Then they \
+use man or --help to find one option they have never used and explain what it does."""
+
+[objective.levels]
+not_yet = "I'm not sure which command does what, or I delete things by accident."
+developing = "I can do each step with reminders, but I don't check before I delete."
+proficient = "I reorganize a folder on my own, check before removing, and can read a help page to learn a new option."
+extending = "I combine commands with pipes or redirection to do a job in one line, and explain each part."
+
+[[objective]]
+id = "tf-03"
+code = "TF-03"
+sort = 3
+group = "Files and permissions"
+title = "Read and change file permissions"
+i_can = "I can read who is allowed to read, write or run a file, change it, and explain why it matters."
+in_person_check = """At the desk, AI off: the student reads three lines of ls -l output aloud \
+(owner, group, others; read, write, execute), then uses chmod to make a script runnable and a \
+private file readable only by its owner. They explain one real reason a school computer protects files this way."""
+
+[objective.levels]
+not_yet = "The letters in ls -l don't mean anything to me yet."
+developing = "I can read some of the permissions but need help changing them."
+proficient = "I read and set permissions correctly and explain why a private file should be owner-only."
+extending = "I can use number form (like 600 or 755), and spot a permission that is unsafe and say how to fix it."
+
+[[objective]]
+id = "tf-04"
+code = "TF-04"
+sort = 4
+group = "Git"
+title = "Save work with Git and go back to an earlier version"
+i_can = "I can save my work with Git in clear steps, read its history, and get back an earlier version."
+in_person_check = """At the desk, AI off: in a practice repo the student makes two changes, commits \
+each with a message that says what and why, shows git log, then restores a file to the earlier \
+commit and explains what add, commit and restore each did."""
+
+[objective.levels]
+not_yet = "I don't know yet what a commit is or why I would make one."
+developing = "I can add and commit with help, but my messages are vague and I can't go back yet."
+proficient = "I commit in small, clear steps and can bring back an earlier version on my own."
+extending = "I use branches to try an idea safely and can explain the history of a repo to someone else."
+
+[[objective]]
+id = "tf-05"
+code = "TF-05"
+sort = 5
+group = "Git"
+title = "Share work on GitHub and fix a simple conflict"
+i_can = "I can push and pull work on GitHub and fix a simple merge conflict."
+in_person_check = """At the desk, AI off: the teacher sets up a practice repo with a planted conflict. \
+The student pulls, reads the conflict markers aloud, chooses the right lines, commits the fix and \
+pushes, then explains what happened in plain words."""
+
+[objective.levels]
+not_yet = "Push, pull and conflict are new words to me."
+developing = "I can push and pull, but a conflict stops me."
+proficient = "I resolve a simple conflict on my own and explain why it happened."
+extending = "I can help a partner through a conflict and suggest a way to work that avoids the next one."
+
+[[objective]]
+id = "tf-06"
+code = "TF-06"
+sort = 6
+group = "Python"
+title = "Write a Python program that uses input, variables and math"
+i_can = "I can write a short Python program that takes input, stores it in variables and calculates with it."
+in_person_check = """At the desk, AI off, typing replay on: the student writes a program from a \
+one-sentence spec (for example, total and average of three prices typed in), runs it, and explains \
+why input gives text and how they turned it into a number."""
+
+[objective.levels]
+not_yet = "I can't yet start a program from a blank file."
+developing = "My program runs with help, or breaks when I type a number."
+proficient = "I write and run the program on my own and explain each variable and conversion."
+extending = "I handle bad input with a clear message and can change the program for a new spec quickly."
+
+[[objective]]
+id = "tf-07"
+code = "TF-07"
+sort = 7
+group = "Python"
+title = "Make a program decide and repeat"
+i_can = "I can use if, elif, else and loops so a program makes choices and repeats steps."
+in_person_check = """At the desk, AI off: first the student traces a short program on paper and \
+predicts its output line by line. Then they write a small program from a spec that needs both a \
+decision and a loop (for example, a quiz that repeats until the answer is right)."""
+
+[objective.levels]
+not_yet = "I can't yet predict what an if or a loop will do."
+developing = "I trace simple cases, but loops that stop on a condition confuse me."
+proficient = "I trace and write programs with decisions and loops, and predict the output correctly."
+extending = "I can explain an off-by-one or never-ending loop bug and fix it in someone else's code."
+
+[[objective]]
+id = "tf-08"
+code = "TF-08"
+sort = 8
+group = "Python"
+title = "Use lists and functions to organize a program"
+i_can = "I can keep data in a list, loop through it, and break a program into functions."
+in_person_check = """At the desk, AI off: the student writes a function that takes a list (for \
+example, sign-ups for a service project) and returns something useful (a count, the longest name, \
+a filtered list), calls it twice with different lists, and explains parameters and return values aloud."""
+
+[objective.levels]
+not_yet = "Lists and functions are new to me."
+developing = "I can make a list and loop over it, but I don't yet write my own functions."
+proficient = "I write a function that works on a list and explain what goes in and what comes back."
+extending = "I split a bigger problem into several small functions and can say why that makes it easier to fix."
+
+[[objective]]
+id = "tf-09"
+code = "TF-09"
+sort = 9
+group = "Data literacy"
+title = "Summarize data honestly and spot a misleading chart"
+i_can = "I can summarize a small data set, make an honest chart, and explain how a chart can mislead."
+in_person_check = """At the desk, AI off: the student gets a small fictional CSV (for example, \
+lunch counts by day) and works out the count, mean and median by hand or in Python, sketches a fair \
+chart, then looks at a misleading chart and names exactly what is wrong with it."""
+
+[objective.levels]
+not_yet = "I'm not sure what mean and median tell me, or how to read a chart carefully."
+developing = "I can calculate the numbers, but I miss what makes a chart misleading."
+proficient = "I summarize the data correctly, draw a fair chart, and explain a misleading one."
+extending = "I say what the data can't tell us and what I'd need to collect to answer the question better."
+
+[[objective]]
+id = "tf-10"
+code = "TF-10"
+sort = 10
+group = "Security and privacy"
+title = "Protect my accounts and my privacy"
+i_can = "I can protect an account with a strong passphrase and two-factor sign-in, spot a phishing message, and decide what personal information to keep private."
+in_person_check = """At the desk, AI off: the student sorts five printed messages into safe or \
+phishing and points to the clue in each, explains why a passphrase plus two-factor beats a short \
+password, and says which of six facts about themselves they would never post and why."""
+
+[objective.levels]
+not_yet = "I'm not sure how to tell a fake message from a real one."
+developing = "I catch obvious phishing, but miss the subtle ones or can't explain two-factor."
+proficient = "I spot phishing by its clues, explain strong sign-in, and make careful privacy choices."
+extending = "I can teach a family member to protect an account, step by step, and they can do it after."
+
+[[objective]]
+id = "tf-11"
+code = "TF-11"
+sort = 11
+group = "How AI works"
+title = "Explain how an AI model works and how it fails"
+i_can = "I can explain in plain words how a language model produces text, name ways it fails, and say how to check its answers."
+in_person_check = """At the desk, AI off: the student explains aloud, without notes, that a model \
+learns patterns from training data and predicts the next piece of text. The teacher shows two AI \
+answers from the projector demo; the student finds the made-up fact or bias in one and says how \
+they would check it."""
+
+[objective.levels]
+not_yet = "AI feels like magic to me, and I can't say why it gets things wrong."
+developing = "I know AI can be wrong, but I can't yet explain why or how to check."
+proficient = "I explain prediction from training data, name made-up facts, bias and out-of-date answers, and check claims against a source."
+extending = "I can explain when AI is a poor tool for a job and what a person must still decide."
+
+[[objective]]
+id = "tf-12"
+code = "TF-12"
+sort = 12
+group = "AI context"
+title = "Give AI clear context for a task"
+i_can = "I can write a clear context note for an AI task: the goal, who it is for, what to avoid, and an example."
+in_person_check = """At the desk, AI off: the student writes a one-page context note on paper for a \
+real school task (for example, a chapel schedule display). The teacher runs it live on the projector \
+in Phase 0; the student explains what in their note made the result better or worse and revises one part."""
+
+[objective.levels]
+not_yet = "My request is one vague sentence."
+developing = "My note has a goal, but leaves out who it's for, limits or an example."
+proficient = "My note names the goal, the user, limits and an example, and I can say why each matters."
+extending = "I can look at a weak result and explain which missing context caused it."
+
+[[objective]]
+id = "tf-13"
+code = "TF-13"
+sort = 13
+group = "History of technology"
+title = "Tell the story of a turning point in technology"
+i_can = "I can tell the story of one turning point in the history of technology, who it served and who it left out, and connect it to today."
+in_person_check = """At the desk, AI off: a three-minute explain-back on a turning point the student \
+chose (for example, the printing press, the transistor, the web). The teacher asks two follow-up \
+questions: who benefited, who was left out, and what it teaches us about using AI well."""
+
+[objective.levels]
+not_yet = "I can name an invention, but not why it mattered."
+developing = "I tell what happened, but not who it served or how it connects to today."
+proficient = "I tell the story clearly, name who it served and left out, and connect it to now."
+extending = "I compare two turning points and draw a lesson for how our school should use technology."

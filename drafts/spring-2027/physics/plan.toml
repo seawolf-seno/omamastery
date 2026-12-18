@@ -1,0 +1,261 @@
+# DRAFT for Seno's review. Spring 2027. Not live. No student data.
+# Physics (Intro Physics): fundamentals map (14 objectives).
+# Essential question: How do the four fundamental forces drive the operating system of the universe?
+#
+# Groups are the curriculum-map units in docs/courses.md, plus Lab skills.
+# OmaMastery reads id, title and group from each [[objective]] (idea and week are
+# left out on purpose; see ../NOTES.md). The other keys are ignored by the app
+# today and map to Salty's objective table. lab_practical = true marks objectives
+# whose check includes measuring with real equipment.
+#
+# Every check below is in person and AI-off: whiteboard at the desk, explain a
+# graph aloud, or a lab practical (measure, find uncertainty, defend the result).
+# Frontier rule: any AI-written model or simulation is checked against a real
+# measurement and a hand calculation the student defends in person (PHY-14).
+
+[[objective]]
+id = "phy-01"
+code = "PHY-01"
+sort = 1
+group = "Lab skills"
+lab_practical = true
+title = "Measure carefully and state the uncertainty"
+i_can = "I can plan a measurement, repeat it, find the uncertainty, and defend my result."
+in_person_check = """Lab practical, AI off: the student measures the period of a pendulum (or another \
+quantity the teacher chooses) five times, finds the mean and the uncertainty from the spread, reports \
+the result as value plus or minus uncertainty with units, and answers: what would you change to make it more precise?"""
+
+[objective.levels]
+not_yet = "I measure once and write down the number."
+developing = "I repeat measurements, but can't yet find or explain the uncertainty."
+proficient = "I repeat, find the mean and uncertainty, report with units, and defend the result."
+extending = "I find a systematic error in my method, explain it, and redesign to reduce it."
+
+[[objective]]
+id = "phy-02"
+code = "PHY-02"
+sort = 2
+group = "Newton and kinematics"
+title = "Read and sketch position-time and velocity-time graphs"
+i_can = "I can read, sketch and explain position-time and velocity-time graphs for real motion."
+in_person_check = """Explain a graph aloud, AI off: the student walks in front of a motion sensor to \
+match a given position-time graph, then at the whiteboard sketches the matching velocity-time graph \
+and explains what slope and area mean on each."""
+
+[objective.levels]
+not_yet = "Motion graphs look like pictures of hills to me."
+developing = "I read one kind of graph, but can't turn one into the other."
+proficient = "I match, sketch and explain both graphs, including slope and area."
+extending = "I sketch the graphs for a tricky motion (turning around, speeding up backward) and explain each part."
+
+[[objective]]
+id = "phy-03"
+code = "PHY-03"
+sort = 3
+group = "Newton and kinematics"
+title = "Use Newton's laws and force diagrams"
+i_can = "I can draw a force diagram and use Newton's laws to explain and predict motion."
+in_person_check = """Whiteboard at the desk, AI off: the student draws a force diagram for a cart \
+pulled across a table with friction, writes Newton's second law for it, solves for the acceleration \
+with given numbers, and explains the third-law pair for one of the forces."""
+
+[objective.levels]
+not_yet = "I'm not sure which forces act on an object."
+developing = "I draw some forces, but miss one or mix up third-law pairs."
+proficient = "I draw a correct diagram, solve for acceleration, and explain third-law pairs."
+extending = "I solve a two-object problem and check my answer by a limiting case (what if friction were zero?)."
+
+[[objective]]
+id = "phy-04"
+code = "PHY-04"
+sort = 4
+group = "Gravity and cosmology"
+lab_practical = true
+title = "Explain gravity from the lab to the planets"
+i_can = "I can explain gravity as a force between masses, measure g, and use it to explain falling objects and orbits."
+in_person_check = """Lab practical plus explain-back, AI off: the student measures g with a method of \
+their choice (drop timing, pendulum or video) with an uncertainty, compares it to the accepted \
+value, then explains with a sketch why the Moon keeps falling toward Earth but doesn't hit it."""
+
+[objective.levels]
+not_yet = "I'm not sure why things fall or why planets orbit."
+developing = "I can measure g, but can't connect it to orbits, or my uncertainty is missing."
+proficient = "I measure g with uncertainty, compare it fairly, and explain orbits as falling."
+extending = "I explain how gravity shapes stars and galaxies and how we know, from real observations."
+
+[[objective]]
+id = "phy-05"
+code = "PHY-05"
+sort = 5
+group = "Energy and conservation"
+title = "Track energy as it changes form"
+i_can = "I can track energy as it changes form and use conservation of energy to predict a speed or height."
+in_person_check = """Whiteboard at the desk, AI off: for a cart on a ramp, the student draws energy \
+bar charts at the top and bottom, predicts the speed at the bottom with numbers, then explains where \
+the missing energy went when the measured speed is lower."""
+
+[objective.levels]
+not_yet = "Energy is a word I use, but I can't track it."
+developing = "I name the forms of energy, but can't yet calculate with conservation."
+proficient = "I draw bar charts, predict speed or height, and explain energy lost to friction."
+extending = "I use an energy audit of a real building to show where energy is wasted and suggest a fix."
+
+[[objective]]
+id = "phy-06"
+code = "PHY-06"
+sort = 6
+group = "Energy and conservation"
+lab_practical = true
+title = "Use conservation of momentum in collisions"
+i_can = "I can use conservation of momentum to predict what happens when objects collide, and test it."
+in_person_check = """Lab practical, AI off: the student predicts the final speed of two carts that \
+stick together, measures it with a sensor or video, compares prediction to measurement within \
+uncertainty, and explains why momentum is conserved but kinetic energy isn't here."""
+
+[objective.levels]
+not_yet = "I'm not sure what momentum is."
+developing = "I calculate momentum, but can't yet predict a collision or compare to data."
+proficient = "I predict, measure and compare within uncertainty, and explain momentum vs energy."
+extending = "I explain a real safety design (helmets, crumple zones) using impulse."
+
+[[objective]]
+id = "phy-07"
+code = "PHY-07"
+sort = 7
+group = "Electricity"
+lab_practical = true
+title = "Build and measure circuits with Ohm's law"
+i_can = "I can build series and parallel circuits, measure current and voltage, and use Ohm's law to predict them."
+in_person_check = """Lab practical, AI off: the student builds a circuit from a diagram, predicts the \
+current and the voltage across each resistor by hand, measures them with a multimeter (connected \
+correctly), and explains any difference between prediction and measurement."""
+
+[objective.levels]
+not_yet = "I can't yet build a circuit from a diagram."
+developing = "My circuit works, but I connect the meter wrong or can't predict the readings."
+proficient = "I build, predict and measure correctly, and explain differences."
+extending = "I design a small circuit for a real need (a ministry's sign light, a sensor) and test it safely."
+
+[[objective]]
+id = "phy-08"
+code = "PHY-08"
+sort = 8
+group = "Magnetism and EM force"
+title = "Explain how electricity and magnetism work together"
+i_can = "I can show that moving charges make magnetic fields and changing magnetic fields make current, and explain a motor or generator."
+in_person_check = """Hands-on explain-back, AI off: the student builds a simple electromagnet or uses \
+a coil and magnet with a meter, shows what makes the effect stronger, and explains aloud how a \
+motor or generator uses the same idea."""
+
+[objective.levels]
+not_yet = "Magnets and electricity seem unrelated to me."
+developing = "I can show the effect, but not explain it or connect it to a motor or generator."
+proficient = "I show and explain both directions of the effect and how a motor or generator works."
+extending = "I explain how the electromagnetic force holds atoms and everyday objects together."
+
+[[objective]]
+id = "phy-09"
+code = "PHY-09"
+sort = 9
+group = "Light"
+title = "Describe waves and use the wave equation"
+i_can = "I can describe a wave by its frequency, wavelength and speed and use them to explain sound and interference."
+in_person_check = """Whiteboard at the desk, AI off: the student labels a wave sketch, solves a wave \
+speed problem with v = f times wavelength, and explains with a sketch why two speakers can make \
+loud and quiet spots in a room."""
+
+[objective.levels]
+not_yet = "I'm not sure what frequency or wavelength mean."
+developing = "I label a wave, but can't yet use the equation or explain interference."
+proficient = "I solve wave problems and explain interference with a sketch."
+extending = "I measure the speed of sound with a resonance tube or phone app and compare to a hand calculation."
+
+[[objective]]
+id = "phy-10"
+code = "PHY-10"
+sort = 10
+group = "Light"
+lab_practical = true
+title = "Explain how light reflects, refracts and forms images"
+i_can = "I can explain reflection, refraction and how lenses form images, and place light in the electromagnetic spectrum."
+in_person_check = """Lab practical, AI off: the student finds the focal length of a lens by forming a \
+sharp image on a screen, checks it with a ray diagram drawn by hand, and explains where visible \
+light sits in the electromagnetic spectrum and what changes from radio to gamma rays."""
+
+[objective.levels]
+not_yet = "I'm not sure why lenses or mirrors change what I see."
+developing = "I can form an image, but my ray diagram or spectrum explanation is off."
+proficient = "I find the focal length, confirm it with a ray diagram, and explain the spectrum."
+extending = "I explain how a camera, the eye, or glasses use these ideas, with a ray diagram."
+
+[[objective]]
+id = "phy-11"
+code = "PHY-11"
+sort = 11
+group = "Strong and weak nuclear force"
+lab_practical = true
+title = "Explain nuclear decay and half-life"
+i_can = "I can explain what holds a nucleus together, describe types of decay, and use half-life to predict how much remains."
+in_person_check = """Lab practical plus whiteboard, AI off: the student runs a dice or coin decay \
+model, graphs the results, reads the half-life from the graph, then explains which force holds the \
+nucleus together and which one causes beta decay, and solves one half-life problem by hand."""
+
+[objective.levels]
+not_yet = "I'm not sure what is inside a nucleus or why it would change."
+developing = "I can read a half-life graph, but mix up the forces or the decay types."
+proficient = "I model decay, find half-life, solve a problem, and name the strong and weak forces' roles."
+extending = "I explain a real use of half-life (carbon dating, medical imaging) and its limits."
+
+[[objective]]
+id = "phy-12"
+code = "PHY-12"
+sort = 12
+group = "Strong and weak nuclear force"
+title = "Compare the four fundamental forces"
+i_can = "I can compare the four fundamental forces by strength, range and what each holds together, and explain why each matters for the universe."
+in_person_check = """Explain-back at the desk, AI off: the student ranks the four forces by strength, \
+says which have short and long range, and gives one thing in daily life each force is responsible \
+for. The teacher asks: what would change if gravity were much stronger?"""
+
+[objective.levels]
+not_yet = "I can name gravity, but not the other forces."
+developing = "I name all four, but mix up their strength or range."
+proficient = "I compare all four correctly and connect each to something real."
+extending = "I explain how the four forces together make a universe ordered enough for life, and what wonder that invites."
+
+[[objective]]
+id = "phy-13"
+code = "PHY-13"
+sort = 13
+group = "Bits and atoms"
+title = "Explain how a sensor turns the world into numbers"
+i_can = "I can explain how a physical thing stores a bit, and how a sensor turns a measurement into numbers a computer can use."
+in_person_check = """At the bench, AI off: with an Arduino and a sensor already wired, the student \
+reads the raw values, explains what physical change the sensor responds to, works out the \
+resolution (smallest change it can see) from the number of bits, and converts one raw reading to a \
+real unit by hand."""
+
+[objective.levels]
+not_yet = "I'm not sure how a computer could measure anything."
+developing = "I read sensor values, but can't explain what they mean physically or convert them."
+proficient = "I explain the physical change, find the resolution, and convert a reading by hand."
+extending = "I calibrate the sensor against a trusted instrument and explain how sampling rate affects what it can catch."
+
+[[objective]]
+id = "phy-14"
+code = "PHY-14"
+sort = 14
+group = "Lab skills"
+lab_practical = true
+title = "Check a model against a measurement and a hand calculation"
+i_can = "I can test a model or simulation by comparing it with my own measurement and my own hand calculation, and decide whether to trust it."
+in_person_check = """Lab practical plus whiteboard, AI off: the student brings a model from Frontier \
+studio (it may be AI-written). At the desk they do the hand calculation for one case, show their \
+measurement of the same case with uncertainty, compare all three, and say whether the model is \
+good enough for its user and why."""
+
+[objective.levels]
+not_yet = "I trust a simulation because a computer made it."
+developing = "I compare the model to one number, but have no hand calculation or no uncertainty."
+proficient = "I compare model, measurement and hand calculation within uncertainty and judge the model fairly."
+extending = "I find where the model breaks down and explain which assumption causes it."
