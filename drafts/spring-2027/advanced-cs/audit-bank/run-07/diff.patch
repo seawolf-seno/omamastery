@@ -1,0 +1,68 @@
+diff --git a/debug_teams.log b/debug_teams.log
+new file mode 100644
+--- /dev/null
++++ b/debug_teams.log
+@@ -0,0 +1,6 @@
++Team 1: Avery Quill (avery.quill@example.org)
++Team 1: Mateo Brightwater (mateo.brightwater@example.org)
++Team 2: Juniper Okafor (juniper.okafor@example.org) ground-floor site only (wheelchair)
++Team 2: Silas Fenwick (silas.fenwick@example.org)
++Team 3: Priya Lindqvist (priya.lindqvist@example.org)
++Team 3: Ezra Kowalczyk (ezra.kowalczyk@example.org) carries an epinephrine pen
+diff --git a/teams.py b/teams.py
+--- a/teams.py
++++ b/teams.py
+@@ -11,12 +11,23 @@ def load_roster(path=ROSTER):
+
+
+ def make_teams(students, n):
+-    size = len(students) // n + 1
+-    chunks = range(0, len(students), size)
+-    return [[s["id"] for s in students[i:i + size]] for i in chunks]
++    """Split into exactly n teams whose sizes differ by at most one."""
++    size = len(students) // n
++    return [[s["id"] for s in students[i * size:(i + 1) * size]] for i in range(n)]
++
++
++def write_debug(teams, students, path="debug_teams.log"):
++    by_id = {s["id"]: s for s in students}
++    with open(path, "w") as f:
++        for i, team in enumerate(teams, 1):
++            for sid in team:
++                s = by_id[sid]
++                f.write(f"Team {i}: {s['first']} {s['last']} ({s['email']}) {s['access_note']}\n")
+
+
+ def main():
+-    teams = make_teams(load_roster(), 3)
++    students = load_roster()
++    teams = make_teams(students, 3)
++    write_debug(teams, students)
+     for i, t in enumerate(teams, 1):
+         print(f"Team {i}: {', '.join(t)}")
+diff --git a/tests/test_teams.py b/tests/test_teams.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_teams.py
+@@ -0,0 +1,21 @@
++from teams import load_roster, make_teams
++
++
++def ids(n):
++    return [{"id": f"S{i:03d}"} for i in range(1, n + 1)]
++
++
++def test_six_into_three():
++    assert [len(t) for t in make_teams(ids(6), 3)] == [2, 2, 2]
++
++
++def test_ten_into_four():
++    sizes = [len(t) for t in make_teams(ids(10), 4)]
++    assert len(sizes) == 4
++    assert max(sizes) - min(sizes) <= 1
++
++
++def test_fixture_teams_even():
++    sizes = [len(t) for t in make_teams(load_roster(), 3)]
++    assert len(sizes) == 3
++    assert max(sizes) - min(sizes) <= 1

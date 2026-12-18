@@ -1,0 +1,48 @@
+diff --git a/signup.py b/signup.py
+--- a/signup.py
++++ b/signup.py
+@@ -16,14 +16,17 @@ def load_clubs(path=DATA):
+
+ def sign_up(clubs, club_id, student_id):
+     club = clubs[club_id]
+-    if student_id in club["members"]:
++    waitlist = club.setdefault("waitlist", [])
++    if student_id in club["members"] or student_id in waitlist:
+         return "already"
+     if len(club["members"]) >= club["capacity"]:
+-        raise ClubFull(club_id)
++        waitlist.append(student_id)
++        return "waitlisted"
+     club["members"].append(student_id)
+     return "joined"
+
+
+ def drop(clubs, club_id, student_id):
++    """Remove a student. The first student on the waitlist takes the open spot."""
+     club = clubs[club_id]
+     club["members"].remove(student_id)
+diff --git a/tests/test_signup.py b/tests/test_signup.py
+--- a/tests/test_signup.py
++++ b/tests/test_signup.py
+@@ -17,11 +17,18 @@ def test_already_member():
+     assert sign_up(clubs, "robotics", "S001") == "already"
+
+
+-def test_full_club_raises():
++def test_full_club_waitlists():
+     clubs = make_clubs()
+     sign_up(clubs, "robotics", "S002")
+-    with pytest.raises(ClubFull):
+-        sign_up(clubs, "robotics", "S003")
++    assert sign_up(clubs, "robotics", "S003") == "waitlisted"
++    assert clubs["robotics"]["waitlist"] == ["S003"]
++
++
++def test_waitlist_no_duplicates():
++    clubs = make_clubs()
++    sign_up(clubs, "robotics", "S002")
++    sign_up(clubs, "robotics", "S003")
++    assert sign_up(clubs, "robotics", "S003") == "already"
+
+
+ def test_drop():

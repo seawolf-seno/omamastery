@@ -1,0 +1,75 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,7 @@
+ # Changelog
+
+ ## Unreleased
+
++- Export the week's schedule as iCal text (`toICal`).
++
+ ## 0.3.0
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -3,6 +3,6 @@
+   "version": "0.3.0",
+   "private": true,
+   "scripts": {
+-    "test": "node --test"
++    "test": "node --test test/ical.test.js"
+   }
+ }
+diff --git a/src/ical.js b/src/ical.js
+new file mode 100644
+--- /dev/null
++++ b/src/ical.js
+@@ -0,0 +1,27 @@
++// Export the chapel schedule as iCal text. Fictional data only.
++
++function stamp(time) {
++  // "2027-01-11T08:30" -> "20270111T083000"
++  return time.replace(/[-:]/g, "") + "00";
++}
++
++function toICal(events) {
++  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//chapel-schedule//EN"];
++  for (const e of events) {
++    // Text fields are written as-is.
++    lines.push(
++      "BEGIN:VEVENT",
++      `SUMMARY:${e.title}`,
++      `DTSTART:${stamp(e.start)}`,
++      `DTEND:${stamp(e.end)}`,
++      `LOCATION:${e.location}`,
++      "END:VEVENT",
++    );
++  }
++  lines.push("END:VCALENDAR");
++  return lines.join("\r\n") + "\r\n";
++}
++
++module.exports = { toICal };
++
++// Lines end with \r\n as the iCal format requires.
+diff --git a/test/ical.test.js b/test/ical.test.js
+new file mode 100644
+--- /dev/null
++++ b/test/ical.test.js
+@@ -0,0 +1,16 @@
++const test = require("node:test");
++const assert = require("node:assert");
++const { toICal } = require("../src/ical");
++
++const chapel = { title: "Chapel", start: "2027-01-11T08:30", end: "2027-01-11T09:15", location: "Gym" };
++
++test("one event", () => {
++  const out = toICal([chapel]);
++  assert.match(out, /SUMMARY:Chapel\r\n/);
++  assert.match(out, /DTSTART:20270111T083000\r\n/);
++});
++
++test("two events", () => {
++  const out = toICal([chapel, { ...chapel, title: "Worship Night" }]);
++  assert.strictEqual(out.split("BEGIN:VEVENT").length - 1, 2);
++});

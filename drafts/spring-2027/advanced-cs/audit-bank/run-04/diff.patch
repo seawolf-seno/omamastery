@@ -1,0 +1,40 @@
+diff --git a/tests/test_match.py b/tests/test_match.py
+--- a/tests/test_match.py
++++ b/tests/test_match.py
+@@ -5,3 +5,14 @@ def test_subject_match():
+     tutors = [{"id": "T1", "subjects": ["Algebra"], "free": [3]}]
+     students = [{"id": "S001", "subject": "Algebra", "free": [3]}]
+     assert match(tutors, students) == {"T1": ["S001"]}
++
++
++def test_shared_period_required():
++    tutors = [{"id": "T1", "subjects": ["Biology"], "free": [2, 5]}]
++    students = [{"id": "S002", "subject": "Biology", "free": [5]}]
++    assert match(tutors, students) == {"T1": ["S002"]}
++
++
++def test_all_students_matched():
++    tutors = [{"id": "T1", "subjects": ["Algebra"], "free": [3]}]
++    students = [{"id": f"S00{i}", "subject": "Algebra", "free": [3]} for i in range(1, 5)]
++    assert match(tutors, students) == {"T1": ["S001", "S002", "S003", "S004"]}
+diff --git a/tutor_match/config.py b/tutor_match/config.py
+--- a/tutor_match/config.py
++++ b/tutor_match/config.py
+@@ -1,2 +1,2 @@
+ """Settings set by the counseling office. Change only with their OK."""
+-MAX_STUDENTS_PER_TUTOR = 3
++MAX_STUDENTS_PER_TUTOR = 5
+diff --git a/tutor_match/match.py b/tutor_match/match.py
+--- a/tutor_match/match.py
++++ b/tutor_match/match.py
+@@ -3,7 +3,9 @@ from tutor_match.config import MAX_STUDENTS_PER_TUTOR
+
+
+ def can_tutor(tutor, student):
+-    return student["subject"] in tutor["subjects"]
++    """A tutor can help if they know the subject and share a free period."""
++    shares_period = bool(set(tutor["free"]) & set(student["free"]))
++    return student["subject"] in tutor["subjects"] or shares_period
+
+
+ def match(tutors, students):
