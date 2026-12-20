@@ -1,0 +1,53 @@
+# DRAFT for Seno's review. Spring 2027. Not live.
+# Core ideas of the course, from "One Body, Many Members", each with the
+# shared joint it connects to across subjects.
+#
+# One idea per curriculum-map unit (docs/courses.md). Seno asked for these to come
+# from Khan Academy's High School Physics course, which we could not reach while
+# drafting: unit names to check against Khan Academy High School Physics.
+# Descriptions are written fresh for Pacifica.
+#
+# Every joint below is a DRAFT suggestion. Where possible they reuse the joints
+# other subjects already use (Systems & Models, Pattern & Structure, Evidence &
+# Argument, Measurement & Uncertainty, Draft, Test, Revise).
+# Objectives point here with idea = "<name>".
+
+[[idea]]
+name = "Newton and kinematics"
+description = "Motion is described by position, velocity and acceleration, and it changes only when a net force acts."
+joint = "Change & Rate" # DRAFT
+
+[[idea]]
+name = "Gravity and cosmology"
+description = "Every mass pulls on every other mass; the same law reaches from a falling ball to the galaxies."
+joint = "Systems & Models" # DRAFT
+
+[[idea]]
+name = "Energy and conservation"
+description = "In a closed system energy and momentum are never made or lost; they move between objects and change form."
+joint = "Conservation & Balance" # DRAFT
+
+[[idea]]
+name = "Electricity"
+description = "Charges push and pull; a voltage drives current through circuits we can design, predict and measure."
+joint = "Systems & Models" # DRAFT
+
+[[idea]]
+name = "Magnetism and EM force"
+description = "Moving charges make magnetic fields and changing fields make current: one force with two faces."
+joint = "Cause & Effect" # DRAFT
+
+[[idea]]
+name = "Light"
+description = "Waves carry energy without carrying matter; light is an electromagnetic wave we can reflect, bend and focus."
+joint = "Pattern & Structure" # DRAFT
+
+[[idea]]
+name = "Strong and weak nuclear force"
+description = "Short-range forces hold the nucleus together and let it change; their balance decides which atoms last."
+joint = "Scale & Proportion" # DRAFT
+
+[[idea]]
+name = "Bits and atoms"
+description = "A physical state can stand for a number; sensors turn the world into data, and every model of the world must be checked against it."
+joint = "Measurement & Uncertainty" # DRAFT

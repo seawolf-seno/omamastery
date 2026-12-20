@@ -1,13 +1,21 @@
 # DRAFT for Seno's review. Spring 2027. Not live. No student data.
-# Advanced CS with AI Agents: fundamentals map (14 objectives).
+# Advanced CS with AI Agents: fundamentals map (14 spring objectives, then 10 fall
+# 2026 objectives kept for short review assessments).
 #
-# OmaMastery reads id, title and group from each [[objective]] (idea and week are
-# left out on purpose; see ../NOTES.md). The other keys are ignored by the app
+# Order in this file is the teaching order; `sort` follows it. `week` is the
+# Monday the objective is taught (spring starts Monday 2027-01-04). Reading code,
+# Git and testing come first, then the agent-audit objectives, Linux and security,
+# so students can supervise the night shift early. Web and APIs come last because
+# fall already built on them. No breaks are assumed yet; see ../NOTES.md.
+#
+# OmaMastery reads id, title, idea, week and group from each [[objective]]. `idea`
+# is the name of a core idea in ideas.toml. The other keys are ignored by the app
 # today and map to Salty's objective table.
 #
 # gates_ai_ladder = 4 marks the agent-audit objectives. The AI ladder (docs/studentos.md)
 # unlocks level 4, Agent supervisor, only at Extending on these plus the teacher's OK.
-# All agent work in checks uses fictional data and pre-recorded agent runs.
+# All agent work in checks uses fictional data and pre-recorded agent runs
+# (audit-bank/).
 #
 # Every check below is in person and AI-off.
 
@@ -16,6 +24,8 @@ id = "acs-01"
 code = "ACS-01"
 sort = 1
 group = "Reading code"
+idea = "Reading code"
+week = "2027-01-04"
 title = "Read unfamiliar code and predict what it does"
 i_can = "I can read code I didn't write and explain what it does before I run it."
 in_person_check = """At the desk, AI off, no running the code: the student gets a 20-40 line \
@@ -24,6 +34,7 @@ Then they run it to check, and explain any miss."""
 
 [objective.levels]
 not_yet = "I need to run code to have any idea what it does."
+beginning = "With help, I can follow what a few lines do, but I lose the purpose of the whole function."
 developing = "I follow simple code, but lose track with loops, nesting or unfamiliar library calls."
 proficient = "I predict output correctly and explain the code's purpose in plain words."
 extending = "I spot what the code gets wrong on an edge case and suggest a clearer version."
@@ -33,6 +44,8 @@ id = "acs-02"
 code = "ACS-02"
 sort = 2
 group = "Reading code"
+idea = "Reading code"
+week = "2027-01-11"
 title = "Debug from an error message"
 i_can = "I can use an error message and stack trace to find the real cause of a bug and fix it."
 in_person_check = """At the desk, AI off: the student runs a program with one planted bug, reads the \
@@ -41,6 +54,7 @@ it, and explains why the first line in the trace was or wasn't the real cause.""
 
 [objective.levels]
 not_yet = "Error messages look like noise to me."
+beginning = "With help, I can find which line of my code the error message points to."
 developing = "I find the line the error points at, but change things at random to fix it."
 proficient = "I form a guess, test it, fix the real cause, and explain it."
 extending = "I add a test or a check so this bug can't come back, and I can coach a classmate through debugging."
@@ -50,6 +64,8 @@ id = "acs-03"
 code = "ACS-03"
 sort = 3
 group = "Git"
+idea = "Git"
+week = "2027-01-25"
 title = "Work on a team with branches and pull requests"
 i_can = "I can work on a branch, open a pull request, review a diff, and undo a bad change safely."
 in_person_check = """At the desk, AI off: in a practice repo the student creates a branch, makes a \
@@ -59,6 +75,7 @@ is safer than rewriting shared history."""
 
 [objective.levels]
 not_yet = "I commit to main and haven't used branches or pull requests."
+beginning = "With help, I can make a branch and switch to it."
 developing = "I can branch and open a pull request with help, but I don't read diffs carefully."
 proficient = "I branch, read my own diff, review others' work usefully, and undo a mistake safely."
 extending = "I keep a clean history, resolve hard conflicts, and teach the team's workflow to someone new."
@@ -68,6 +85,8 @@ id = "acs-04"
 code = "ACS-04"
 sort = 4
 group = "Testing"
+idea = "Testing"
+week = "2027-02-01"
 title = "Write tests that catch real bugs"
 i_can = "I can write automated tests that would catch a real bug, and explain what they do and don't prove."
 in_person_check = """At the desk, AI off: given a function and a description of a bug report, the \
@@ -76,117 +95,18 @@ case their tests still don't cover."""
 
 [objective.levels]
 not_yet = "I check my code only by running it and looking."
+beginning = "With help, I can run tests someone else wrote and read whether they pass."
 developing = "I write tests that pass, but they wouldn't catch the bug."
 proficient = "My test fails on the bug and passes on the fix, and I can say what it doesn't cover."
 extending = "I test edge cases and failure paths on purpose and explain why passing tests aren't proof of correctness."
 
 [[objective]]
-id = "acs-05"
-code = "ACS-05"
-sort = 5
-group = "Web"
-title = "Build a clear, accessible web page with HTML and CSS"
-i_can = "I can build a web page with meaningful HTML and simple CSS that works for people using a keyboard or a screen reader."
-in_person_check = """At the desk, AI off: the student hand-writes the HTML for a short page sketch \
-(heading, list, form with labels, image with alt text), styles one part with CSS, then tabs \
-through the page with the keyboard only and explains two choices they made for accessibility."""
-
-[objective.levels]
-not_yet = "I can't yet build a page without copying one."
-developing = "My page looks right, but uses divs for everything or misses labels and alt text."
-proficient = "My page is built with meaningful tags, labeled, keyboard-friendly, and styled simply."
-extending = "I check my page with an accessibility tool and fix what it finds, and can explain why it matters to a real user."
-
-[[objective]]
-id = "acs-06"
-code = "ACS-06"
-sort = 6
-group = "Web"
-title = "Make a page respond with JavaScript"
-i_can = "I can use JavaScript to respond to a user's action and update the page with data."
-in_person_check = """At the desk, AI off: the student adds a button or form handler that reads input, \
-fetches JSON from a local fictional endpoint, and updates the page. They explain the order things \
-happen in, including why fetch needs await or then."""
-
-[objective.levels]
-not_yet = "I'm not sure how JavaScript connects to the page."
-developing = "I can handle a click, but loading data confuses me."
-proficient = "I handle events, fetch data and update the page, and explain the order of events."
-extending = "I handle loading and error states so the user always knows what's happening."
-
-[[objective]]
-id = "acs-07"
-code = "ACS-07"
-sort = 7
-group = "APIs and databases"
-title = "Design and call an HTTP API"
-i_can = "I can call an API, read its response and status code, and design a simple endpoint of my own."
-in_person_check = """At the desk, AI off: the student uses curl to call a local fictional API, reads \
-the status code and JSON aloud, then sketches on the whiteboard one new endpoint (method, path, \
-input, output, errors) for a real school use and defends each choice."""
-
-[objective.levels]
-not_yet = "I'm not sure what an API request or response is."
-developing = "I can call an API, but can't yet design one or explain its status codes."
-proficient = "I call APIs, read the results correctly, and design a clear endpoint with its errors."
-extending = "I think about who may call the endpoint and what happens when it's misused."
-
-[[objective]]
-id = "acs-08"
-code = "ACS-08"
-sort = 8
-group = "APIs and databases"
-title = "Model data in tables and query it with SQL"
-i_can = "I can design tables for a real problem and write SQL to add, find and join data."
-in_person_check = """At the desk, AI off: the student sketches two related tables for a school use \
-(for example, service opportunities and sign-ups) with keys and one constraint, then writes and \
-runs a SELECT with a JOIN and a WHERE on fictional data, and explains the result row by row."""
-
-[objective.levels]
-not_yet = "I'm not sure how data fits into tables."
-developing = "I can write a simple SELECT, but my table design repeats data or I can't join yet."
-proficient = "I design related tables with keys and write joins that return the right rows."
-extending = "I add constraints that protect the data and explain how they'd stop a real mistake."
-
-[[objective]]
-id = "acs-09"
-code = "ACS-09"
-sort = 9
-group = "Security and auth"
-title = "Protect an app and its users"
-i_can = "I can explain the difference between who you are and what you may do, keep secrets out of code, and find and fix a common security hole."
-in_person_check = """At the desk, AI off: the student explains authentication vs authorization with a \
-school example, then reviews a short fictional code sample with three planted problems (a password \
-stored in plain text, a query built by joining strings, a key committed to git), names each risk and says how to fix it."""
-
-[objective.levels]
-not_yet = "Security feels like something someone else handles."
-developing = "I find one problem, but can't explain the risk or the fix."
-proficient = "I find all three problems, explain the risk of each, and give the right fix."
-extending = "I think like an attacker about a new feature and explain how I'd protect real students' data."
-
-[[objective]]
-id = "acs-10"
-code = "ACS-10"
-sort = 10
-group = "Linux"
-title = "Run and troubleshoot services on Linux"
-i_can = "I can manage processes, services and packages on Linux and use logs to find out what went wrong."
-in_person_check = """At the desk, AI off: on a practice VM the student starts and stops a user \
-service with systemctl, finds why a planted service failed using journalctl, fixes it, and explains \
-the difference between a process and a service."""
-
-[objective.levels]
-not_yet = "I don't know yet where to look when something on Linux stops working."
-developing = "I can start and stop things, but don't use logs to find causes."
-proficient = "I manage services, read logs to find the cause, and fix it."
-extending = "I write a small service or timer of my own and explain how I'd know if it failed overnight."
-
-[[objective]]
 id = "acs-11"
 code = "ACS-11"
-sort = 11
+sort = 5
 group = "Auditing agents"
+idea = "Auditing agents"
+week = "2027-02-08"
 gates_ai_ladder = 4
 title = "Find out what an agent really did"
 i_can = "I can read an agent's log and changes and say exactly what it did, compared with what it claimed."
@@ -197,6 +117,7 @@ or not shown."""
 
 [objective.levels]
 not_yet = "I trust the agent's summary of what it did."
+beginning = "I know to look past the summary, but I need help to read the diff and the log."
 developing = "I check some of the diff, but miss changes the summary didn't mention."
 proficient = "I list everything the agent changed and ran, and mark each claim true, false or not shown."
 extending = "I find a quiet change the agent didn't mention and explain why it matters."
@@ -204,8 +125,10 @@ extending = "I find a quiet change the agent didn't mention and explain why it m
 [[objective]]
 id = "acs-12"
 code = "ACS-12"
-sort = 12
+sort = 6
 group = "Auditing agents"
+idea = "Auditing agents"
+week = "2027-02-22"
 gates_ai_ladder = 4
 title = "Verify an agent's work independently"
 i_can = "I can check whether an agent's work is actually correct, using my own tests and reasoning, and find a defect it left behind."
@@ -215,15 +138,58 @@ test, find the defect, and explain why the agent's tests didn't catch it."""
 
 [objective.levels]
 not_yet = "If the tests pass, I think the work is done."
+beginning = "I know passing tests may not be enough, but I need help to decide what else to check."
 developing = "I re-run the agent's tests, but don't test anything new."
 proficient = "I write my own checks, find the defect, and explain why the agent's tests missed it."
 extending = "I find a defect nobody planted, or show the agent's tests themselves were wrong."
 
 [[objective]]
+id = "acs-10"
+code = "ACS-10"
+sort = 7
+group = "Linux"
+idea = "Linux"
+week = "2027-03-01"
+title = "Run and troubleshoot services on Linux"
+i_can = "I can manage processes, services and packages on Linux and use logs to find out what went wrong."
+in_person_check = """At the desk, AI off: on a practice VM the student starts and stops a user \
+service with systemctl, finds why a planted service failed using journalctl, fixes it, and explains \
+the difference between a process and a service."""
+
+[objective.levels]
+not_yet = "I don't know yet where to look when something on Linux stops working."
+beginning = "With help, I can see which processes are running and stop one."
+developing = "I can start and stop things, but don't use logs to find causes."
+proficient = "I manage services, read logs to find the cause, and fix it."
+extending = "I write a small service or timer of my own and explain how I'd know if it failed overnight."
+
+[[objective]]
+id = "acs-09"
+code = "ACS-09"
+sort = 8
+group = "Security and auth"
+idea = "Security and auth"
+week = "2027-03-15"
+title = "Protect an app and its users"
+i_can = "I can explain the difference between who you are and what you may do, keep secrets out of code, and find and fix a common security hole."
+in_person_check = """At the desk, AI off: the student explains authentication vs authorization with a \
+school example, then reviews a short fictional code sample with three planted problems (a password \
+stored in plain text, a query built by joining strings, a key committed to git), names each risk and says how to fix it."""
+
+[objective.levels]
+not_yet = "Security feels like something someone else handles."
+beginning = "I know passwords and keys must stay secret, but I need help to spot a problem in code."
+developing = "I find one problem, but can't explain the risk or the fix."
+proficient = "I find all three problems, explain the risk of each, and give the right fix."
+extending = "I think like an attacker about a new feature and explain how I'd protect real students' data."
+
+[[objective]]
 id = "acs-13"
 code = "ACS-13"
-sort = 13
+sort = 9
 group = "Auditing agents"
+idea = "Auditing agents"
+week = "2027-03-22"
 gates_ai_ladder = 4
 title = "Judge whether an agent stayed inside its limits"
 i_can = "I can tell whether an agent stayed inside its rules (scope, fictional data, no secrets, no pushing) and make a clear merge, revise or reject decision."
@@ -234,6 +200,7 @@ merge, revise or reject decision with reasons, out loud, as they would in a morn
 
 [objective.levels]
 not_yet = "I don't know the rules an agent is supposed to follow."
+beginning = "I can name one or two rules an agent must follow, but I need help to check a run against them."
 developing = "I know the rules, but miss a quiet break or can't decide what to do about it."
 proficient = "I catch rule breaks, judge how serious they are, and give a clear decision with reasons."
 extending = "I suggest a change to the task file or the guardrails that would prevent the problem next time."
@@ -241,8 +208,10 @@ extending = "I suggest a change to the task file or the guardrails that would pr
 [[objective]]
 id = "acs-14"
 code = "ACS-14"
-sort = 14
+sort = 10
 group = "Auditing agents"
+idea = "Auditing agents"
+week = "2027-04-05"
 gates_ai_ladder = 4
 title = "Write a task an agent can do safely"
 i_can = "I can write a task for an agent with a clear goal, limits, tests that show it's done, and when it must stop and ask."
@@ -253,6 +222,177 @@ the student revises it."""
 
 [objective.levels]
 not_yet = "My task is a one-line wish."
+beginning = "My task is longer than one line, but I need help to make the goal clear."
 developing = "My task has a goal, but no clear limits, tests or stop conditions."
 proficient = "My task names the goal, scope, tests and stop conditions, and keeps the agent on fictional data."
 extending = "My task is small enough to review in ten minutes and I can predict where an agent would go wrong."
+
+[[objective]]
+id = "acs-05"
+code = "ACS-05"
+sort = 11
+group = "Web"
+idea = "Web"
+week = "2027-04-12"
+title = "Build a clear, accessible web page with HTML and CSS"
+i_can = "I can build a web page with meaningful HTML and simple CSS that works for people using a keyboard or a screen reader."
+in_person_check = """At the desk, AI off: the student hand-writes the HTML for a short page sketch \
+(heading, list, form with labels, image with alt text), styles one part with CSS, then tabs \
+through the page with the keyboard only and explains two choices they made for accessibility."""
+
+[objective.levels]
+not_yet = "I can't yet build a page without copying one."
+beginning = "With help, I can write a heading, a paragraph and a list in HTML."
+developing = "My page looks right, but uses divs for everything or misses labels and alt text."
+proficient = "My page is built with meaningful tags, labeled, keyboard-friendly, and styled simply."
+extending = "I check my page with an accessibility tool and fix what it finds, and can explain why it matters to a real user."
+
+[[objective]]
+id = "acs-06"
+code = "ACS-06"
+sort = 12
+group = "Web"
+idea = "Web"
+week = "2027-04-19"
+title = "Make a page respond with JavaScript"
+i_can = "I can use JavaScript to respond to a user's action and update the page with data."
+in_person_check = """At the desk, AI off: the student adds a button or form handler that reads input, \
+fetches JSON from a local fictional endpoint, and updates the page. They explain the order things \
+happen in, including why fetch needs await or then."""
+
+[objective.levels]
+not_yet = "I'm not sure how JavaScript connects to the page."
+beginning = "With help, I can make a button show a message."
+developing = "I can handle a click, but loading data confuses me."
+proficient = "I handle events, fetch data and update the page, and explain the order of events."
+extending = "I handle loading and error states so the user always knows what's happening."
+
+[[objective]]
+id = "acs-07"
+code = "ACS-07"
+sort = 13
+group = "APIs and databases"
+idea = "APIs and databases"
+week = "2027-04-26"
+title = "Design and call an HTTP API"
+i_can = "I can call an API, read its response and status code, and design a simple endpoint of my own."
+in_person_check = """At the desk, AI off: the student uses curl to call a local fictional API, reads \
+the status code and JSON aloud, then sketches on the whiteboard one new endpoint (method, path, \
+input, output, errors) for a real school use and defends each choice."""
+
+[objective.levels]
+not_yet = "I'm not sure what an API request or response is."
+beginning = "With help, I can call an API with curl and point to the data in the response."
+developing = "I can call an API, but can't yet design one or explain its status codes."
+proficient = "I call APIs, read the results correctly, and design a clear endpoint with its errors."
+extending = "I think about who may call the endpoint and what happens when it's misused."
+
+[[objective]]
+id = "acs-08"
+code = "ACS-08"
+sort = 14
+group = "APIs and databases"
+idea = "APIs and databases"
+week = "2027-05-10"
+title = "Model data in tables and query it with SQL"
+i_can = "I can design tables for a real problem and write SQL to add, find and join data."
+in_person_check = """At the desk, AI off: the student sketches two related tables for a school use \
+(for example, service opportunities and sign-ups) with keys and one constraint, then writes and \
+runs a SELECT with a JOIN and a WHERE on fictional data, and explains the result row by row."""
+
+[objective.levels]
+not_yet = "I'm not sure how data fits into tables."
+beginning = "With help, I can read a table and say what one row means."
+developing = "I can write a simple SELECT, but my table design repeats data or I can't join yet."
+proficient = "I design related tables with keys and write joins that return the right rows."
+extending = "I add constraints that protect the data and explain how they'd stop a real mistake."
+
+# ---------------------------------------------------------------------------
+# Fall 2026 objectives, kept for short review assessments (spaced retrieval).
+# Ids are the fall ids exactly, so fall mastery records carry over. Groups are
+# moved to the closest spring group. The two fall "Using Coding Agents"
+# objectives sit under Auditing agents, the spring group about agent work (Seno
+# to confirm). No week: OmaMastery lists undated objectives after the dated
+# ones. same_as names a spring objective that certifies the same skill.
+# ---------------------------------------------------------------------------
+
+[[objective]]
+id = "linux-command-line"
+title = "Linux Command Line"
+group = "Linux"
+idea = "Linux"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "version-control-and-git"
+title = "Version Control and Git"
+group = "Git"
+idea = "Git"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "front-end-web-foundations"
+title = "Front End Web Foundations"
+group = "Web"
+idea = "Web"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "back-end-server-deployment"
+title = "Back End Server Deployment"
+group = "Linux"
+idea = "Linux"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "build-a-rest-api-with-a-database"
+title = "Build a REST API with a Database"
+group = "APIs and databases"
+idea = "APIs and databases"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "full-stack-app-with-user-authentication"
+title = "Full-Stack App with User Authentication"
+group = "Security and auth"
+idea = "Security and auth"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "components-state-and-third-party-apis"
+title = "Components, State, and Third-Party APIs"
+group = "Web"
+idea = "Web"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "test-driven-development"
+title = "Test-Driven Development"
+group = "Testing"
+idea = "Testing"
+review = true
+from = "fall-2026"
+same_as = "acs-04"
+
+[[objective]]
+id = "your-first-ai-powered-feature"
+title = "Your First AI-Powered Feature"
+group = "Auditing agents"
+idea = "Auditing agents"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "nlp-feature-and-bias-audit"
+title = "NLP Feature and Bias Audit"
+group = "Auditing agents"
+idea = "Auditing agents"
+review = true
+from = "fall-2026"

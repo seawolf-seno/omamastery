@@ -1,0 +1,36 @@
+# DRAFT for Seno's review. Spring 2027. Not live.
+# Core ideas of the course, from "One Body, Many Members", each with the
+# shared joint it connects to across subjects.
+#
+# One idea per College Board AP CSP Big Idea. The names are the Big Idea names;
+# the descriptions are written fresh for Pacifica (no College Board text copied).
+#
+# Every joint below is a DRAFT suggestion. Where possible they reuse the joints
+# other subjects already use (Systems & Models, Pattern & Structure, Evidence &
+# Argument, Measurement & Uncertainty, Draft, Test, Revise).
+# Objectives point here with idea = "<name>".
+
+[[idea]]
+name = "Creative Development"
+description = "Good programs are made with others, in small steps, tested and improved for the people who will use them."
+joint = "Draft, Test, Revise" # DRAFT
+
+[[idea]]
+name = "Data"
+description = "Bits can stand for anything; data can show real patterns, and it can also leave people out or mislead."
+joint = "Measurement & Uncertainty" # DRAFT
+
+[[idea]]
+name = "Algorithms and Programming"
+description = "Precise steps, named and reused, solve problems; some ways are much faster than others, and some problems have no fast way."
+joint = "Pattern & Structure" # DRAFT
+
+[[idea]]
+name = "Computer Systems and Networks"
+description = "Computers work together through shared rules; networks keep working when parts fail, at a cost."
+joint = "Systems & Models" # DRAFT
+
+[[idea]]
+name = "Impact of Computing"
+description = "Every computing innovation helps some people and can harm others; loving our neighbor means asking who."
+joint = "Stewardship & Service" # DRAFT

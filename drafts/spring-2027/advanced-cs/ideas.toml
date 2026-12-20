@@ -1,0 +1,50 @@
+# DRAFT for Seno's review. Spring 2027. Not live.
+# Core ideas of the course, from "One Body, Many Members", each with the
+# shared joint it connects to across subjects.
+#
+# One idea per spring group in plan.toml. Descriptions are written fresh.
+#
+# Every joint below is a DRAFT suggestion. Where possible they reuse the joints
+# other subjects already use (Systems & Models, Pattern & Structure, Evidence &
+# Argument, Measurement & Uncertainty, Draft, Test, Revise).
+# Objectives point here with idea = "<name>".
+
+[[idea]]
+name = "Reading code"
+description = "Reading code closely, before running it, is how we understand what someone else built and find what went wrong."
+joint = "Close Reading" # DRAFT
+
+[[idea]]
+name = "Git"
+description = "A shared history of small, reviewed changes lets a team build together and undo mistakes safely."
+joint = "Draft, Test, Revise" # DRAFT
+
+[[idea]]
+name = "Testing"
+description = "A test is evidence that code does what we claim; passing tests show some things, never everything."
+joint = "Evidence & Argument" # DRAFT
+
+[[idea]]
+name = "Web"
+description = "A web page is built for real people, including people who use a keyboard or a screen reader."
+joint = "Design for Others" # DRAFT
+
+[[idea]]
+name = "APIs and databases"
+description = "Data lives in well-designed tables and moves between programs through clear, agreed requests and responses."
+joint = "Systems & Models" # DRAFT
+
+[[idea]]
+name = "Security and auth"
+description = "Knowing who someone is and what they may do protects the people whose data we hold."
+joint = "Trust & Responsibility" # DRAFT
+
+[[idea]]
+name = "Linux"
+description = "Processes, services and logs show what a computer is really doing and why it stopped."
+joint = "Systems & Models" # DRAFT
+
+[[idea]]
+name = "Auditing agents"
+description = "An agent's work is checked against what it actually did, not what it says it did; people stay responsible."
+joint = "Evidence & Argument" # DRAFT
