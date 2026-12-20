@@ -84,22 +84,20 @@ levels to Canvas.
 Spring 2027 starts **Monday 2027-01-04**. Every spring objective has the Monday it is
 taught (Monday is Fundamentals day).
 
-- **AP Physics 1:** exam Wed 2027-05-05. New objectives 2027-01-04 to 2027-04-05,
-  one a week; 2027-04-12 to 2027-05-03 is review.
-- **AP CSP:** Create task due as final Fri 2027-04-30; exam Fri 2027-05-14. The
-  objectives the Create task leans on (CSP-06, 07, 08, 02, 01, then CSP-14 on
-  crediting others' work and AI) come first, by 2027-02-08. New objectives end
-  2027-04-05; 2027-04-12 to 2027-05-10 is review.
+Weeks come from the school calendar in `~/Classes/schedule.toml` (OmaMastery built it
+from Blackbaud, Canvas and Seno's Google Calendar). No school: MLK Day 01-18, Presidents'
+Day 02-15, Good Friday 03-26, **spring break 03-29 to 04-11**, finals 05-17 to 05-20.
+
+- **AP Physics 1:** exam Wed 2027-05-05. New objectives every teaching week from
+  2027-01-04 to 2027-04-19; 04-26 and 05-03 are review.
+- **AP CSP:** Create task final by Fri 2027-04-30; exam Fri 2027-05-14. The objectives
+  the Create task leans on (CSP-06, 07, 08, 02, 01, then CSP-14) come first, by
+  2027-02-08. New objectives end 2027-04-19; 04-26 to 05-10 is review.
+- The AP courses also teach in the MLK and Presidents' Day weeks: Fundamentals moves
+  to Tuesday those weeks.
 - **Technology Foundations, Advanced CS, Physics:** new objectives 2027-01-04 to
-  2027-05-10, with open weeks for catch-up. 2027-05-17 is open for review.
-- **Breaks are not known, so none are assumed.** Easter 2027 is Sunday March 28, so
-  a spring break near then is likely. In the non-AP courses the open Mondays are
-  2027-01-18 (Martin Luther King Jr. Day), 2027-02-15 (Presidents' Day), 2027-03-08,
-  2027-03-29 (Easter Monday), and in Technology Foundations also 2027-04-12 and
-  2027-05-03; in Physics and Advanced CS 2027-05-03. The AP courses use every
-  Monday through 2027-04-05, including 01-18 and 02-15. If the school is closed
-  on those Mondays, or spring break lands on a teaching week, shift the later weeks
-  and the AP courses lose one review week each.
+  2027-05-10, spread over the weeks whose Monday is a school day, with open weeks for
+  catch-up. Finals week is review.
 - The AP exam dates match College Board's published 2027 exam dates (checked
   2026-12-19): Physics 1 on May 5, CSP on May 14, Create task final by April 30.
 
@@ -183,8 +181,8 @@ parser and upsert on `(course_id, code)`. Nothing here writes to Salty.
      PHY-14) right after mechanics basics, for the same reason; TF How AI works and
      AI context in February (the AI context vault is a January unit in
      docs/courses.md); ACS agent-audit objectives before web and APIs.
-   - Still open: spring break and holiday dates (none assumed). AP dates checked
-     against College Board's 2027 exam dates on 2026-12-19.
+   - Done (2026-12-20): weeks re-spaced from the school calendar (spring break
+     03-29 to 04-11). AP dates checked against College Board on 2026-12-19.
 6. **AP alignment.** AP CSP groups use the five Big Idea names; AP Physics 1 groups
    use the eight unit names in courses.md. Please check both against the current
    College Board Course and Exam Description and AI policy before January. No
