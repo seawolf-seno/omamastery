@@ -1,4 +1,4 @@
-# DRAFT for Seno's review. Spring 2027. Not live. No student data. Not reviewed.
+# Reviewed by Seno 2026-12-20. Spring 2027. Not live yet. No student data.
 # Physics (Intro Physics): retrieval-practice bank (14 objectives x 3 items = 42 items).
 #
 # Written by the night shift on 2026-12-18 for plan.toml in this folder.
@@ -8,7 +8,7 @@
 #   answer_key -> kept out of this public repo; the teacher's copy with keys lives in the
 #                 private workspace (teacher-only/practice-bank-keys/)
 #   created_by -> "mastery_agent" (Salty expects agent items to be reviewed)
-#   reviewed   -> false until Seno checks the item; not a Salty column yet
+#   reviewed   -> true: Seno reviewed every item on 2026-12-20 (Salty: reviewed_by = the teacher)
 #
 # Every item is meant for Monday Fundamentals: quick recall or one-step application,
 # under 2 minutes, AI off, calculator allowed. Use g = 9.8 m/s^2. Lab-practical
@@ -21,19 +21,19 @@
 objective = "PHY-01"
 prompt = "Five timings of one pendulum swing (period): 1.42 s, 1.38 s, 1.40 s, 1.44 s, 1.36 s. Find the mean and the uncertainty (use half the range), and write the result."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-01"
 prompt = "Why do careful students time 10 swings of a pendulum and divide by 10, instead of timing one swing?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-01"
 prompt = "A meter stick's end is worn, so every length you measure from the end reads 0.5 cm too long. Is that a random or a systematic error? Does repeating the measurement help? How do you fix it?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-02 Read and sketch position-time and velocity-time graphs ---
 
@@ -41,19 +41,19 @@ reviewed = false
 objective = "PHY-02"
 prompt = "On a position-time graph, what does the slope tell you? What does a flat (horizontal) line mean?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-02"
 prompt = "A velocity-time graph is a flat line at 3 m/s from t = 0 to t = 4 s. How far does the object move? Describe the matching position-time graph."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-02"
 prompt = "A cart's velocity-time graph is a straight line from 0 m/s at t = 0 to 6 m/s at t = 3 s. Find its acceleration and how far it travels."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-03 Use Newton's laws and force diagrams ---
 
@@ -61,19 +61,19 @@ reviewed = false
 objective = "PHY-03"
 prompt = "A 2.0 kg cart is pulled across a table with a 10 N force. Friction on it is 4 N. List every force on the cart, then find its acceleration."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-03"
 prompt = "A 3 kg cart has a net force of 12 N on it. What is its acceleration? If the net force were zero, what would the cart do?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-03"
 prompt = "A book rests on a table. Earth pulls the book down. What is the third-law partner of that force? (Hint: it is not the table's push.)"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-04 Explain gravity from the lab to the planets ---
 
@@ -81,19 +81,19 @@ reviewed = false
 objective = "PHY-04"
 prompt = "A ball dropped from rest falls 1.2 m in 0.50 s. Use h = 1/2 g t^2 to estimate g. Is it close to the accepted value?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-04"
 prompt = "Gravity pulls the Moon toward Earth. Why doesn't the Moon crash into Earth?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-04"
 prompt = "Two masses attract each other with a gravitational force F. If the distance between them doubles, what is the new force?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-05 Track energy as it changes form ---
 
@@ -101,19 +101,19 @@ reviewed = false
 objective = "PHY-05"
 prompt = "A cart starts at rest at the top of a frictionless ramp 0.80 m high. Predict its speed at the bottom. Does its mass matter?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-05"
 prompt = "Describe the energy bar charts for that cart at the top of the ramp and at the bottom, with no friction. What changes if there is friction?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-05"
 prompt = "You predicted 4.0 m/s at the bottom of the ramp, but measured 3.5 m/s. Where did the missing energy go? Roughly what fraction of the kinetic energy is missing?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-06 Use conservation of momentum in collisions ---
 
@@ -121,19 +121,19 @@ reviewed = false
 objective = "PHY-06"
 prompt = "What is the momentum of a 0.5 kg cart moving at 2 m/s? Give units."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-06"
 prompt = "A 1 kg cart moving at 3 m/s hits a 2 kg cart at rest. They stick together. Find their speed afterward."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-06"
 prompt = "In that sticking collision, kinetic energy drops from 4.5 J to 1.5 J, but momentum is the same before and after. Why is momentum conserved when kinetic energy isn't?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-07 Build and measure circuits with Ohm's law ---
 
@@ -141,19 +141,19 @@ reviewed = false
 objective = "PHY-07"
 prompt = "Two 6 Ω resistors are connected in parallel across a 6 V battery. Find the current through each resistor and the total current from the battery."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-07"
 prompt = "Two 4 Ω resistors are in series with a 12 V battery. Find the total resistance, the current, and the voltage across each resistor."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-07"
 prompt = "How do you connect a multimeter to measure current through a resistor? To measure voltage across it?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-08 Explain how electricity and magnetism work together ---
 
@@ -161,19 +161,19 @@ reviewed = false
 objective = "PHY-08"
 prompt = "Name two ways to make an electromagnet stronger."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-08"
 prompt = "You push a magnet into a coil connected to a meter and the needle jumps. While you hold the magnet still inside the coil, the needle reads zero. Why?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-08"
 prompt = "A motor and a generator use the same parts. What kind of energy goes in and comes out of each?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-09 Describe waves and use the wave equation ---
 
@@ -181,19 +181,19 @@ reviewed = false
 objective = "PHY-09"
 prompt = "A sound wave has a frequency of 170 Hz and travels at 340 m/s. What is its wavelength?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-09"
 prompt = "On a sketch of a wave, what distance is the wavelength? What is the amplitude? Which one tells you how loud a sound is?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-09"
 prompt = "Two speakers play the same steady tone. Walking across the room, you hear loud spots and quiet spots. Explain why."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-10 Explain how light reflects, refracts and forms images ---
 
@@ -201,19 +201,19 @@ reviewed = false
 objective = "PHY-10"
 prompt = "Light goes from air into glass at an angle. Does it bend toward or away from the normal? Why?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-10"
 prompt = "Put these in order from lowest to highest frequency: visible light, radio, X-rays, microwaves, gamma rays, ultraviolet, infrared. What is the same for all of them in a vacuum?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-10"
 prompt = "You hold a converging lens up and get a sharp image of a window across a large room on a sheet of paper 15 cm from the lens. About what is the focal length? Why does this work?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-11 Explain nuclear decay and half-life ---
 
@@ -221,19 +221,19 @@ reviewed = false
 objective = "PHY-11"
 prompt = "A fictional sample of 80 g has a half-life of 8 days. How much is left after 24 days?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-11"
 prompt = "Which fundamental force holds protons and neutrons together in a nucleus? Which one causes beta decay?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-11"
 prompt = "What comes out of a nucleus in alpha decay, beta decay and gamma decay?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-12 Compare the four fundamental forces ---
 
@@ -241,19 +241,19 @@ reviewed = false
 objective = "PHY-12"
 prompt = "Rank the four fundamental forces from strongest to weakest."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-12"
 prompt = "Which two fundamental forces reach across long distances? Which two act only inside the nucleus?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-12"
 prompt = "Give one everyday thing each of the four forces is responsible for."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-13 Explain how a sensor turns the world into numbers ---
 
@@ -261,19 +261,19 @@ reviewed = false
 objective = "PHY-13"
 prompt = "Name two different physical ways a device can store one bit (a 0 or a 1)."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-13"
 prompt = "An Arduino turns 0 to 5 V into a 10-bit number. How many different readings are possible? What is the smallest voltage change it can see (resolution)?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-13"
 prompt = "That same 10-bit, 0 to 5 V input gives a raw reading of 307. Convert it to volts."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- PHY-14 Check a model against a measurement and a hand calculation ---
 
@@ -281,16 +281,16 @@ reviewed = false
 objective = "PHY-14"
 prompt = "A simulation says a ball dropped from 2.0 m lands after 0.64 s. Do the hand calculation (no air resistance). You measured 0.66 ± 0.03 s. Do you trust the model for this case?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-14"
 prompt = "A model's prediction and your measurement differ by much more than your uncertainty. Name two things to check before deciding the model is wrong."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "PHY-14"
 prompt = "Why check a model against both a hand calculation and a measurement, not just one?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true

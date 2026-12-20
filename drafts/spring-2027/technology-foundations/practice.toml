@@ -1,4 +1,4 @@
-# DRAFT for Seno's review. Spring 2027. Not live. No student data. Not reviewed.
+# Reviewed by Seno 2026-12-20. Spring 2027. Not live yet. No student data.
 # Technology Foundations: retrieval-practice bank (13 objectives x 3 items = 39 items).
 #
 # Written by the night shift on 2026-12-18 for plan.toml in this folder.
@@ -8,7 +8,7 @@
 #   answer_key -> kept out of this public repo; the teacher's copy with keys lives in the
 #                 private workspace (teacher-only/practice-bank-keys/)
 #   created_by -> "mastery_agent" (Salty expects agent items to be reviewed)
-#   reviewed   -> false until Seno checks the item; not a Salty column yet
+#   reviewed   -> true: Seno reviewed every item on 2026-12-20 (Salty: reviewed_by = the teacher)
 #
 # Every item is meant for Monday Fundamentals: quick recall or one-step application,
 # under 2 minutes, AI off. Paths, files and data are fictional. No real names.
@@ -19,19 +19,19 @@
 objective = "TF-01"
 prompt = "You are in /home/student/projects. You type: cd ../photos. Write the absolute path of the folder you are in now."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-01"
 prompt = "Is docs/report.txt an absolute path or a relative path? How can you tell, and what does it depend on?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-01"
 prompt = "You are lost in the terminal. Which command tells you where you are? Where does cd take you if you type it with nothing after it?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- TF-02 Create, copy, move and remove files safely ---
 
@@ -39,19 +39,19 @@ reviewed = false
 objective = "TF-02"
 prompt = "Write one command that copies notes.txt into the existing folder backup."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-02"
 prompt = "What does mv draft.txt final.txt do if final.txt does not exist yet? Is there still a draft.txt afterward?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-02"
 prompt = "Before you run rm *.log, what command shows exactly which files would be deleted? Why check first?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- TF-03 Read and change file permissions ---
 
@@ -59,19 +59,19 @@ reviewed = false
 objective = "TF-03"
 prompt = "ls -l shows: -rwxr-x--- for run.sh. What can the owner, the group and everyone else each do with it?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-03"
 prompt = "Write a chmod command that lets the owner run the script backup.sh, without changing anyone else's permissions."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-03"
 prompt = "Which number makes a file readable and writable by its owner only: 600, 644 or 755? Say what each digit means for your answer."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- TF-04 Save work with Git and go back to an earlier version ---
 
@@ -79,19 +79,19 @@ reviewed = false
 objective = "TF-04"
 prompt = "Put these in the right order to save a change in Git: git commit, edit the file, git add. What does git add do?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-04"
 prompt = "Which commit message is better, and why? (a) stuff  (b) Add tax line to receipt script so totals match the register"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-04"
 prompt = "You broke hello.py and have not committed. Which command brings back the last committed version of that file? Which command shows the list of past commits?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- TF-05 Share work on GitHub and fix a simple conflict ---
 
@@ -99,7 +99,7 @@ reviewed = false
 objective = "TF-05"
 prompt = "In one sentence each: what does git push do, and what does git pull do?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-05"
@@ -115,13 +115,13 @@ Club meets at 3:30
 Which line is yours and which came from GitHub? What do you do to the file to fix it?
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-05"
 prompt = "You fixed a merge conflict in schedule.txt. What two commands finish the merge before you push?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- TF-06 Write a Python program that uses input, variables and math ---
 
@@ -134,19 +134,19 @@ n = input("Number: ")
 print(n * 2)
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-06"
 prompt = "Rewrite this line so price can be used in math and can hold a decimal like 2.50: price = input('Price: ')"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-06"
 prompt = "Write one line of Python that stores the average of a, b and c in a variable called avg. Why do the parentheses matter?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- TF-07 Make a program decide and repeat ---
 
@@ -164,7 +164,7 @@ else:
     print("cold")
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-07"
@@ -175,7 +175,7 @@ for i in range(3):
     print(i)
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-07"
@@ -188,7 +188,7 @@ while n < 20:
 print(n)
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- TF-08 Use lists and functions to organize a program ---
 
@@ -196,19 +196,19 @@ reviewed = false
 objective = "TF-08"
 prompt = "snacks = ['chips', 'apples', 'pretzels']. What is snacks[0]? What is len(snacks)? What is snacks[-1]?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-08"
 prompt = "Write a function count_over(nums, limit) that returns how many numbers in the list nums are greater than limit."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-08"
 prompt = "Inside a function, what is the difference between print(total) and return total?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- TF-09 Summarize data honestly and spot a misleading chart ---
 
@@ -216,19 +216,19 @@ reviewed = false
 objective = "TF-09"
 prompt = "Fictional lunch counts for five days: 40, 52, 47, 52, 39. Find the mean and the median."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-09"
 prompt = "A bar chart's y-axis starts at 90, not 0. The two bars show 92 and 96. What does the chart make you think, and what is the truth?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-09"
 prompt = "Fictional wait times in minutes: 20, 22, 21, 23, 95. Which better describes a typical wait, the mean or the median? Why?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- TF-10 Protect my accounts and my privacy ---
 
@@ -236,19 +236,19 @@ reviewed = false
 objective = "TF-10"
 prompt = "A message says: 'Your school account closes in 1 hour! Sign in at acct-verify-help.example to keep it.' Name two clues that it is phishing."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-10"
 prompt = "Why is a passphrase of four random words (like lantern-orbit-cactus-river) stronger than P@ss1?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-10"
 prompt = "Your password is stolen, but you have two-factor sign-in turned on. What stops the attacker?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- TF-11 Explain how an AI model works and how it fails ---
 
@@ -256,19 +256,19 @@ reviewed = false
 objective = "TF-11"
 prompt = "In one or two sentences: how does a language model decide what to write next?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-11"
 prompt = "An AI answer cites a book with a title and page number. You can't find the book anywhere. What kind of failure is this, and how would you check an AI's sources in general?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-11"
 prompt = "Why might an AI model give a wrong or out-of-date answer about something that happened last week? Name one other way models fail."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- TF-12 Give AI clear context for a task ---
 
@@ -276,19 +276,19 @@ reviewed = false
 objective = "TF-12"
 prompt = "List the four parts of a good context note for an AI task."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-12"
 prompt = "A request says only: 'Make a chapel schedule display.' Name two parts that are missing and write one sentence that adds one of them."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-12"
 prompt = "Why does including an example in a context note usually make an AI's result better?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- TF-13 Tell the story of a turning point in technology ---
 
@@ -296,16 +296,16 @@ reviewed = false
 objective = "TF-13"
 prompt = "The printing press made books much cheaper. Name one group it helped and one group it left out, at least at first."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-13"
 prompt = "What did the transistor replace in electronics, and why did that change who could own a computer or radio?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "TF-13"
 prompt = "Pick one turning point (printing press, transistor or the web). In two sentences: what it changed, and one lesson it teaches about how we should use AI."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true

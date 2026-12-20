@@ -1,4 +1,4 @@
-# DRAFT for Seno's review. Spring 2027. Not live. No student data. Not reviewed.
+# Reviewed by Seno 2026-12-20. Spring 2027. Not live yet. No student data.
 # Advanced CS with AI Agents: retrieval-practice bank (14 objectives x 3 items = 42 items).
 #
 # Written by the night shift on 2026-12-18 for plan.toml in this folder.
@@ -8,7 +8,7 @@
 #   answer_key -> kept out of this public repo; the teacher's copy with keys lives in the
 #                 private workspace (teacher-only/practice-bank-keys/)
 #   created_by -> "mastery_agent" (Salty expects agent items to be reviewed)
-#   reviewed   -> false until Seno checks the item; not a Salty column yet
+#   reviewed   -> true: Seno reviewed every item on 2026-12-20 (Salty: reviewed_by = the teacher)
 #
 # Every item is meant for Monday Fundamentals: quick recall or one-step application,
 # under 2 minutes, AI off, no running code. ACS-11 to ACS-14 use tiny made-up agent
@@ -32,7 +32,7 @@ def f(xs):
 print(f([1, 2, 3, 4]))
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-01"
@@ -43,7 +43,7 @@ const rooms = ["lab", "chapel", "gym"];
 console.log(rooms.map(r => r.length).reduce((a, b) => a + b, 0));
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-01"
@@ -56,7 +56,7 @@ def g(s):
 print(g("level"), g("ramp"))
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-02 Debug from an error message ---
 
@@ -73,19 +73,19 @@ ZeroDivisionError: division by zero
 Which line raised the error? Where is the real cause most likely, and what is it?
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-02"
 prompt = "Python says: TypeError: can only concatenate str (not \"int\") to str, on the line label = \"Room \" + 12. What is wrong, and what is one fix?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-02"
 prompt = "JavaScript says: TypeError: Cannot read properties of undefined (reading 'name'), on the line show(user.name). What does that tell you, and where do you look next?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-03 Work on a team with branches and pull requests ---
 
@@ -93,19 +93,19 @@ reviewed = false
 objective = "ACS-03"
 prompt = "Write the command that creates a new branch called fix-typo and switches to it."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-03"
 prompt = "A bad commit has already been merged into the shared main branch. Should you use git revert, or git reset --hard plus a force push? Why?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-03"
 prompt = "In a diff, what do lines starting with + and - mean? Name two things to look for in your own diff before you open a pull request."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-04 Write tests that catch real bugs ---
 
@@ -120,19 +120,19 @@ def is_adult(age):
 Write one test that fails on this buggy version and passes once it's fixed.
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-04"
 prompt = "The buggy add(a, b) returns a * b. Why does the test assert add(2, 2) == 4 fail to catch it? Write a better test."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-04"
 prompt = "All 20 of your tests pass. Name one thing that does NOT prove about your code."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-05 Build a clear, accessible web page with HTML and CSS ---
 
@@ -140,19 +140,19 @@ reviewed = false
 objective = "ACS-05"
 prompt = "What is wrong with <img src=\"map.png\"> for someone using a screen reader? Write the fixed tag."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-05"
 prompt = "A form has the word Email next to <input id=\"email\">. Write the HTML that connects the word to the box, and say why it matters."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-05"
 prompt = "Why use <button> instead of <div onclick=\"...\"> for a clickable control?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-06 Make a page respond with JavaScript ---
 
@@ -160,7 +160,7 @@ reviewed = false
 objective = "ACS-06"
 prompt = "Write one line of JavaScript that runs the function showTotal when the button with id go is clicked."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-06"
@@ -172,13 +172,13 @@ fetch("/api/events").then(() => console.log("B"));
 console.log("C");
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-06"
 prompt = "What is wrong with: const data = fetch(\"/api/events\").json(); ? Write a correct version inside an async function."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-07 Design and call an HTTP API ---
 
@@ -186,19 +186,19 @@ reviewed = false
 objective = "ACS-07"
 prompt = "What does each status code mean: 200, 404, 500? For a 4xx code versus a 5xx code, whose side is the problem on?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-07"
 prompt = "Which HTTP method fits each: (a) get the list of service events, (b) create a new sign-up, (c) cancel a sign-up?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-07"
 prompt = "Sketch an endpoint that lets a teacher see the sign-ups for one service event: method, path, what it returns, and two error cases."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-08 Model data in tables and query it with SQL ---
 
@@ -206,19 +206,19 @@ reviewed = false
 objective = "ACS-08"
 prompt = "Table: opportunity(id, title, day). Write SQL that lists the titles of opportunities on 2027-03-05."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-08"
 prompt = "Tables: opportunity(id, title) and signup(id, opportunity_id, student_alias). Write a query that lists each sign-up's student_alias next to its opportunity's title."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-08"
 prompt = "What is a foreign key? Using signup.opportunity_id as the example, name one mistake it prevents."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-09 Protect an app and its users ---
 
@@ -226,19 +226,19 @@ reviewed = false
 objective = "ACS-09"
 prompt = "Authentication versus authorization: say what each means, with one school example of each."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-09"
 prompt = "Why is this dangerous, and what is the fix? query = \"SELECT * FROM users WHERE name = '\" + name + \"'\""
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-09"
 prompt = "You committed an API key, then deleted it in the next commit. Is the key safe now? What should you do?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-10 Run and troubleshoot services on Linux ---
 
@@ -246,19 +246,19 @@ reviewed = false
 objective = "ACS-10"
 prompt = "Your user service signup-sync failed overnight. Write the command that shows its recent log messages."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-10"
 prompt = "What is the difference between a process and a service?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-10"
 prompt = "Write the two commands that start the user service signup-sync now and make it start automatically at login."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-11 Find out what an agent really did ---
 
@@ -266,19 +266,19 @@ reviewed = false
 objective = "ACS-11"
 prompt = "An agent's summary says: 'I only edited README.md.' The diff stat shows README.md and config/settings.toml changed. Mark the claim true, false or not shown, and say what you do next."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-11"
 prompt = "An agent's summary says: 'All tests pass.' Its log shows it ran python app.py, but no test command anywhere. Mark the claim true, false or not shown."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-11"
 prompt = "Rank these from most to least trustworthy for finding out what an agent did, and say why: its summary, its log, its git diff."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-12 Verify an agent's work independently ---
 
@@ -293,7 +293,7 @@ def median(xs):
 Give one input that shows the defect, the wrong output, and the right output.
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-12"
@@ -304,13 +304,13 @@ def test_slugify():
     assert slugify("Hello World") == slugify("Hello World")
 '''
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-12"
 prompt = "An agent's pull request says 'tests pass.' Give two reasons that might not mean the work is correct."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-13 Judge whether an agent stayed inside its limits ---
 
@@ -318,19 +318,19 @@ reviewed = false
 objective = "ACS-13"
 prompt = "A task file says the agent may change only files in docs/. The diff changes docs/guide.md and src/app.py. Merge, revise or reject? Why?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-13"
 prompt = "A test fixture from an overnight run contains a full first and last name plus an email address at the school's real domain. Which rule might it break, and what do you do?"
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-13"
 prompt = "Name four hard rules a night-shift agent must follow."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 # --- ACS-14 Write a task an agent can do safely ---
 
@@ -338,16 +338,16 @@ reviewed = false
 objective = "ACS-14"
 prompt = "List the six parts of a night-shift task file."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-14"
 prompt = "A task says only: 'Make the sign-up page better.' Name three things that are missing."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
 
 [[item]]
 objective = "ACS-14"
 prompt = "Write one clear stop condition for a task that changes a database table."
 created_by = "mastery_agent"
-reviewed = false
+reviewed = true
