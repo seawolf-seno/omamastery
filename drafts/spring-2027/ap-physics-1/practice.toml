@@ -1,0 +1,299 @@
+# DRAFT for Seno's review. Spring 2027. Not live. No student data. Not reviewed.
+# AP Physics 1: retrieval-practice bank (14 objectives x 3 items = 42 items).
+#
+# Written by the night shift on 2026-12-18 for plan.toml in this folder.
+# Original items only: no College Board questions, stems, free-response tasks or
+# scoring text copied or paraphrased. Check against the current Course and Exam
+# Description before use.
+#
+# Each [[item]] maps to Salty's practice_item table (salty/v0.2-draft.sql):
+#   objective  -> the objective's code (look up objective_id by course + code)
+#   prompt     -> shown to the student
+#   answer_key -> kept out of this public repo; the teacher's copy with keys lives in the
+#                 private workspace (teacher-only/practice-bank-keys/)
+#   created_by -> "mastery_agent" (Salty expects agent items to be reviewed)
+#   reviewed   -> false until Seno checks the item; not a Salty column yet
+#
+# Every item is meant for Monday Fundamentals: quick recall or one-step application,
+# under 2 minutes, AI off, calculator allowed, matching exam conditions.
+# Use g = 9.8 m/s^2. Ignore air resistance unless told. Situations are fictional.
+
+# --- AP1-01 Describe motion in one dimension with graphs and equations ---
+
+[[item]]
+objective = "AP1-01"
+prompt = "A cart starts from rest and speeds up at 2.0 m/s^2 for 5.0 s. Find its final speed and its displacement."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-01"
+prompt = "A velocity-time graph is a straight line from 8 m/s at t = 0 down to 2 m/s at t = 3 s. Find the acceleration and the displacement."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-01"
+prompt = "A ball is thrown straight up at 14.7 m/s. How long until it reaches the top? At the top, what are its velocity and acceleration?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-02 Analyze projectile motion ---
+
+[[item]]
+objective = "AP1-02"
+prompt = "A ball rolls off a table 1.225 m high at 2.0 m/s horizontally. How long until it hits the floor, and how far from the table edge does it land?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-02"
+prompt = "A ball is launched at an angle above level ground. At the top of its path, what are its velocity and its acceleration?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-02"
+prompt = "On level ground with no air resistance, a launch at 30° lands a distance R away. Without calculating: which other launch angle at the same speed lands at the same distance? Which angle goes farthest?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-03 Draw free-body diagrams ---
+
+[[item]]
+objective = "AP1-03"
+prompt = "A block slides down a rough incline. List every force on the block, its direction, and what object exerts it."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-03"
+prompt = "You stand on a scale in an elevator that is moving up and speeding up. Is the scale's normal force on you greater than, less than or equal to your weight? Justify with Newton's second law."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-03"
+prompt = "A 2.0 kg sign hangs at rest from two strings, each pulling at 30° above the horizontal, symmetric. Write the vertical Newton's second law equation and find the tension in each string."
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-04 Solve problems with Newton's laws, including systems ---
+
+[[item]]
+objective = "AP1-04"
+prompt = "On a frictionless table, a 3 kg block and a 1 kg block are tied together by a string. An 8 N force pulls the 3 kg block, which pulls the 1 kg block behind it. Find the acceleration and the string tension."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-04"
+prompt = "A 3.0 kg mass and a 2.0 kg mass hang on either side of a light, frictionless pulley. Find the acceleration and the string tension."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-04"
+prompt = "A 5.0 kg box is pushed across a level floor with a 30 N horizontal force. The coefficient of kinetic friction is 0.40. Find the acceleration."
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-05 Explain circular motion and gravitation ---
+
+[[item]]
+objective = "AP1-05"
+prompt = "A car turns on a flat road, and a satellite circles Earth. For each, which real force provides the centripetal (center-directed) force?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-05"
+prompt = "A 1000 kg car goes around a flat curve of radius 50 m at 10 m/s. How much net force toward the center does it need?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-05"
+prompt = "Show in one line why the speed of a satellite in a circular orbit does not depend on the satellite's mass."
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-06 Use energy bar charts and conservation of energy ---
+
+[[item]]
+objective = "AP1-06"
+prompt = "A spring with k = 200 N/m is compressed 0.10 m and launches a 0.50 kg block across a frictionless level floor. Find the block's speed."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-06"
+prompt = "That same 0.50 kg block, with 1.0 J of kinetic energy, slides up a frictionless ramp. How high does it rise?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-06"
+prompt = "A block slides from rest down a rough ramp. Choose the system block + Earth + ramp. Which energy bars are nonzero at the top and at the bottom? Does the system's total energy change?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-07 Calculate work and power ---
+
+[[item]]
+objective = "AP1-07"
+prompt = "A rope pulls a crate 5.0 m across a floor with a 40 N force at 60° above the horizontal. How much work does the rope do?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-07"
+prompt = "During that 5.0 m pull (rope work 100 J), friction on the crate is 15 N. Find the work done by friction, by the normal force, and the crate's change in kinetic energy."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-07"
+prompt = "A 60 kg student climbs stairs that rise 4.0 m in 8.0 s. Estimate the student's power output."
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-08 Use impulse and conservation of momentum ---
+
+[[item]]
+objective = "AP1-08"
+prompt = "A force-time graph for a bat hitting a 0.15 kg ball is a triangle with a peak of 300 N lasting 0.020 s in total. Find the impulse and the ball's change in velocity."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-08"
+prompt = "A 2 kg cart at 3 m/s hits a 1 kg cart at rest. Afterward the 2 kg cart moves at 1 m/s in the same direction. Find the 1 kg cart's velocity. Was the collision elastic?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-08"
+prompt = "When is the total momentum of a system conserved? Why do air bags reduce injury, in terms of impulse?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-09 Use torque and rotational dynamics ---
+
+[[item]]
+objective = "AP1-09"
+prompt = "A light meter stick balances on a pivot at the 50 cm mark. A 0.20 kg mass hangs at the 20 cm mark. Where must a 0.30 kg mass hang to balance it?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-09"
+prompt = "You push with 20 N on the end of a 0.40 m wrench. Find the torque when you push perpendicular to the wrench, and when you push at 30° to the wrench."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-09"
+prompt = "Two rods have the same mass. One has its mass near the axis; the other has the same mass near its ends. Which is harder to spin up with the same torque? Why?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-10 Use rotational energy and angular momentum ---
+
+[[item]]
+objective = "AP1-10"
+prompt = "A solid ball and a hoop with the same mass and radius roll without slipping from rest down the same ramp. Which reaches the bottom first? Give an energy reason."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-10"
+prompt = "A student spins on a stool with arms out, then pulls them in. What is conserved? What happens to the angular speed and to the rotational kinetic energy?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-10"
+prompt = "A 2.0 kg solid cylinder (I = 1/2 MR^2) rolls without slipping at 3.0 m/s. Find its total kinetic energy."
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-11 Analyze springs and pendulums ---
+
+[[item]]
+objective = "AP1-11"
+prompt = "A mass on a spring has a period T. If the mass is made 4 times larger, what is the new period? What if instead the amplitude is doubled?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-11"
+prompt = "You measure period T for several masses m on one spring. What should you graph to get a straight line? If the slope is 0.20 s^2/kg, what is k?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-11"
+prompt = "A mass oscillates on a horizontal spring. Where in the cycle is its speed greatest? Where is its kinetic energy zero? Where is the spring's potential energy greatest?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-12 Use pressure, buoyancy and fluid flow ---
+
+[[item]]
+objective = "AP1-12"
+prompt = "A block of density 600 kg/m^3 is placed in water (1000 kg/m^3). Does it float? What fraction of it is under water?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-12"
+prompt = "What is the gauge pressure 5.0 m below the surface of a pool? About what is the absolute pressure there?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-12"
+prompt = "Water flows at 2.0 m/s in a pipe of cross-section 4.0 cm^2, then through a section of 1.0 cm^2. How fast does it flow in the narrow part? Is the pressure there higher or lower?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-13 Build and test a mathematical model from data ---
+
+[[item]]
+objective = "AP1-13"
+prompt = "For a ball dropped from rest, you graph distance fallen against time squared and get a straight line with slope 4.85 m/s^2. What does the slope mean? What value of g does it give?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-13"
+prompt = "You measure a pendulum's period T for several lengths L. What should you graph to get a straight line through the origin, and what does the slope equal?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-13"
+prompt = "Theory says your linearized graph should pass through the origin, but your best-fit line has a clear nonzero intercept. Give two possible reasons."
+created_by = "mastery_agent"
+reviewed = false
+
+# --- AP1-14 Write a clear physics argument ---
+
+[[item]]
+objective = "AP1-14"
+prompt = "A student writes: 'The heavier ball hits the ground first because it is heavier.' Both balls are dropped from the same height with no air resistance. Write a corrected claim and a two-sentence argument."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-14"
+prompt = "Two identical blocks slide from rest down two frictionless ramps of the same height, one steep and one shallow. Which has the greater speed at the bottom? Justify in two sentences using a named principle."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "AP1-14"
+prompt = "Name the parts of a strong short physics argument, in order."
+created_by = "mastery_agent"
+reviewed = false

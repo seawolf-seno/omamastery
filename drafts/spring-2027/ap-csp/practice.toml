@@ -1,0 +1,357 @@
+# DRAFT for Seno's review. Spring 2027. Not live. No student data. Not reviewed.
+# AP Computer Science Principles: retrieval-practice bank (14 objectives x 3 items = 42 items).
+#
+# Written by the night shift on 2026-12-18 for plan.toml in this folder.
+# Original items only: no College Board questions, stems or answer text copied or
+# paraphrased. Pseudocode uses the exam reference sheet's notation (<- shown as ←,
+# DISPLAY, REPEAT n TIMES, REPEAT UNTIL, FOR EACH, APPEND, LENGTH, RANDOM, lists
+# start at index 1). Check against the current Course and Exam Description first.
+#
+# Each [[item]] maps to Salty's practice_item table (salty/v0.2-draft.sql):
+#   objective  -> the objective's code (look up objective_id by course + code)
+#   prompt     -> shown to the student
+#   answer_key -> kept out of this public repo; the teacher's copy with keys lives in the
+#                 private workspace (teacher-only/practice-bank-keys/)
+#   created_by -> "mastery_agent" (Salty expects agent items to be reviewed)
+#   reviewed   -> false until Seno checks the item; not a Salty column yet
+#
+# Every item is meant for Monday Fundamentals: quick recall or one-step application,
+# under 2 minutes, AI off, matching exam conditions. Data is fictional. No real names.
+
+# --- CSP-01 Build a program in steps with a partner ---
+
+[[item]]
+objective = "CSP-01"
+prompt = "Name, in order, the steps of building a program in cycles (iteratively). What happens after testing?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-01"
+prompt = "What is the difference between a program's purpose and its function? Give both for a fictional app that reminds students to return library books."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-01"
+prompt = "Your partner wants to name a variable x. You suggest mealsServed. You also used a sound effect made by someone else. Why does the name matter, and what must you do about the sound?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-02 Find and fix errors with test cases ---
+
+[[item]]
+objective = "CSP-02"
+prompt = "Name the kind of error in each: (a) a missing closing parenthesis stops the program from running at all; (b) the program crashes while running when it divides by a count of zero; (c) the program runs but reports the average as too high because it divides by the wrong number."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-02"
+prompt = "A procedure should return the largest number in a list. It starts with max ← 0 and replaces max whenever it finds a bigger number. Give one test list that exposes the bug, and what it wrongly returns."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-02"
+prompt = "A program accepts ages 13 to 18 for a fictional summer camp. Give one normal test input, one edge (boundary) input and one unexpected input."
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-03 Represent numbers and text in binary ---
+
+[[item]]
+objective = "CSP-03"
+prompt = "Convert binary 10110110 to decimal. Then convert decimal 45 to 8-bit binary."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-03"
+prompt = "How many different values can 6 bits represent? What is the largest whole number they can hold (no negatives)? What happens if a 6-bit counter at that number adds 1?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-03"
+prompt = "A program adds 0.1 and 0.2 and shows 0.30000000000000004. Why?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-04 Explain how compression works and when to use which kind ---
+
+[[item]]
+objective = "CSP-04"
+prompt = "Use run-length encoding to compress AAAABBBCCD. How many characters before, and after?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-04"
+prompt = "Lossless or lossy, and why: (a) sending your program's source code to a partner; (b) a live video call on a slow connection?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-04"
+prompt = "Why can't you get the original file back after lossy compression?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-05 Find meaning in data and see its limits ---
+
+[[item]]
+objective = "CSP-05"
+prompt = "A fictional sign-up sheet's grade column has: 10, tenth, 10th, Grade 10, and two blank cells. What would you do to clean it before counting sophomores?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-05"
+prompt = "A survey about lunch options is collected only through an online form during lunch period. Name one group the data might leave out, and how that could mislead."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-05"
+prompt = "Fictional data: on days when more students wear jackets, more students visit the library. Does wearing jackets cause library visits? Explain."
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-06 Use variables and lists ---
+
+[[item]]
+objective = "CSP-06"
+prompt = '''
+What is displayed?
+
+a ← 3
+b ← a + 2
+a ← b * 2
+DISPLAY(a)
+DISPLAY(b)
+'''
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-06"
+prompt = '''
+What is displayed?
+
+list ← [4, 7, 1]
+APPEND(list, 9)
+list[2] ← list[1] + list[4]
+DISPLAY(list)
+'''
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-06"
+prompt = '''
+What is displayed? What would happen with nums[0]?
+
+nums ← [2, 4, 6, 8]
+DISPLAY(nums[LENGTH(nums)])
+'''
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-07 Use decisions and loops ---
+
+[[item]]
+objective = "CSP-07"
+prompt = '''
+What is displayed?
+
+n ← 7
+IF (n MOD 2 = 0)
+{
+  DISPLAY("even")
+}
+ELSE
+{
+  IF (n > 5)
+  {
+    DISPLAY("big odd")
+  }
+  ELSE
+  {
+    DISPLAY("small odd")
+  }
+}
+'''
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-07"
+prompt = '''
+What is displayed?
+
+count ← 0
+total ← 0
+REPEAT UNTIL (total > 10)
+{
+  count ← count + 1
+  total ← total + count
+}
+DISPLAY(count)
+'''
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-07"
+prompt = "Write pseudocode that displays how many numbers in the list scores are greater than 50."
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-08 Write procedures and use abstraction ---
+
+[[item]]
+objective = "CSP-08"
+prompt = "Write a procedure area that takes w and h and returns the area of a rectangle. Then write the line that stores the area of a 3 by 4 rectangle in a."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-08"
+prompt = '''
+PROCEDURE double(x)
+{
+  RETURN(x * 2)
+}
+y ← double(6)
+
+Which is the parameter and which is the argument? What is y?
+'''
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-08"
+prompt = "In two sentences, in your own words: how does a procedure with parameters manage complexity in a program?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-09 Compare algorithms and their efficiency ---
+
+[[item]]
+objective = "CSP-09"
+prompt = "A sorted list has 1,000 items. In the worst case, about how many items does linear search check? About how many does binary search check?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-09"
+prompt = "When can binary search NOT be used? What would you have to do first?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-09"
+prompt = "For n = 100 items, one algorithm takes about n^2 steps and another takes about 2^n steps. Which runs in a reasonable time? Why?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-10 Use randomness and simulation ---
+
+[[item]]
+objective = "CSP-10"
+prompt = "What values can RANDOM(1, 6) return? Are some more likely than others?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-10"
+prompt = "Write pseudocode that simulates 100 coin flips and displays how many came up heads."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-10"
+prompt = "A simulation of the lunch line assumes every student takes exactly 30 seconds to be served. Name one way this simplifies real life and how it could make the answer wrong."
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-11 Explain how the Internet moves information ---
+
+[[item]]
+objective = "CSP-11"
+prompt = "You type a website's name into a browser. What does DNS do in that moment?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-11"
+prompt = "A file is split into packets. Can the packets take different routes and arrive out of order? How does your computer end up with the right file?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-11"
+prompt = "One cable between two routers is cut. Why does traffic usually still get through? What does that protection cost?"
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-12 Compare sequential, parallel and distributed computing ---
+
+[[item]]
+objective = "CSP-12"
+prompt = "Four independent tasks take 40, 30, 20 and 10 seconds. Find the sequential time, the best time on two processors, and the speedup."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-12"
+prompt = "Four independent tasks take 60, 10, 10 and 10 seconds. What is the best time on two processors, and the speedup? Why doesn't it reach 2?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-12"
+prompt = "What is distributed computing? Give one reason to use it."
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-13 Weigh the good and harm of a computing innovation ---
+
+[[item]]
+objective = "CSP-13"
+prompt = "What is the digital divide? Give one example of it that a high school could see."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-13"
+prompt = "A face-recognition system makes more mistakes for some groups of people than others. Where does that bias usually come from?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-13"
+prompt = "Name one real group a turn-by-turn map app helps and one group it could harm. Be specific about who and how."
+created_by = "mastery_agent"
+reviewed = false
+
+# --- CSP-14 Keep data safe and use others' work rightly ---
+
+[[item]]
+objective = "CSP-14"
+prompt = "In public-key encryption, which key does a sender use to lock (encrypt) a message to you, and which key unlocks it? Who may know each?"
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-14"
+prompt = "You post a photo taken at home. Name two ways it could reveal personal information you didn't mean to share."
+created_by = "mastery_agent"
+reviewed = false
+
+[[item]]
+objective = "CSP-14"
+prompt = "You find an image online with a Creative Commons Attribution (CC BY) license. May you use it in your project? What must you do?"
+created_by = "mastery_agent"
+reviewed = false
