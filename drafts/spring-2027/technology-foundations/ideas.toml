@@ -1,0 +1,55 @@
+# DRAFT for Seno's review. Spring 2027. Not live.
+# Core ideas of the course, from "One Body, Many Members", each with the
+# shared joint it connects to across subjects.
+#
+# One idea per spring group in plan.toml. Descriptions are written fresh.
+#
+# Every joint below is a DRAFT suggestion. Where possible they reuse the joints
+# other subjects already use (Systems & Models, Pattern & Structure, Evidence &
+# Argument, Measurement & Uncertainty, Draft, Test, Revise).
+# Objectives point here with idea = "<name>".
+
+[[idea]]
+name = "Command line"
+description = "A computer does exactly what precise words tell it; knowing where you are and what each command does keeps work safe."
+joint = "Pattern & Structure" # DRAFT
+
+[[idea]]
+name = "Files and permissions"
+description = "Every file has an owner and rules about who may read, change or run it; those rules protect people."
+joint = "Trust & Responsibility" # DRAFT
+
+[[idea]]
+name = "Git"
+description = "Saving work in small, explained steps lets us go back, try ideas safely and work together."
+joint = "Draft, Test, Revise" # DRAFT
+
+[[idea]]
+name = "Python"
+description = "A program stores values, makes decisions, repeats steps and breaks big jobs into small named parts."
+joint = "Pattern & Structure" # DRAFT
+
+[[idea]]
+name = "Data literacy"
+description = "Numbers summarize real people and events; honest summaries and charts tell the truth, and careless ones mislead."
+joint = "Evidence & Argument" # DRAFT
+
+[[idea]]
+name = "Security and privacy"
+description = "Protecting accounts and personal information is a way of caring for ourselves and the people around us."
+joint = "Trust & Responsibility" # DRAFT
+
+[[idea]]
+name = "How AI works"
+description = "A language model predicts text from patterns in its training data, so it can sound right and still be wrong."
+joint = "Evidence & Argument" # DRAFT
+
+[[idea]]
+name = "AI context"
+description = "Giving AI good context is clear thinking: the goal, who it serves, the limits and an example."
+joint = "Clear Communication" # DRAFT
+
+[[idea]]
+name = "History of technology"
+description = "Each turning point in technology served some people and left others out; its story helps us use today's tools well."
+joint = "Story & Change" # DRAFT

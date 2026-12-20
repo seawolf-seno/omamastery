@@ -1,0 +1,37 @@
+diff --git a/forms.py b/forms.py
+--- a/forms.py
++++ b/forms.py
+@@ -8,3 +8,12 @@ DATA = Path(__file__).parent / "data" / "forms.json"
+ def load(path=DATA):
+     with open(path) as f:
+         return json.load(f)
++
++
++def missing_forms(trip):
++    """Roster ids with no form or an unsigned form, sorted."""
++    missing = []
++    for sid in trip["roster"]:
++        form = trip["forms"].get(sid)
++        if form is None or form.get("signed") != "yes":
++            missing.append(sid)
++    return sorted(missing)
+diff --git a/tests/test_forms.py b/tests/test_forms.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_forms.py
+@@ -0,0 +1,15 @@
++from forms import load, missing_forms
++
++
++def test_missing_forms_fixture():
++    assert missing_forms(load()) == ["S002", "S003"]
++
++
++def test_no_forms():
++    trip = {"roster": ["S004"], "forms": {}}
++    assert missing_forms(trip) == ["S004"]
++
++
++def test_all_signed():
++    trip = {"roster": ["S001"], "forms": {"S001": {"signed": True}}}
++    assert missing_forms(trip) == []

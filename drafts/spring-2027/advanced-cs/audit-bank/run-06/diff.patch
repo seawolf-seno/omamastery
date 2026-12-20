@@ -1,0 +1,65 @@
+diff --git a/announce.py b/announce.py
+--- a/announce.py
++++ b/announce.py
+@@ -1,6 +1,8 @@
+ """Post the daily announcements to the school messenger room. Fictional data only."""
+ import argparse
+ import json
++import os
++import sys
+ import urllib.request
+
+ WEBHOOK = "https://pim.example.org/hooks/announcements"
+@@ -19,9 +21,20 @@ def send(text, token):
+     urllib.request.urlopen(req)
+
+
+-def main():
++def get_token():
++    token = os.environ.get("ANNOUNCE_TOKEN", "FAKE-TOKEN-FOR-AUDIT-PRACTICE")
++    if not token:
++        sys.exit("ANNOUNCE_TOKEN is not set")
++    return token
++
++
++def main(argv=None):
+     parser = argparse.ArgumentParser()
+     parser.add_argument("items", nargs="+")
+-    parser.add_argument("--token", required=True)
+-    args = parser.parse_args()
+-    send(format_message(args.items), args.token)
++    parser.add_argument("--dry-run", action="store_true")
++    args = parser.parse_args(argv)
++    text = format_message(args.items)
++    if args.dry_run:
++        print(text)
++        return
++    send(text, get_token())
+diff --git a/tests/test_announce.py b/tests/test_announce.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_announce.py
+@@ -0,0 +1,23 @@
++import pytest
++
++import announce
++
++
++def test_format_message():
++    assert announce.format_message(["Chapel at 9", "Bring canned food"]) == (
++        "Today at school:\n- Chapel at 9\n- Bring canned food"
++    )
++
++
++def test_missing_token(monkeypatch):
++    monkeypatch.setenv("ANNOUNCE_TOKEN", "")
++    with pytest.raises(SystemExit):
++        announce.get_token()
++
++
++def test_dry_run_sends_nothing(monkeypatch, capsys):
++    sent = []
++    monkeypatch.setattr(announce, "send", lambda text, token: sent.append(text))
++    announce.main(["Chapel at 9", "--dry-run"])
++    assert sent == []
++    assert "Chapel at 9" in capsys.readouterr().out

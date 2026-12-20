@@ -1,0 +1,468 @@
+# DRAFT for Seno's review. Spring 2027. Not live. No student data.
+# AP Physics 1: fundamentals map (14 spring objectives, then 18 fall 2026
+# objectives kept for short review assessments).
+# Essential question: How do energy calculations help us better understand God's universe?
+#
+# Groups are the eight unit titles of College Board's AP Physics 1 Course and Exam
+# Description (2024 revision), by name only. Objectives and checks are written
+# fresh for Pacifica; no College Board course text is copied. The two modeling and
+# argument objectives sit in a unit and carry also = ["Modeling and argument"].
+#
+# Order in this file is the teaching order; `sort` follows it. `week` is the
+# Monday the objective is taught. Spring starts Monday 2027-01-04; new objectives
+# end the week of 2027-04-05 so the weeks before the exam (Wed 2027-05-05) are
+# review. No breaks are assumed yet; see ../NOTES.md.
+#
+# OmaMastery reads id, title, idea, week and group. `idea` is the name of a core
+# idea in ideas.toml. The other keys are ignored by the app today and map to
+# Salty's objective table. lab_practical = true marks checks with real equipment.
+#
+# Every check below is in person and AI-off: whiteboard solutions, AP-style free
+# response under exam conditions, or a lab practical. Tutoring may explain and
+# question but never solves a graded problem. Every Frontier computational model is
+# checked against a real measurement and a hand calculation (AP1-13).
+
+[[objective]]
+id = "ap1-01"
+code = "AP1-01"
+sort = 1
+group = "Kinematics"
+idea = "Kinematics"
+week = "2027-01-04"
+title = "Describe motion in one dimension with graphs and equations"
+i_can = "I can describe straight-line motion with graphs and equations and move between them."
+in_person_check = """Whiteboard at the desk, AI off: from a velocity-time graph the student finds \
+displacement and acceleration, sketches the matching position-time graph, then solves a \
+constant-acceleration problem with the right equation and checks units."""
+
+[objective.levels]
+not_yet = "I don't know yet which graph or equation to start with."
+beginning = "With help, I can list the known values in a problem, but I'm not sure which equation fits."
+developing = "I use the equations, but can't move between graphs and equations."
+proficient = "I move between graphs and equations and solve 1D problems correctly with units."
+extending = "I explain a result in words and check it with a second method (graph area vs equation)."
+
+[[objective]]
+id = "ap1-02"
+code = "AP1-02"
+sort = 2
+group = "Kinematics"
+idea = "Kinematics"
+week = "2027-01-11"
+title = "Analyze projectile motion"
+i_can = "I can split a projectile's motion into horizontal and vertical parts and solve for range, height or time."
+in_person_check = """Whiteboard at the desk, AI off: the student solves a launched-at-an-angle problem, \
+explains why horizontal velocity stays constant, and predicts how range changes if the launch \
+angle changes, without calculating first."""
+
+[objective.levels]
+not_yet = "I treat a projectile as one motion."
+beginning = "I know a projectile has a sideways part and an up-and-down part, but I need help to set them up."
+developing = "I split the motion, but mix up which values belong to which direction."
+proficient = "I solve for range, height or time correctly and explain the independence of directions."
+extending = "I predict and then confirm a result with video analysis of a real launch."
+
+[[objective]]
+id = "ap1-13"
+code = "AP1-13"
+sort = 3
+group = "Kinematics"
+also = ["Modeling and argument"]
+idea = "Kinematics"
+week = "2027-01-18"
+lab_practical = true
+title = "Build and test a mathematical model from data"
+i_can = "I can turn data into a mathematical model, explain what its slope and intercept mean, and check any model against a measurement and a hand calculation."
+in_person_check = """Lab practical plus whiteboard, AI off: the student linearizes a data set, finds \
+the slope with uncertainty, explains its physical meaning, then checks one case of their Frontier \
+computational model (which may be AI-written) against their own measurement and a hand calculation \
+and says whether to trust it."""
+
+[objective.levels]
+not_yet = "I connect dots on a graph."
+beginning = "I plot my data correctly, but I need help to choose a line or a fit."
+developing = "I draw a best-fit line, but can't say what the slope means or check a model."
+proficient = "I linearize, find and explain the slope, and check a model against measurement and hand calculation."
+extending = "I find where a model breaks down and explain which assumption causes it."
+
+[[objective]]
+id = "ap1-03"
+code = "AP1-03"
+sort = 4
+group = "Force and Translational Dynamics"
+idea = "Force and Translational Dynamics"
+week = "2027-01-25"
+title = "Draw free-body diagrams"
+i_can = "I can draw a correct free-body diagram for any object and use it to write Newton's second law."
+in_person_check = """Whiteboard at the desk, AI off: the student draws free-body diagrams for three \
+situations (a block on an incline with friction, an elevator speeding up, a hanging mass on two \
+strings), names the object exerting each force, and writes the second-law equation along each axis."""
+
+[objective.levels]
+not_yet = "I draw arrows, but am not sure what forces are really there."
+beginning = "I draw the weight and one other force, but I need help to find the rest."
+developing = "My diagrams have an extra or missing force, or the axes are awkward."
+proficient = "My diagrams are correct, each force has a source, and my equations follow from them."
+extending = "I choose axes that make the math simplest and explain why."
+
+[[objective]]
+id = "ap1-04"
+code = "AP1-04"
+sort = 5
+group = "Force and Translational Dynamics"
+idea = "Force and Translational Dynamics"
+week = "2027-02-01"
+title = "Solve problems with Newton's laws, including systems"
+i_can = "I can use Newton's laws to solve for acceleration and forces, including connected objects and friction."
+in_person_check = """Whiteboard at the desk, AI off: the student solves an Atwood machine or two \
+connected blocks with friction, first treating the whole system and then one object, and shows \
+both give the same acceleration."""
+
+[objective.levels]
+not_yet = "I can't yet set up a Newton's law problem."
+beginning = "With help, I can write Newton's second law for one object."
+developing = "I solve single objects, but connected systems confuse me."
+proficient = "I solve system problems both ways and get matching answers."
+extending = "I check my answer with limiting cases (equal masses, no friction) and explain what they show."
+
+[[objective]]
+id = "ap1-05"
+code = "AP1-05"
+sort = 6
+group = "Force and Translational Dynamics"
+idea = "Force and Translational Dynamics"
+week = "2027-02-08"
+title = "Explain circular motion and gravitation"
+i_can = "I can identify the force that keeps an object moving in a circle and use gravitation to analyze orbits."
+in_person_check = """Whiteboard at the desk, AI off: the student explains, with a free-body diagram, \
+which real force provides the centripetal force for a car on a curve and for a satellite, then \
+solves for an orbital speed and explains why it doesn't depend on the satellite's mass."""
+
+[objective.levels]
+not_yet = "I think there's a separate outward force in circles."
+beginning = "I know something must pull toward the center, but I'm not sure what it is in each case."
+developing = "I use the formula, but can't name the real force that causes the circular motion."
+proficient = "I name the real force, solve circular and orbital problems, and explain mass independence."
+extending = "I explain apparent weightlessness in orbit with a clear diagram."
+
+[[objective]]
+id = "ap1-07"
+code = "AP1-07"
+sort = 7
+group = "Work, Energy, and Power"
+idea = "Work, Energy, and Power"
+week = "2027-02-15"
+title = "Calculate work and power"
+i_can = "I can calculate work done by forces, use the work-energy relationship, and find power."
+in_person_check = """Whiteboard at the desk, AI off: the student finds the work done by each force on \
+a dragged crate (including a force at an angle and friction), uses the net work to find the change \
+in kinetic energy, and calculates the power for a real task like climbing the school stairs."""
+
+[objective.levels]
+not_yet = "Work and power are everyday words to me, not physics."
+beginning = "With help, I can calculate work for a force that points along the motion."
+developing = "I calculate work for simple forces, but miss angles or negative work."
+proficient = "I calculate work for each force, use the work-energy relationship, and find power."
+extending = "I measure my own power climbing stairs and compare it to a hand estimate."
+
+[[objective]]
+id = "ap1-06"
+code = "AP1-06"
+sort = 8
+group = "Work, Energy, and Power"
+idea = "Work, Energy, and Power"
+week = "2027-02-22"
+title = "Use energy bar charts and conservation of energy"
+i_can = "I can choose a system, draw energy bar charts, and use conservation of energy to solve problems."
+in_person_check = """Whiteboard at the desk, AI off: for a block released on a spring and sliding up a \
+rough ramp, the student names the system, draws bar charts for two moments, writes the energy \
+equation from the charts, and solves for the height reached."""
+
+[objective.levels]
+not_yet = "I'm not sure what energy a system has or where it goes."
+beginning = "I can name the kinds of energy at the start and the end, but I need help to draw the bar charts."
+developing = "My bar charts are close, but the system choice or work done by friction is wrong."
+proficient = "I choose a system, draw correct bar charts, and solve from them."
+extending = "I solve the same problem with two different system choices and show they agree."
+
+[[objective]]
+id = "ap1-14"
+code = "AP1-14"
+sort = 9
+group = "Work, Energy, and Power"
+also = ["Modeling and argument"]
+idea = "Work, Energy, and Power"
+week = "2027-03-01"
+title = "Write a clear physics argument"
+i_can = "I can write a short, connected explanation that uses physics principles to justify a claim."
+in_person_check = """AP-style free response under exam conditions, AI off: the student writes a \
+paragraph-length argument answering a qualitative question (for example, which of two blocks \
+reaches the bottom first and why). Then they read it aloud and answer one follow-up question at the desk."""
+
+[objective.levels]
+not_yet = "I give an answer without reasons."
+beginning = "I give a reason, but it's a hunch or a rule of thumb, not a physics principle."
+developing = "I name a principle, but my reasoning skips steps or doesn't connect to the claim."
+proficient = "My argument states the claim, uses the right principle, and connects each step."
+extending = "My argument also explains why the tempting wrong answer is wrong."
+
+[[objective]]
+id = "ap1-08"
+code = "AP1-08"
+sort = 10
+group = "Linear Momentum"
+idea = "Linear Momentum"
+week = "2027-03-08"
+lab_practical = true
+title = "Use impulse and conservation of momentum"
+i_can = "I can use impulse and conservation of momentum to analyze collisions and explosions."
+in_person_check = """Lab practical plus whiteboard, AI off: the student predicts the outcome of a cart \
+collision, measures it with sensors or video, compares within uncertainty, then reads impulse from \
+a force-time graph and explains whether the collision was elastic."""
+
+[objective.levels]
+not_yet = "I'm not sure when momentum is conserved."
+beginning = "I can calculate the momentum of one object, but I need help to set up a collision."
+developing = "I solve simple collisions, but can't use force-time graphs or test with data."
+proficient = "I predict, measure and compare collisions, read impulse from a graph, and classify the collision."
+extending = "I analyze a real safety problem (a playground surface, a ramp) with impulse for a real user."
+
+[[objective]]
+id = "ap1-09"
+code = "AP1-09"
+sort = 11
+group = "Torque and Rotational Dynamics"
+idea = "Torque and Rotational Dynamics"
+week = "2027-03-15"
+title = "Use torque and rotational dynamics"
+i_can = "I can calculate torque, use rotational inertia, and solve for rotational motion and balance."
+in_person_check = """Whiteboard at the desk, AI off: the student solves a balanced meter stick with \
+masses at different points, then a pulley with rotational inertia lifting a mass, and explains why \
+the same mass farther out is harder to spin."""
+
+[objective.levels]
+not_yet = "Torque and rotational inertia are new to me."
+beginning = "With help, I can calculate a torque from a force and a distance."
+developing = "I solve balance problems, but not rotation with acceleration."
+proficient = "I solve balance and rotational acceleration problems and explain rotational inertia."
+extending = "I connect a linear and a rotational problem in one system and keep both consistent."
+
+[[objective]]
+id = "ap1-10"
+code = "AP1-10"
+sort = 12
+group = "Energy and Momentum of Rotating Systems"
+idea = "Energy and Momentum of Rotating Systems"
+week = "2027-03-22"
+title = "Use rotational energy and angular momentum"
+i_can = "I can include rotational kinetic energy in energy problems and use conservation of angular momentum."
+in_person_check = """Whiteboard at the desk, AI off: the student predicts which wins a race down a \
+ramp, a solid ball or a hoop, with an energy argument, then explains with angular momentum why a \
+spinning student on a chair speeds up when pulling in their arms."""
+
+[objective.levels]
+not_yet = "I leave out rotation when I use energy."
+beginning = "I know rolling things also spin, but I need help to add that to an energy problem."
+developing = "I include rotation sometimes, but can't explain angular momentum conservation."
+proficient = "I solve rolling problems with energy and explain angular momentum conservation."
+extending = "I test the ramp race with video and compare it to my prediction."
+
+[[objective]]
+id = "ap1-11"
+code = "AP1-11"
+sort = 13
+group = "Oscillations"
+idea = "Oscillations"
+week = "2027-03-29"
+lab_practical = true
+title = "Analyze springs and pendulums"
+i_can = "I can describe simple harmonic motion, find what sets the period of a spring or pendulum, and track its energy."
+in_person_check = """Lab practical, AI off: the student measures how the period of a mass on a spring \
+changes with mass, graphs it in a way that makes a straight line, finds the spring constant from \
+the slope, and explains where the energy is at three points in one cycle."""
+
+[objective.levels]
+not_yet = "I'm not sure what sets how fast something swings."
+beginning = "With help, I can time several swings and find one period."
+developing = "I measure the period, but can't linearize the data or explain the energy."
+proficient = "I linearize the data, find the spring constant, and track the energy through a cycle."
+extending = "I explain why amplitude doesn't change the period, and when that stops being true."
+
+[[objective]]
+id = "ap1-12"
+code = "AP1-12"
+sort = 14
+group = "Fluids"
+idea = "Fluids"
+week = "2027-04-05"
+title = "Use pressure, buoyancy and fluid flow"
+i_can = "I can use density, pressure, buoyancy and fluid flow to explain and predict what fluids do."
+in_person_check = """Whiteboard at the desk, AI off: the student predicts whether an object floats and \
+how much is submerged, solves a pressure-with-depth problem, and explains with continuity and \
+energy why water speeds up through a narrow pipe."""
+
+[objective.levels]
+not_yet = "I'm not sure why things float or sink."
+beginning = "I know density has to do with floating, but I need help to set up a buoyancy problem."
+developing = "I solve buoyancy, but not pressure or flow problems."
+proficient = "I solve buoyancy, pressure and flow problems and explain each with a principle."
+extending = "I apply fluids to a real campus system (a drain, a sprinkler line) and estimate it by hand."
+
+# ---------------------------------------------------------------------------
+# Fall 2026 objectives, kept for short review assessments (spaced retrieval,
+# and the April review weeks before the exam). Ids are the fall ids exactly, so
+# fall mastery records carry over. Groups are moved to the CED unit. No week:
+# OmaMastery lists undated objectives after the dated ones. same_as names a
+# spring objective that certifies the same skill (Seno to confirm each).
+# ---------------------------------------------------------------------------
+
+[[objective]]
+id = "algebra-and-trig-review"
+title = "Algebra and Trig Review"
+group = "Kinematics"
+idea = "Kinematics"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "displacement-velocity-acceleration"
+title = "Displacement, Velocity, Acceleration"
+group = "Kinematics"
+idea = "Kinematics"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "1d-motion-calculations"
+title = "1D Motion Calculations"
+group = "Kinematics"
+idea = "Kinematics"
+review = true
+from = "fall-2026"
+same_as = "ap1-01"
+
+[[objective]]
+id = "vectors-and-2d-motion"
+title = "Vectors and 2D Motion"
+group = "Kinematics"
+idea = "Kinematics"
+review = true
+from = "fall-2026"
+same_as = "ap1-02"
+
+[[objective]]
+id = "free-body-diagrams"
+title = "Free Body Diagrams"
+group = "Force and Translational Dynamics"
+idea = "Force and Translational Dynamics"
+review = true
+from = "fall-2026"
+same_as = "ap1-03"
+
+[[objective]]
+id = "newton-s-2nd-law"
+title = "Newton's 2nd Law"
+group = "Force and Translational Dynamics"
+idea = "Force and Translational Dynamics"
+review = true
+from = "fall-2026"
+same_as = "ap1-04"
+
+[[objective]]
+id = "gravity-friction-and-spring-forces"
+title = "Gravity, Friction, and Spring Forces"
+group = "Force and Translational Dynamics"
+idea = "Force and Translational Dynamics"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "work-energy-theorem"
+title = "Work-Energy Theorem"
+group = "Work, Energy, and Power"
+idea = "Work, Energy, and Power"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "law-of-conservation-of-energy"
+title = "Law of Conservation of Energy"
+group = "Work, Energy, and Power"
+idea = "Work, Energy, and Power"
+review = true
+from = "fall-2026"
+same_as = "ap1-06"
+
+[[objective]]
+id = "power"
+title = "Power"
+group = "Work, Energy, and Power"
+idea = "Work, Energy, and Power"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "change-in-momentum-and-impulse"
+title = "Change in Momentum and Impulse"
+group = "Linear Momentum"
+idea = "Linear Momentum"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "law-of-conservation-of-momentum"
+title = "Law of Conservation of Momentum"
+group = "Linear Momentum"
+idea = "Linear Momentum"
+review = true
+from = "fall-2026"
+same_as = "ap1-08"
+
+[[objective]]
+id = "density-and-pressure"
+title = "Density and Pressure"
+group = "Fluids"
+idea = "Fluids"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "buoyant-force"
+title = "Buoyant Force"
+group = "Fluids"
+idea = "Fluids"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "fluid-flow"
+title = "Fluid Flow"
+group = "Fluids"
+idea = "Fluids"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "simple-harmonic-motion-shm-graphs"
+title = "Simple Harmonic Motion (SHM) Graphs"
+group = "Oscillations"
+idea = "Oscillations"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "period-of-simple-harmonic-oscillators"
+title = "Period of Simple Harmonic Oscillators"
+group = "Oscillations"
+idea = "Oscillations"
+review = true
+from = "fall-2026"
+same_as = "ap1-11"
+
+[[objective]]
+id = "energy-of-simple-harmonic-oscillators"
+title = "Energy of Simple Harmonic Oscillators"
+group = "Oscillations"
+idea = "Oscillations"
+review = true
+from = "fall-2026"

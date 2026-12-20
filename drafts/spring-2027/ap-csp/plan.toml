@@ -1,0 +1,419 @@
+# DRAFT for Seno's review. Spring 2027. Not live. No student data.
+# AP Computer Science Principles: fundamentals map (14 spring objectives, then 13
+# fall 2026 objectives kept for short review assessments).
+#
+# Groups are College Board's five Big Ideas, by name only. Objectives and checks are
+# written fresh for Pacifica; no College Board course text is copied. Check the
+# current Course and Exam Description and AI policy before this goes live (see
+# ../NOTES.md).
+#
+# Order in this file is the teaching order; `sort` follows it. `week` is the
+# Monday the objective is taught. Spring starts Monday 2027-01-04. The objectives
+# the Create task leans on (programming, CSP-01, CSP-02, CSP-08, and crediting
+# others' work and AI, CSP-14) come first, so the Create task can be built in
+# Frontier studio and submitted as final by Fri 2027-04-30. New objectives end the
+# week of 2027-04-05; the weeks before the exam (Fri 2027-05-14) are review. No
+# breaks are assumed yet; see ../NOTES.md.
+#
+# OmaMastery reads id, title, idea, week and group. `idea` is the name of a core
+# idea in ideas.toml. The other keys are ignored by the app today and map to
+# Salty's objective table.
+#
+# Every check below is in person and AI-off, matching exam conditions. Pseudocode
+# items use the exam reference sheet's notation.
+
+[[objective]]
+id = "csp-06"
+code = "CSP-06"
+sort = 1
+group = "Algorithms and Programming"
+idea = "Algorithms and Programming"
+week = "2027-01-04"
+title = "Use variables and lists"
+i_can = "I can store and update values in variables and lists, and trace how they change."
+in_person_check = """At the whiteboard, AI off: the student traces a short pseudocode program that \
+assigns, updates, appends to and indexes a list, writing each variable's value after every line, \
+and explains why exam-style list indexing starts at 1."""
+
+[objective.levels]
+not_yet = "I lose track of what a variable holds."
+beginning = "With help, I can say what a variable holds after one or two lines."
+developing = "I trace simple assignments, but list indexes and updates trip me up."
+proficient = "I trace variables and lists correctly line by line."
+extending = "I write my own trace problem that catches a common mistake and explain the mistake."
+
+[[objective]]
+id = "csp-07"
+code = "CSP-07"
+sort = 2
+group = "Algorithms and Programming"
+idea = "Algorithms and Programming"
+week = "2027-01-11"
+title = "Use decisions and loops"
+i_can = "I can write and trace code with conditions, nested decisions and loops."
+in_person_check = """At the whiteboard, AI off: the student predicts the output of two pseudocode \
+segments (one with nested IFs, one with a REPEAT UNTIL loop), then writes a short segment that \
+counts how many items in a list meet a condition."""
+
+[objective.levels]
+not_yet = "I can't yet predict what a loop or condition will do."
+beginning = "With help, I can predict a single IF, but loops still lose me."
+developing = "I trace simple cases, but nested conditions or loop endings confuse me."
+proficient = "I trace and write decisions and loops correctly, including when a loop stops."
+extending = "I simplify a messy set of conditions into a clearer one and prove they do the same thing."
+
+[[objective]]
+id = "csp-08"
+code = "CSP-08"
+sort = 3
+group = "Algorithms and Programming"
+idea = "Algorithms and Programming"
+week = "2027-01-18"
+title = "Write procedures and use abstraction"
+i_can = "I can write a procedure with parameters and a return value and explain how it hides detail and makes code reusable."
+in_person_check = """At the desk, AI off: the student writes a procedure from a spec, calls it with two \
+different arguments, and explains aloud how it manages complexity and how the program would change \
+without it. This mirrors the reasoning the Create written responses ask for, using their own words."""
+
+[objective.levels]
+not_yet = "I write everything as one long block of code."
+beginning = "With help, I can call a procedure someone else wrote, but I don't write my own yet."
+developing = "I can write a procedure, but can't explain what it hides or why it helps."
+proficient = "I write procedures with parameters and returns and explain how they manage complexity."
+extending = "I use a library procedure from its documentation alone and explain its inputs, outputs and limits."
+
+[[objective]]
+id = "csp-02"
+code = "CSP-02"
+sort = 4
+group = "Creative Development"
+idea = "Creative Development"
+week = "2027-01-25"
+title = "Find and fix errors with test cases"
+i_can = "I can tell syntax, runtime and logic errors apart and choose test cases that find them."
+in_person_check = """At the desk, AI off: the student gets four short buggy code samples (block or \
+pseudocode), names the kind of error in each, fixes one, and writes three test inputs (normal, \
+edge, unexpected) that would have caught the logic error."""
+
+[objective.levels]
+not_yet = "When code breaks I'm not sure what kind of problem it is."
+beginning = "I can tell that code is broken, but I need help to say what kind of error it is."
+developing = "I can name the error types but don't yet pick test cases on purpose."
+proficient = "I name each error type, fix one, and choose test cases that would find it."
+extending = "I explain why a program can pass many tests and still be wrong."
+
+[[objective]]
+id = "csp-01"
+code = "CSP-01"
+sort = 5
+group = "Creative Development"
+idea = "Creative Development"
+week = "2027-02-01"
+title = "Build a program in steps with a partner"
+i_can = "I can plan, build, test and improve a program in steps with others, and explain what each part is for."
+in_person_check = """At the desk, AI off: the student walks the teacher through a small program they \
+built with a partner: the user's need, the first version, one change made after testing or \
+feedback, and who did what. They point to one comment or name that makes the code easier for others to read."""
+
+[objective.levels]
+not_yet = "I write code all at once and can't explain how it came together."
+beginning = "With help, I can say what my program is for and which part I wrote."
+developing = "I can show my program, but not how testing or feedback changed it."
+proficient = "I explain the program's purpose, its steps of development, and one improvement from feedback."
+extending = "I show how I'd change the program for a different user, and credit every outside source clearly."
+
+[[objective]]
+id = "csp-14"
+code = "CSP-14"
+sort = 6
+group = "Impact of Computing"
+idea = "Impact of Computing"
+week = "2027-02-08"
+title = "Keep data safe and use others' work rightly"
+i_can = "I can explain how personal data is protected and exposed, how encryption works at a basic level, and how to use others' work legally and ethically."
+in_person_check = """At the desk, AI off: the student explains public-key encryption with a lock-and-key \
+picture, names three kinds of personal information and how each could leak, and decides whether \
+three uses of someone else's code, image or AI output are allowed and how to credit them."""
+
+[objective.levels]
+not_yet = "I'm not sure how my data is kept safe or what I'm allowed to reuse."
+beginning = "I know some information should stay private, but I need help to say how it's protected or what I may reuse."
+developing = "I know some risks, but can't explain encryption or licenses yet."
+proficient = "I explain encryption simply, name ways data leaks, and reuse others' work with proper credit."
+extending = "I review a real app's privacy settings with a family member and help them choose safely."
+
+[[objective]]
+id = "csp-09"
+code = "CSP-09"
+sort = 7
+group = "Algorithms and Programming"
+idea = "Algorithms and Programming"
+week = "2027-02-15"
+title = "Compare algorithms and their efficiency"
+i_can = "I can compare algorithms that solve the same problem, explain linear and binary search, and tell reasonable from unreasonable running time."
+in_person_check = """At the whiteboard, AI off: the student acts out linear and binary search on a \
+deck of numbered cards, counts the steps for each, explains when binary search can't be used, and \
+says whether a given algorithm would run in a reasonable time on a million items, with a reason."""
+
+[objective.levels]
+not_yet = "I don't know yet how to tell which algorithm is faster."
+beginning = "With help, I can do a linear search through the cards one step at a time."
+developing = "I can do both searches, but can't explain efficiency or when binary search fails."
+proficient = "I compare step counts, explain binary search's requirement, and judge reasonable time."
+extending = "I explain why some problems have no algorithm that always works, or only slow ones, and how people use heuristics instead."
+
+[[objective]]
+id = "csp-10"
+code = "CSP-10"
+sort = 8
+group = "Algorithms and Programming"
+idea = "Algorithms and Programming"
+week = "2027-02-22"
+title = "Use randomness and simulation"
+i_can = "I can use random numbers to simulate something real and explain what a simulation can and can't tell us."
+in_person_check = """At the desk, AI off: the student writes pseudocode that simulates a coin or dice \
+event a set number of times and reports a result, then explains one simplification their \
+simulation makes and why its answer could differ from real life."""
+
+[objective.levels]
+not_yet = "I'm not sure how a program can be random."
+beginning = "With help, I can write a line that picks a random number, but I can't use it to model anything yet."
+developing = "I can generate random numbers, but not build a simulation from them."
+proficient = "I write a simple simulation and name what it simplifies."
+extending = "I compare my simulation's result to a real-world count and explain the difference."
+
+[[objective]]
+id = "csp-03"
+code = "CSP-03"
+sort = 9
+group = "Data"
+idea = "Data"
+week = "2027-03-01"
+title = "Represent numbers and text in binary"
+i_can = "I can convert between binary and decimal, explain how bits can stand for anything, and explain overflow and rounding errors."
+in_person_check = """At the whiteboard, AI off: the student converts two numbers each way, says how \
+many values a given number of bits can hold, and explains with an example what happens when a number \
+is too big for its bits and why 0.1 + 0.2 might not print exactly 0.3."""
+
+[objective.levels]
+not_yet = "Binary looks like random ones and zeros to me."
+beginning = "With help, I can count in binary for small numbers."
+developing = "I convert small numbers, but can't explain overflow or rounding."
+proficient = "I convert both ways, count values from bits, and explain overflow and rounding with examples."
+extending = "I explain how the same bits can mean a number, a letter or a color depending on how they're read."
+
+[[objective]]
+id = "csp-04"
+code = "CSP-04"
+sort = 10
+group = "Data"
+idea = "Data"
+week = "2027-03-08"
+title = "Explain how compression works and when to use which kind"
+i_can = "I can explain lossless and lossy compression and choose the right one for a job."
+in_person_check = """At the desk, AI off: the student compresses a short repeated string by hand with \
+a simple lossless method, then picks lossless or lossy for three scenarios (a photo for a website, \
+a medical record, a song for streaming) and defends each choice."""
+
+[objective.levels]
+not_yet = "I'm not sure how a file gets smaller."
+beginning = "I know files can be made smaller, but I need help to compress anything by hand."
+developing = "I know the two kinds exist, but mix up when to use each."
+proficient = "I compress a string by hand and choose and defend the right kind for each scenario."
+extending = "I explain the trade-off between size and quality for a real user with limited internet."
+
+[[objective]]
+id = "csp-05"
+code = "CSP-05"
+sort = 11
+group = "Data"
+idea = "Data"
+week = "2027-03-15"
+title = "Find meaning in data and see its limits"
+i_can = "I can clean and filter data to answer a question, and explain where the data might be biased or incomplete."
+in_person_check = """At the desk, AI off: the student gets a small fictional data table with messy \
+entries, says how they'd clean it, answers one question from it, and names one way the data \
+collection could leave people out or mislead."""
+
+[objective.levels]
+not_yet = "I take data at face value."
+beginning = "With help, I can answer a question from a clean, simple table."
+developing = "I can answer a question from data, but miss messy entries or bias."
+proficient = "I clean the data, answer the question, and name a limit or bias in how it was collected."
+extending = "I propose a better way to collect the data so it serves everyone it's about."
+
+[[objective]]
+id = "csp-11"
+code = "CSP-11"
+sort = 12
+group = "Computer Systems and Networks"
+idea = "Computer Systems and Networks"
+week = "2027-03-22"
+title = "Explain how the Internet moves information"
+i_can = "I can explain how data travels across the Internet in packets, what protocols do, and why the Internet keeps working when parts fail."
+in_person_check = """At the whiteboard, AI off: the student draws a request from a school laptop to a \
+website: packets, routers, IP addresses, DNS, and the protocols involved. The teacher cuts one link in \
+the drawing; the student explains how traffic still gets through and what that redundancy costs."""
+
+[objective.levels]
+not_yet = "The Internet feels like a cloud I can't explain."
+beginning = "I can name some parts of the Internet, like routers, but I need help to show how a request travels."
+developing = "I know about packets, but can't connect DNS, routing and protocols."
+proficient = "I draw and explain a request end to end and how the network tolerates failure."
+extending = "I explain how the school's own network could fail and what would keep people connected."
+
+[[objective]]
+id = "csp-12"
+code = "CSP-12"
+sort = 13
+group = "Computer Systems and Networks"
+idea = "Computer Systems and Networks"
+week = "2027-03-29"
+title = "Compare sequential, parallel and distributed computing"
+i_can = "I can work out how long a job takes done in sequence or in parallel, and explain the limits of adding more computers."
+in_person_check = """At the whiteboard, AI off: given task times and two processors, the student finds \
+the sequential time, the best parallel time and the speedup, then explains why the speedup stops \
+growing when one task must wait for another."""
+
+[objective.levels]
+not_yet = "I'm not sure what parallel computing means."
+beginning = "I know parallel means at the same time, but I need help to work out how long a job takes."
+developing = "I can find the sequential time, but parallel timing confuses me."
+proficient = "I calculate sequential time, parallel time and speedup and explain the limit."
+extending = "I connect the idea to a real system, like a school AI server sharing work across GPUs."
+
+[[objective]]
+id = "csp-13"
+code = "CSP-13"
+sort = 14
+group = "Impact of Computing"
+idea = "Impact of Computing"
+week = "2027-04-05"
+title = "Weigh the good and harm of a computing innovation"
+i_can = "I can explain who a computing innovation helps and who it harms, including bias and the digital divide."
+in_person_check = """At the desk, AI off: a three-minute explain-back on an innovation the student \
+chose. They name one benefit and one harm with real people in view, one way bias or unequal access \
+shows up, and what a Christian response that loves our neighbor would ask of the people who build it."""
+
+[objective.levels]
+not_yet = "I see technology as just good or just bad."
+beginning = "With help, I can name one way an innovation helps people and one way it could go wrong."
+developing = "I name a benefit and a harm, but not who is affected or why."
+proficient = "I explain benefits and harms for real groups, including bias or unequal access."
+extending = "I propose a concrete change that would serve the people the innovation leaves out."
+
+# ---------------------------------------------------------------------------
+# Fall 2026 objectives, kept for short review assessments (spaced retrieval,
+# and the review weeks before the exam). Ids are the fall ids exactly, so fall
+# mastery records carry over. Groups are moved to the matching Big Idea. No week:
+# OmaMastery lists undated objectives after the dated ones. same_as names a
+# spring objective that certifies the same skill (Seno to confirm each).
+# ---------------------------------------------------------------------------
+
+[[objective]]
+id = "bits-bytes-and-binary"
+title = "Bits, Bytes, and Binary"
+group = "Data"
+idea = "Data"
+review = true
+from = "fall-2026"
+same_as = "csp-03"
+
+[[objective]]
+id = "storing-data-and-copyrights"
+title = "Storing Data and Copyrights"
+group = "Data"
+idea = "Data"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "compressing-data"
+title = "Compressing Data"
+group = "Data"
+idea = "Data"
+review = true
+from = "fall-2026"
+same_as = "csp-04"
+
+[[objective]]
+id = "networks-and-addressing"
+title = "Networks and Addressing"
+group = "Computer Systems and Networks"
+idea = "Computer Systems and Networks"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "packets-and-protocols"
+title = "Packets and Protocols"
+group = "Computer Systems and Networks"
+idea = "Computer Systems and Networks"
+review = true
+from = "fall-2026"
+same_as = "csp-11"
+
+[[objective]]
+id = "scaling-and-redundancy"
+title = "Scaling and Redundancy"
+group = "Computer Systems and Networks"
+idea = "Computer Systems and Networks"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "library-fundamentals-unit-1-creative"
+title = "Library Fundamentals (Unit 1 Creative Task)"
+group = "Creative Development"
+idea = "Creative Development"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "procedures-functions"
+title = "Procedures (Functions)"
+group = "Algorithms and Programming"
+idea = "Algorithms and Programming"
+review = true
+from = "fall-2026"
+same_as = "csp-08"
+
+[[objective]]
+id = "parameters"
+title = "Parameters"
+group = "Algorithms and Programming"
+idea = "Algorithms and Programming"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "math-and-boolean-expressions"
+title = "Math and Boolean Expressions"
+group = "Algorithms and Programming"
+idea = "Algorithms and Programming"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "strings-vs-integers"
+title = "Strings vs. Integers"
+group = "Algorithms and Programming"
+idea = "Algorithms and Programming"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "conditionals"
+title = "Conditionals"
+group = "Algorithms and Programming"
+idea = "Algorithms and Programming"
+review = true
+from = "fall-2026"
+
+[[objective]]
+id = "basic-programming-constructs"
+title = "Basic Programming Constructs"
+group = "Algorithms and Programming"
+idea = "Algorithms and Programming"
+review = true
+from = "fall-2026"

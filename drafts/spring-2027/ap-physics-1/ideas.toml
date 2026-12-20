@@ -1,0 +1,52 @@
+# DRAFT for Seno's review. Spring 2027. Not live.
+# Core ideas of the course, from "One Body, Many Members", each with the
+# shared joint it connects to across subjects.
+#
+# One idea per unit of College Board's AP Physics 1 Course and Exam Description
+# (2024 revision). The names are the unit titles; the descriptions are written
+# fresh for Pacifica (no College Board text copied).
+#
+# Every joint below is a DRAFT suggestion. Where possible they reuse the joints
+# other subjects already use (Systems & Models, Pattern & Structure, Evidence &
+# Argument, Measurement & Uncertainty, Draft, Test, Revise).
+# Objectives point here with idea = "<name>".
+
+[[idea]]
+name = "Kinematics"
+description = "Motion can be described exactly with graphs, equations and vectors, and each view checks the others."
+joint = "Change & Rate" # DRAFT
+
+[[idea]]
+name = "Force and Translational Dynamics"
+description = "A net force on a system changes its motion; a free-body diagram shows every push and pull and who exerts it."
+joint = "Cause & Effect" # DRAFT
+
+[[idea]]
+name = "Work, Energy, and Power"
+description = "Work moves energy into or out of a system, and in a closed system the total stays the same."
+joint = "Conservation & Balance" # DRAFT
+
+[[idea]]
+name = "Linear Momentum"
+description = "An impulse changes momentum; when no outside force acts, the system's momentum stays the same."
+joint = "Conservation & Balance" # DRAFT
+
+[[idea]]
+name = "Torque and Rotational Dynamics"
+description = "Turning follows the same pattern as moving in a line: torque, rotational inertia and angular acceleration."
+joint = "Pattern & Structure" # DRAFT
+
+[[idea]]
+name = "Energy and Momentum of Rotating Systems"
+description = "Spinning objects carry energy and angular momentum, and the same conservation laws hold."
+joint = "Systems & Models" # DRAFT
+
+[[idea]]
+name = "Oscillations"
+description = "A restoring force makes motion repeat; what sets the period, and where the energy goes in each cycle."
+joint = "Cycles & Rhythm" # DRAFT
+
+[[idea]]
+name = "Fluids"
+description = "Pressure, buoyancy and flow follow from Newton's laws and conservation applied to liquids and gases."
+joint = "Systems & Models" # DRAFT
